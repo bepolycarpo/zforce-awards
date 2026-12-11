@@ -6,8 +6,8 @@ Uso: python3 tools/escolher_voz.py            -> lista candidatas
      python3 tools/escolher_voz.py add ID USER -> adiciona a voz a conta (precisa para usar no TTS)
 Depois: python3 tools/gerar_convite.py VOICE_ID
 """
-import json, sys, urllib.parse, urllib.request
-H = {'xi-api-key': 'injetada-pelo-proxy', 'Accept': 'application/json'}
+import json, os, sys, urllib.parse, urllib.request
+H = {'xi-api-key': os.environ.get('XI_KEY', 'injetada-pelo-proxy'), 'Accept': 'application/json'}
 def get(path, **q):
     url = 'https://api.elevenlabs.io' + path + ('?' + urllib.parse.urlencode(q) if q else '')
     with urllib.request.urlopen(urllib.request.Request(url, headers=H), timeout=30) as r:

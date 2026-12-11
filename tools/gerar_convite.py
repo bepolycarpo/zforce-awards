@@ -19,7 +19,7 @@ for t in textos:
     corpo = json.dumps({'text': t['texto'], 'model_id': 'eleven_multilingual_v2',
                         'voice_settings': {'stability': 0.35, 'similarity_boost': 0.8, 'style': 0.6, 'use_speaker_boost': True}}).encode()
     req = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{VOZ}?output_format=mp3_44100_128', data=corpo,
-                                 headers={'Content-Type': 'application/json', 'Accept': 'audio/mpeg', 'xi-api-key': 'injetada-pelo-proxy'})
+                                 headers={'Content-Type': 'application/json', 'Accept': 'audio/mpeg', 'xi-api-key': os.environ.get('XI_KEY', 'injetada-pelo-proxy')})
     with urllib.request.urlopen(req, timeout=60) as r:
         open(os.path.join(RAIZ, 'sons', 'convite', t['arquivo']), 'wb').write(r.read())
     print('ok', t['arquivo'], t['texto'])
