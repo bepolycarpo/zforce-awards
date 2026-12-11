@@ -364,7 +364,7 @@ const MEMES=[['boom','Vine Boom','💥'],['faaah','FAAAH','😱'],['kiko','Risad
 const memeURL=k=>k==='palmas'?'sons/palco.mp3':`sons/memes/${k}.mp3`;
 let ROOM=null,roomOn=false,memeSeq=0,memeLocal=null;
 /* fora do claude.ai: canal em tempo real do Supabase (só broadcast, não grava nada) */
-const SUPA={url:'',key:'sb_publishable_HpvwG2ZGsaiCVi5PPWjRGA_07lV1pxU'};let supaCh=null,supaOn=false;
+const SUPA={url:'https://cctitnxcqkgehtxprokn.supabase.co',key:'sb_publishable_HpvwG2ZGsaiCVi5PPWjRGA_07lV1pxU'};let supaCh=null,supaOn=false;
 function supaInit(onSom){if(supaCh||!SUPA.url||!SUPA.key||!(window.supabase&&supabase.createClient))return;try{const cl=supabase.createClient(SUPA.url,SUPA.key);
   supaCh=cl.channel('zforce-awards-mesa',{config:{broadcast:{self:false}}});if(onSom)supaCh.on('broadcast',{event:'som'},m=>{const k=m&&m.payload&&m.payload.k;if(typeof k==='string')onSom(k)});
   supaCh.subscribe(st=>{supaOn=st==='SUBSCRIBED';mesaStatus()})}catch(e){supaCh=null}}
