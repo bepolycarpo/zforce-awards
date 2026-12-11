@@ -104,6 +104,7 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:cl
 .fala li::before{content:"Fala " counter(f);display:block;font-family:var(--mono);font-size:12px;color:var(--pink);margin-bottom:6px}
 .fala .note{font-family:var(--mono);font-size:12px;color:var(--muted)}
 body.phone header .ib,body.phone .marq{display:none}
+.ga{margin:22px 0 8px;padding:24px;border-radius:18px;border:2px solid #ffd54a;background:radial-gradient(circle at 50% 0,rgba(255,213,74,.18),transparent 70%);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}.ga-t{margin:0;font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(30px,4vw,52px);color:#ffd54a}.ga-drum{font-size:80px;margin:0;animation:gaP .25s infinite alternate}@keyframes gaP{to{transform:scale(1.15) rotate(-6deg)}}.ga-w{display:flex;gap:22px;align-items:center;text-align:left;animation:gaIn .6s cubic-bezier(.3,1.5,.5,1)}@keyframes gaIn{from{transform:scale(.6);opacity:0}}.ga-w img{width:min(200px,36vw);aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:16px;border:4px solid #ffd54a;box-shadow:0 0 60px rgba(255,213,74,.45)}.ga-n{margin:0;font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(34px,5vw,64px);line-height:1}.ga-c{margin:6px 0 0;font-family:var(--mono);color:#ffd54a;font-size:16px}.ga-l{margin:8px 0 0;color:var(--muted);font-size:14px;max-width:520px}
 .mesa{margin-top:10px;display:flex;flex-direction:column;gap:12px}.mesa h3{margin:0;font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:22px}
 .mesa .st{font-family:var(--mono);font-size:12px;color:var(--muted);margin:0}.mesa .st.on{color:#3ddc84}
 .mesa .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
@@ -667,6 +668,12 @@ function spot(i){
   $('#snext').onclick=()=>{closeSpot();next()};$('#sclose').onclick=closeSpot;$('#snext').focus({preventScroll:true});
 }
 function closeSpot(){const e=$('#spot');e&&e.remove()}
+// Ganhador do Ano: quem levou mais troféus (categorias individuais e de dupla contam para cada pessoa)
+function ganhadorAno(){const t={};C.forEach((c,k)=>{if(!S.rev[k])return;const w=S.cfg[k].n[S.cfg[k].w];if(!w||w===TBD)return;
+    String(w).split(/\s+e\s+|\s*&\s*|\s*,\s*/).forEach(part=>{const id=ALIAS[norm(part)];if(!id||!PEOPLE[id])return;const o=t[id]=t[id]||{id,nome:part.trim(),cats:[]};if(!/\s+e\s+/.test(w))o.nome=String(w).trim();o.cats.push(k)})});
+  const L=Object.values(t).sort((a,b)=>b.cats.length-a.cats.length);if(!L.length)return null;const top=L.filter(x=>x.cats.length===L[0].cats.length);return{top,rank:L}}
+function gaReveal(){const g=ganhadorAno(),box=$('#gaBox');if(!g||!box)return;$('#gaBtn').hidden=true;box.innerHTML='<p class="ga-drum">🥁</p>';if(!play('rufar',.9))SFX.whoosh();
+  setTimeout(()=>{box.innerHTML=g.top.map(x=>`<div class="ga-w">${PEOPLE[x.id]?`<img src="fotos/${x.id}.jpg" alt="">`:''}<div><p class="ga-n">${esc(x.nome)}</p><p class="ga-c">🏆 ${x.cats.length} troféus</p><p class="ga-l">${x.cats.map(k=>esc(C[k][1])).join(' · ')}</p></div></div>`).join('')+(g.top.length>1?'<p class="ga-c">Empate no topo!</p>':'');if(!play('aplausos',.95))SFX.applause(4);try{confetti&&confetti()}catch(e){}},2200)}
 function finale(){S.stage=false;
   S.i=C.length;bars();$('#marq').hidden=false;
   const g=(name)=>C.map((c,k)=>c[0]!==name?'':`<button class="cell" data-k="${k}"><span>${String(k+1).padStart(2,'0')} · ${esc(c[1])}</span><span class="who">${S.rev[k]&&avatar(S.cfg[k].n[S.cfg[k].w])}<b class="w">${S.rev[k]?esc(S.cfg[k].n[S.cfg[k].w]):'— ainda não revelado'}</b></span></button>`).join('');
@@ -674,11 +681,12 @@ function finale(){S.stage=false;
     <p class="k">// fim de transmissão · GG</p>
     <h2 class="ct" style="margin:10px 0 6px">Os vencedores de 2026</h2>
     <p class="cq">De nerds, para nerds. Obrigado a toda a ZTEAM por mais um ano.</p>
+    ${ganhadorAno()?`<div class="ga"><p class="k">// o prêmio máximo da noite</p><h3 class="ga-t">Ganhador do Ano</h3><p class="cq" style="margin:0">Quem levou mais troféus em 2026.</p><div id="gaBox"></div><button class="btn" id="gaBtn">Revelar o Ganhador do Ano</button></div>`:''}
     ${['Hall da Fama','Multiverso da Zoeira','Lendas da Guilda'].map(n=>`<p class="sec-h">// ${n}</p><div class="grid">${g(n)}</div>`).join('')}
     <div class="act" style="margin-top:28px"><button class="btn gh" id="home">Voltar ao início</button></div>
   </section>`;
   main.querySelectorAll('.cell').forEach(b=>b.onclick=()=>show(+b.dataset.k));
-  $('#home').onclick=intro;
+  $('#home').onclick=intro;const gb=$('#gaBtn');if(gb)gb.onclick=gaReveal;
 }
 function list(){S.stage=false;
   S.i=-2;prog.hidden=true;$('#marq').hidden=true;
