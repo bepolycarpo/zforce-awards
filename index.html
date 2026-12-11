@@ -216,6 +216,7 @@ textarea{width:100%;min-height:110px;font:13px var(--mono);background:var(--bg);
 <canvas id="fx" hidden></canvas>
 <div class="drawer" id="drawer" hidden><div class="panel" id="panel"></div></div>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 {
 const C=[
@@ -362,19 +363,24 @@ function falaView(i,k,id){
 const MEMES=[['boom','Vine Boom','💥'],['faaah','FAAAH','😱'],['kiko','Risada do Kiko','🤣'],['ilarie','Ilariê troll','🎵'],['amongus','Among Us','🔪'],['engracado','Tá tão engraçado hoje','😐'],['charlene','Não acredito, Charlene','🙄'],['bemamigos','Bem, amigos…','🎙️'],['gato','Gato rindo','🐱'],['palmas','Aplausos','👏']];
 const memeURL=k=>k==='palmas'?'sons/palco.mp3':`sons/memes/${k}.mp3`;
 let ROOM=null,roomOn=false,memeSeq=0,memeLocal=null;
+/* fora do claude.ai: canal em tempo real do Supabase (só broadcast, não grava nada) */
+const SUPA={url:'',key:''};let supaCh=null,supaOn=false;
+function supaInit(onSom){if(supaCh||!SUPA.url||!SUPA.key||!(window.supabase&&supabase.createClient))return;try{const cl=supabase.createClient(SUPA.url,SUPA.key);
+  supaCh=cl.channel('zforce-awards-mesa',{config:{broadcast:{self:false}}});if(onSom)supaCh.on('broadcast',{event:'som'},m=>{const k=m&&m.payload&&m.payload.k;if(typeof k==='string')onSom(k)});
+  supaCh.subscribe(st=>{supaOn=st==='SUBSCRIBED';mesaStatus()})}catch(e){supaCh=null}}
 const roomP=(window.claude&&claude.use?claude.use('room'):Promise.resolve(null)).catch(()=>null).then(r=>{ROOM=r;if(r&&r.onConnection)r.onConnection(c=>{roomOn=c;mesaStatus()},()=>{roomOn=false;mesaStatus()});return r});
 function playLocal(k){try{if(memeLocal)memeLocal.pause();memeLocal=new Audio(memeURL(k));memeLocal.play().catch(()=>{})}catch(e){}}
-function mesaStatus(){const el=$('#mesaSt');if(!el)return;el.className='st'+(roomOn?' on':'');el.textContent=roomOn?'● conectado ao telão: o som sai na caixa de som':'○ sem conexão com o telão: o som toca aqui no celular'}
+function mesaStatus(){const el=$('#mesaSt');if(!el)return;const on=roomOn||supaOn;el.className='st'+(on?' on':'');el.textContent=on?'● conectado ao telão: o som sai na caixa de som':'○ sem conexão com o telão: o som toca aqui no celular'}
 function mesaHTML(){return`<section class="mesa"><h3>Mesa de sons</h3><p class="st" id="mesaSt"></p><div class="grid">${MEMES.map(([k,t,e])=>`<button data-meme="${k}"><span>${e}</span>${esc(t)}</button>`).join('')}</div></section>`}
-function bindMesa(){mesaStatus();main.querySelectorAll('[data-meme]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.meme;b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),250);
-  if(ROOM&&roomOn){ROOM.presence({som:{k,n:Date.now()+':'+(++memeSeq)}}).catch(()=>playLocal(k))}else playLocal(k)}))}
+function bindMesa(){supaInit(null);mesaStatus();main.querySelectorAll('[data-meme]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.meme;b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),250);
+  if(ROOM&&roomOn){ROOM.presence({som:{k,n:Date.now()+':'+(++memeSeq)}}).catch(()=>playLocal(k))}else if(supaCh&&supaOn){supaCh.send({type:'broadcast',event:'som',payload:{k}}).catch(()=>playLocal(k))}else playLocal(k)}))}
 // telão: toca o som pedido por um celular
 const memeSeen={};let memeBuf={},memeNode=null,memeLast=0;
 function telaoMeme(k){const m=MEMES.find(x=>x[0]===k);if(!m)return;const now=Date.now();if(now-memeLast<350)return;memeLast=now;
   const c=ac();const go=buf=>{try{if(memeNode)memeNode.stop()}catch(e){}const s=c.createBufferSource(),g=c.createGain();g.gain.value=.9;s.buffer=buf;s.connect(g);g.connect(A.m||c.destination);s.start();memeNode=s};
   if(c&&A.on&&memeBuf[k])go(memeBuf[k]);else if(c&&A.on)fetch(memeURL(k)).then(r=>r.arrayBuffer()).then(a=>c.decodeAudioData(a)).then(b=>{memeBuf[k]=b;go(b)}).catch(()=>{});
   const t=document.createElement('div');t.className='toast-som';t.textContent=m[2]+' '+m[1];document.body.appendChild(t);setTimeout(()=>t.remove(),1700)}
-const memeBoot=Date.now();function telaoListen(){roomP.then(r=>{if(!r||!r.onPeers)return;r.onPeers(ch=>{
+const memeBoot=Date.now();function telaoListen(){supaInit(telaoMeme);roomP.then(r=>{if(!r||!r.onPeers)return;r.onPeers(ch=>{
   const fresh=Date.now()-memeBoot>4000;
   ch.joined.forEach(p=>{const s=p.presence&&p.presence.som;if(s&&typeof s==='object'&&!fresh)memeSeen[p.peer]=s.n});
   ch.joined.concat(ch.updated).forEach(p=>{if(p.sameTab)return;const s=p.presence&&p.presence.som;if(!s||typeof s!=='object'||typeof s.k!=='string')return;if(memeSeen[p.peer]===s.n)return;memeSeen[p.peer]=s.n;telaoMeme(s.k)})})})}
