@@ -233,7 +233,7 @@ textarea{width:100%;min-height:110px;font:13px var(--mono);background:var(--bg);
     <p class="k">// AWARDS 2026 · cerimônia</p>
     <span class="sp"></span>
     <button class="ib" id="bSnd" aria-pressed="true">Som ligado</button>
-    <button class="ib" id="bList">Categorias</button>
+    <button class="ib" id="bRolTop">🎰 Roleta</button><button class="ib" id="bList">Categorias</button>
     <button class="ib" id="bBack">Bastidores</button>
     <button class="ib" id="bFull">Tela cheia</button>
   </header>
@@ -728,7 +728,7 @@ function boom(){
   let f=0;(function tick(){x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=H*.0009;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<150)requestAnimationFrame(tick);else{x.clearRect(0,0,W,H);cv.hidden=true}})();
 }
 
-$('#bList').onclick=list;$('#bRol').onclick=()=>roleta(null);
+$('#bList').onclick=list;$('#bRol').onclick=()=>roleta(null);$('#bRolTop').onclick=()=>{if(!document.body.classList.contains('inrol'))roleta(null)};
 $('#bSnd').onclick=()=>{setSound(!A.on);SFX.click()};
 setSound(A.on);
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!['rev','bSnd','next','skip'].includes(b.id))SFX.click()},true);
