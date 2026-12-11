@@ -304,11 +304,11 @@ function setSound(v){A.on=v;try{localStorage.setItem(KEY+'-som',v?'1':'0')}catch
 
 /* fotos da ZTEAM (portfólio e mídia kit do site) */
 const PEOPLE={z:'Z',be:'Bê',gelado:'Gelado',kaique:'Kaique',zaza:'Zazá',luiz:'Luiz',yushiro:'Yushiro',showshow:'Showshow',zozo:'Zozo',markin:'Markin',divo:'Divo',aly:'Aly',leo:'Leo',rafao:'Rafão'};
-const ALIAS={mclovin:'luiz',luiz:'luiz',maclove:'luiz',be:'be',breno:'be',z:'z',william:'z',gelado:'gelado',cauan:'gelado',kaka:'kaique',kaique:'kaique',kk:'kaique',zaza:'zaza',yuuchiro:'yushiro',yushiro:'yushiro',shoshow:'showshow',showshow:'showshow',zoelzozo:'zozo',zozo:'zozo',zoel:'zozo',marquim:'markin',markin:'markin',markim:'markin',marquinho:'markin',divo:'divo',emanuel:'divo',isa:'isa',shosho:'showshow',gelas:'gelado',aly:'aly',leozeira:'leo',leo:'leo',rafao:'rafao'};
+const ALIAS={cyborg:'cyborg',ciborg:'cyborg',ciborgue:'cyborg',mclovin:'luiz',luiz:'luiz',maclove:'luiz',be:'be',breno:'be',z:'z',william:'z',gelado:'gelado',cauan:'gelado',kaka:'kaique',kaique:'kaique',kk:'kaique',zaza:'zaza',yuuchiro:'yushiro',yushiro:'yushiro',shoshow:'showshow',showshow:'showshow',zoelzozo:'zozo',zozo:'zozo',zoel:'zozo',marquim:'markin',markin:'markin',markim:'markin',marquinho:'markin',divo:'divo',emanuel:'divo',isa:'isa',shosho:'showshow',gelas:'gelado',aly:'aly',leozeira:'leo',leo:'leo',rafao:'rafao'};
 const THINGS={'vemdarumavoltapeloostara':['vid-ostara','t'],'portrasdevozesinesqueciveis':['vid-vozes','t'],'contagemogeekfestival':['vid-geek','t'],'ostarasetembro':['ev-ostara','l'],'ostaraabril':['ev-ostara','l'],'geekfestival':['ev-geek','l'],'contagemgeek':['ev-contagem','l']};
 const norm=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const GUEST='Convidado surpresa',POOL=Object.keys(PEOPLE),pname=k=>k==='convidado'?GUEST:PEOPLE[k];
-const NOFIG=new Set(['isa']); // foto já é a figurinha
+const NOFIG=new Set(['isa','cyborg']); // foto já é a figurinha
 function pic(x){
   const n=norm(x);if(!n||n===norm(TBD))return null;
   if(THINGS[n])return{imgs:[THINGS[n][0]],kind:THINGS[n][1],figs:[]};
