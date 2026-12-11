@@ -105,6 +105,7 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:cl
 .fala .note{font-family:var(--mono);font-size:12px;color:var(--muted)}
 body.phone header .ib,body.phone .marq{display:none}
 .ga{margin:22px 0 8px;padding:24px;border-radius:18px;border:2px solid #ffd54a;background:radial-gradient(circle at 50% 0,rgba(255,213,74,.18),transparent 70%);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}.ga-t{margin:0;font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(30px,4vw,52px);color:#ffd54a}.ga-drum{font-size:80px;margin:0;animation:gaP .25s infinite alternate}@keyframes gaP{to{transform:scale(1.15) rotate(-6deg)}}.ga-w{display:flex;gap:22px;align-items:center;text-align:left;animation:gaIn .6s cubic-bezier(.3,1.5,.5,1)}@keyframes gaIn{from{transform:scale(.6);opacity:0}}.ga-w img{width:min(200px,36vw);aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:16px;border:4px solid #ffd54a;box-shadow:0 0 60px rgba(255,213,74,.45)}.ga-n{margin:0;font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(34px,5vw,64px);line-height:1}.ga-c{margin:6px 0 0;font-family:var(--mono);color:#ffd54a;font-size:16px}.ga-l{margin:8px 0 0;color:var(--muted);font-size:14px;max-width:520px}
+.voztag{font-family:var(--mono);font-size:13px;color:#ffd54a;align-self:center}
 .mesa{margin-top:10px;display:flex;flex-direction:column;gap:12px}.mesa h3{margin:0;font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:22px}
 .mesa .st{font-family:var(--mono);font-size:12px;color:var(--muted);margin:0}.mesa .st.on{color:#3ddc84}
 .mesa .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
@@ -581,14 +582,17 @@ function intro(){S.stage=false;
 function bars(){prog.hidden=false;prog.innerHTML=C.map((_,k)=>`<i class="${k===S.i?'c':S.rev[k]?'d':''}"></i>`).join('')}
 // voz do locutor (ElevenLabs, gerada antes). A chamada é montada na hora com a dupla sorteada:
 // sons/convite/cat-NN.mp3 + nome-ID.mp3 + e-ID.mp3  ("Melhor Edição de Humor!" "Gelado..." "e Zazá!")
+// a cada categoria, uma voz clonada da equipe é sorteada para chamar a dupla
+const VOZES={gelado:'Gelado',aly:'Aly',showshow:'Showshow',zozo:'Zoel',kaique:'Kaká',markin:'Marquim',pedrinho:'Pedrinho'},vozDe={};let vozUlt=null;
+function sortVoz(i){if(vozDe[i])return vozDe[i];const ks=Object.keys(VOZES).filter(k=>k!==vozUlt);const k=ks[Math.floor(Math.random()*ks.length)];vozUlt=k;return vozDe[i]=k}
 const VOZ={};let vozNode=null,vozSeq=0;
 function stopVoz(){vozSeq++;try{if(vozNode)vozNode.stop()}catch(e){}vozNode=null}
 const vozId=n=>n===GUEST?'convidado':(ALIAS[norm(n)]||'');
 function vozBuf(f){const c=ac();if(VOZ[f])return Promise.resolve(VOZ[f]);return fetch('sons/convite/'+f).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>c.decodeAudioData(a)).then(b=>VOZ[f]=b)}
 function vozConvite(i,onEnd){const c=ac();if(!c||!A.on)return onEnd(false);stopVoz();const my=vozSeq;
   const p=(S.pres&&S.pres[i])||[],ids=p.map(vozId);if(ids.length<2||!ids[0]||!ids[1])return onEnd(false);
-  const fs=[`cat-${String(i+1).padStart(2,'0')}.mp3`,`nome-${ids[0]}.mp3`,`e-${ids[1]}.mp3`];
-  Promise.all(fs.map(vozBuf)).then(bs=>{if(my!==vozSeq||S.i!==i||!S.stage)return;let t=c.currentTime+.05,last=null;
+  const vz=sortVoz(i),fs=[`${vz}/cat-${String(i+1).padStart(2,'0')}.mp3`,`${vz}/nome-${ids[0]}.mp3`,`${vz}/e-${ids[1]}.mp3`];
+  Promise.all(fs.map(vozBuf)).then(bs=>{if(my!==vozSeq||S.i!==i||!S.stage)return;const tg=$('#vozTag');if(tg){tg.hidden=false;tg.textContent='🎙️ na voz de '+VOZES[vz]}let t=c.currentTime+.05,last=null;
     bs.forEach((b,k)=>{const s=c.createBufferSource();s.buffer=b;s.connect(A.m);s.start(t);t+=b.duration+(k===0?.45:.12);last=s});
     vozNode=last;last.onended=()=>{if(my===vozSeq){vozNode=null;onEnd(true)}}}).catch(()=>{if(my===vozSeq)onEnd(false)})}
 function presStage(i){
@@ -610,11 +614,11 @@ function presStage(i){
     </div>
     <aside class="resv"><p class="rk">// reserva</p><div class="rq">?</div><p class="rn">${esc(GUEST)}</p><p class="rt">Se alguém não subir, chame alguém da plateia.</p>${qrHTML(i,'x',GUEST,p)}</aside></div>
     <div class="act"><button class="btn" id="pgo">Chamar os indicados →</button></div>
-    <div class="nav"><button class="ib" id="prev">← Anterior</button><p class="k">Espaço ou Enter chama os indicados</p><button class="ib" id="voz" title="Tocar de novo a chamada do locutor">🎙️ Chamar de novo</button><button class="ib" id="skip">Pular →</button></div>
+    <div class="nav"><button class="ib" id="prev">← Anterior</button><p class="k">Espaço ou Enter chama os indicados</p><span class="voztag" id="vozTag" hidden></span><button class="ib" id="voz" title="Tocar de novo a chamada (sorteia outra voz)">🎙️ Chamar de novo</button><button class="ib" id="skip">Pular →</button></div>
   </section>`;
   const tryPalco=n=>{if(play('palco',.9))return;if(n>0&&A.on)return setTimeout(()=>tryPalco(n-1),100);SFX.applause(3.2)};
   vozConvite(i,()=>tryPalco(15));
-  $('#voz').onclick=()=>vozConvite(i,()=>{});
+  $('#voz').onclick=()=>{delete vozDe[i];vozConvite(i,()=>{})};
   $('#pgo').onclick=()=>goNoms(i);
   $('#prev').onclick=()=>i>0?show(i-1):intro();
   $('#skip').onclick=next;
