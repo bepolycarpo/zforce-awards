@@ -579,8 +579,14 @@ function intro(){S.stage=false;
   $('#fin')&&($('#fin').onclick=finale);
 }
 function bars(){prog.hidden=false;prog.innerHTML=C.map((_,k)=>`<i class="${k===S.i?'c':S.rev[k]?'d':''}"></i>`).join('')}
+// voz do locutor (ElevenLabs, gerada antes): sons/convite/NN.mp3 chama a dupla ao palco
+const VOZ={};let vozNode=null;
+function stopVoz(){try{if(vozNode)vozNode.stop()}catch(e){}vozNode=null}
+function vozConvite(i,onEnd){const c=ac();if(!c||!A.on)return onEnd(false);stopVoz();
+  const go=b=>{const s=c.createBufferSource();s.buffer=b;s.connect(A.m);s.onended=()=>{if(vozNode===s){vozNode=null;onEnd(true)}};s.start();vozNode=s};
+  if(VOZ[i])return go(VOZ[i]);fetch(`sons/convite/${String(i+1).padStart(2,'0')}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>c.decodeAudioData(a)).then(b=>{VOZ[i]=b;if(S.i===i&&S.stage)go(b);else onEnd(false)}).catch(()=>onEnd(false))}
 function presStage(i){
-  S.i=i;S.stage=true;$('#marq').hidden=true;bars();
+  S.i=i;stopVoz();S.stage=true;$('#marq').hidden=true;bars();
   const c=C[i],p=(S.pres&&S.pres[i])||[];
   main.innerHTML=`<section class="cat">
     <div class="chead">
@@ -598,15 +604,18 @@ function presStage(i){
     </div>
     <aside class="resv"><p class="rk">// reserva</p><div class="rq">?</div><p class="rn">${esc(GUEST)}</p><p class="rt">Se alguém não subir, chame alguém da plateia.</p>${qrHTML(i,'x',GUEST,p)}</aside></div>
     <div class="act"><button class="btn" id="pgo">Chamar os indicados →</button></div>
-    <div class="nav"><button class="ib" id="prev">← Anterior</button><p class="k">Espaço ou Enter chama os indicados</p><button class="ib" id="skip">Pular →</button></div>
+    <div class="nav"><button class="ib" id="prev">← Anterior</button><p class="k">Espaço ou Enter chama os indicados</p><button class="ib" id="voz" title="Tocar de novo a chamada do locutor">🎙️ Chamar de novo</button><button class="ib" id="skip">Pular →</button></div>
   </section>`;
-  (function tryPalco(n){if(play('palco',.9))return;if(n>0&&A.on)return setTimeout(()=>tryPalco(n-1),100);SFX.applause(3.2)})(15);
+  const tryPalco=n=>{if(play('palco',.9))return;if(n>0&&A.on)return setTimeout(()=>tryPalco(n-1),100);SFX.applause(3.2)};
+  vozConvite(i,()=>tryPalco(15));
+  $('#voz').onclick=()=>vozConvite(i,()=>{});
   $('#pgo').onclick=()=>goNoms(i);
   $('#prev').onclick=()=>i>0?show(i-1):intro();
   $('#skip').onclick=next;
 }
-function goNoms(i){S.seen[i]=true;SFX.whoosh();show(i)}
+function goNoms(i){stopVoz();S.seen[i]=true;SFX.whoosh();show(i)}
 function show(i){
+  stopVoz();
   if(!S.rev[i]&&!S.seen[i]&&S.pres&&S.pres[i])return presStage(i);
   S.i=i;S.stage=false;$('#marq').hidden=true;bars();
   const c=C[i],s=S.cfg[i],r=S.rev[i];
