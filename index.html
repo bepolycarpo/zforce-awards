@@ -409,7 +409,7 @@ function route(){if(location.hash==='#mesa'){mesaView();return true}const g=/^#f
 function presHTML(i){const p=S.pres&&S.pres[i];if(!p)return'';return`<p class="pres"><span class="pk">// apresentam</span>${p.map(x=>`<span class="pp">${avatar(x)}${esc(x)}</span>`).join('<span class="pe">&amp;</span>')}</p>`}
 
 // Vencedores definidos pela coordenação (sobrepõem a votação). Índice = categoria-1.
-const FIX={7:{w:'Aly'},11:{n:['Bê','Luiz','Kaká'],w:'Bê'},12:{w:'Zazá'},15:{w:'Leozeira'},9:{n:['Bê','Leozeira','Marquim'],w:'Bê'},10:{n:['Divo','Leozeira','Kaká'],w:'Divo'},20:{n:['Yuuchiro','Zoe','Cyborg'],w:'Yuuchiro'}};const DV=11;
+const FIX={7:{w:'Aly'},11:{n:['Bê','Luiz','Kaká'],w:'Bê'},12:{w:'Zazá'},15:{w:'Leozeira'},9:{n:['Bê','Leozeira','Marquim'],w:'Bê'},10:{n:['Divo','Leozeira','Kaká'],w:'Divo'},20:{n:['Yuuchiro','Zoe','Cyborg'],w:'Yuuchiro'},22:{n:['Gelado','Cyborg','Z'],w:'Gelado'}};const DV=12;
 function applyFix(cfg){Object.entries(FIX).forEach(([k,f])=>{const c=cfg[k];if(!c)return;if(f.n)c.n=f.n.slice();let i=c.n.indexOf(f.w);if(i<0){i=c.n.indexOf(TBD);if(i<0)i=2;c.n[i]=f.w}c.w=i})}
 function defaults(){
   const d=_defaults();applyFix(d);return d;
