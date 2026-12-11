@@ -580,7 +580,7 @@ function intro(){S.stage=false;
 }
 function bars(){prog.hidden=false;prog.innerHTML=C.map((_,k)=>`<i class="${k===S.i?'c':S.rev[k]?'d':''}"></i>`).join('')}
 // voz do locutor (ElevenLabs, gerada antes). A chamada é montada na hora com a dupla sorteada:
-// sons/convite/cat-NN.mp3 + nome-ID.mp3 + e-ID.mp3  ("...categoria X..." "Gelado" "e Zazá!")
+// sons/convite/cat-NN.mp3 + nome-ID.mp3 + e-ID.mp3  ("Melhor Edição de Humor!" "Gelado..." "e Zazá!")
 const VOZ={};let vozNode=null,vozSeq=0;
 function stopVoz(){vozSeq++;try{if(vozNode)vozNode.stop()}catch(e){}vozNode=null}
 const vozId=n=>n===GUEST?'convidado':(ALIAS[norm(n)]||'');
@@ -589,7 +589,7 @@ function vozConvite(i,onEnd){const c=ac();if(!c||!A.on)return onEnd(false);stopV
   const p=(S.pres&&S.pres[i])||[],ids=p.map(vozId);if(ids.length<2||!ids[0]||!ids[1])return onEnd(false);
   const fs=[`cat-${String(i+1).padStart(2,'0')}.mp3`,`nome-${ids[0]}.mp3`,`e-${ids[1]}.mp3`];
   Promise.all(fs.map(vozBuf)).then(bs=>{if(my!==vozSeq||S.i!==i||!S.stage)return;let t=c.currentTime+.05,last=null;
-    bs.forEach((b,k)=>{const s=c.createBufferSource();s.buffer=b;s.connect(A.m);s.start(t);t+=b.duration+(k===0?.25:.12);last=s});
+    bs.forEach((b,k)=>{const s=c.createBufferSource();s.buffer=b;s.connect(A.m);s.start(t);t+=b.duration+(k===0?.45:.12);last=s});
     vozNode=last;last.onended=()=>{if(my===vozSeq){vozNode=null;onEnd(true)}}}).catch(()=>{if(my===vozSeq)onEnd(false)})}
 function presStage(i){
   S.i=i;stopVoz();S.stage=true;$('#marq').hidden=true;bars();
