@@ -66,6 +66,7 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:cl
 .pcol{display:flex;flex-direction:column;gap:12px;align-items:center}.pcol .vf{width:100%}
 .qr{display:flex;align-items:center;gap:12px;background:#fff;color:#0C0B14;border-radius:10px;padding:8px 14px 8px 8px;box-shadow:0 0 0 2px var(--accent)}
 .qr svg{width:clamp(84px,11vh,124px);height:auto;display:block}.qr p{margin:0;font-family:var(--mono);font-size:12px;line-height:1.35;max-width:12em}.qr b{display:block;font-family:inherit;font-size:14px}
+.vf.guest{background:radial-gradient(circle at 50% 40%,rgba(233,30,140,.35),transparent 65%),var(--surface)}.vf.guest .ini{opacity:1;color:var(--pink);font-size:clamp(110px,20vh,200px);top:36%}.vf.guest .nm{font-size:clamp(20px,2.3vw,32px);word-break:normal;overflow-wrap:normal;hyphens:none;padding-right:0}
 .fala{max-width:640px;margin:0 auto;padding:8px 0 40px;display:flex;flex-direction:column;gap:18px}
 .fala .who{display:flex;align-items:center;gap:14px}.fala .who img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:3px solid var(--accent)}
 .fala h2{margin:0;font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:clamp(26px,7vw,40px);line-height:1.05}
@@ -182,7 +183,7 @@ textarea{width:100%;min-height:110px;font:13px var(--mono);background:var(--bg);
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--text);color:var(--bg);font-weight:700;padding:10px 18px;border-radius:999px}
 
 @media (max-width:760px){
-  .noms{grid-template-columns:1fr}.noms.two{grid-template-columns:1fr 1fr;gap:10px}.noms.two .vf{padding:14px}.noms.two .nm{font-size:20px;padding-right:0}.noms.two .hud{display:none}.noms.two .fig{height:40%}
+  .noms{grid-template-columns:1fr}.noms.two{grid-template-columns:1fr 1fr;gap:10px}.noms.two .vf{padding:14px}.noms.two .nm{font-size:20px;padding-right:0}.noms.two .hud{display:none}.noms.two .fig{height:40%}.qr{flex-direction:column;padding:8px;gap:6px;width:100%;box-sizing:border-box}.qr svg{width:100%;max-width:150px}.qr p{text-align:center;font-size:11px}.qr p b{font-size:13px}
   .seal{left:auto;right:18px;top:auto;bottom:24px;transform:scale(.3);font-size:12px}
   .noms.done .vf.win .seal{transform:rotate(-3deg)}
   .nm{padding-right:120px}
@@ -300,6 +301,7 @@ const PEOPLE={z:'Z',be:'Bê',gelado:'Gelado',kaique:'Kaique',zaza:'Zazá',luiz:'
 const ALIAS={mclovin:'luiz',luiz:'luiz',maclove:'luiz',be:'be',breno:'be',z:'z',william:'z',gelado:'gelado',cauan:'gelado',kaka:'kaique',kaique:'kaique',kk:'kaique',zaza:'zaza',yuuchiro:'yushiro',yushiro:'yushiro',shoshow:'showshow',showshow:'showshow',zoelzozo:'zozo',zozo:'zozo',zoel:'zozo',marquim:'markin',markin:'markin',markim:'markin',marquinho:'markin',divo:'divo',emanuel:'divo',isa:'isa',shosho:'showshow',gelas:'gelado',aly:'aly',leozeira:'leo',leo:'leo',rafao:'rafao'};
 const THINGS={'vemdarumavoltapeloostara':['vid-ostara','t'],'portrasdevozesinesqueciveis':['vid-vozes','t'],'contagemogeekfestival':['vid-geek','t'],'ostarasetembro':['ev-ostara','l'],'ostaraabril':['ev-ostara','l'],'geekfestival':['ev-geek','l'],'contagemgeek':['ev-contagem','l']};
 const norm=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const GUEST='Convidado surpresa',POOL=Object.keys(PEOPLE).concat(['convidado']),pname=k=>k==='convidado'?GUEST:PEOPLE[k];
 const NOFIG=new Set(['isa']); // foto já é a figurinha
 function pic(x){
   const n=norm(x);if(!n||n===norm(TBD))return null;
@@ -318,15 +320,15 @@ function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t
 function drawPres(cfg,seed){
   /* rodízio: ninguém repete até todos terem apresentado; depois zera e recomeça.
      quem concorre na categoria não apresenta; evita repetir quem acabou de apresentar */
-  const R=rng(seed),ids=Object.keys(PEOPLE),cnt={};ids.forEach(k=>cnt[k]=0);let last=[];
+  const R=rng(seed),ids=POOL,cnt={};ids.forEach(k=>cnt[k]=0);let last=[];
   return C.map((_,i)=>{
     const ex=new Set();cfg[i].n.forEach(x=>{const p=pic(x);if(p&&p.kind==='p')p.imgs.forEach(k=>ex.add(k))});
     const pick=ids.filter(k=>!ex.has(k)).map(k=>[k,cnt[k]*10+(last.includes(k)?5:0)+R()]).sort((a,b)=>a[1]-b[1]).slice(0,2).map(x=>x[0]);
-    pick.forEach(k=>cnt[k]++);last=pick;return pick.map(k=>PEOPLE[k]);
+    pick.forEach(k=>cnt[k]++);last=pick;return pick.map(pname);
   });
 }
-const PRES=[["Gelado", "Zazá"], ["Z", "Markin"], ["Aly", "Leo"], ["Showshow", "Zozo"], ["Yushiro", "Bê"], ["Rafão", "Kaique"], ["Luiz", "Divo"], ["Yushiro", "Gelado"], ["Aly", "Rafão"], ["Divo", "Kaique"], ["Luiz", "Showshow"], ["Zazá", "Leo"], ["Z", "Zozo"], ["Markin", "Bê"], ["Z", "Rafão"], ["Gelado", "Zozo"], ["Luiz", "Bê"], ["Showshow", "Kaique"], ["Yushiro", "Leo"], ["Divo", "Aly"], ["Zazá", "Markin"], ["Yushiro", "Zozo"], ["Markin", "Kaique"], ["Luiz", "Rafão"], ["Divo", "Gelado"]]; // sorteio oficial (rodízio sem repetição)
-function presBad(r){const seen=new Set();let bad=0;r.forEach(pr=>{pr.forEach(x=>{if(seen.has(x))bad++;seen.add(x)});if(seen.size>=Object.keys(PEOPLE).length)seen.clear()});const ps=r.map(x=>[...x].sort().join('|'));return bad+ps.length-new Set(ps).size}
+const PRES=[["Aly", "Yushiro"], ["Convidado surpresa", "Z"], ["Zozo", "Rafão"], ["Luiz", "Showshow"], ["Gelado", "Bê"], ["Kaique", "Divo"], ["Markin", "Leo"], ["Zazá", "Luiz"], ["Kaique", "Yushiro"], ["Rafão", "Markin"], ["Showshow", "Convidado surpresa"], ["Gelado", "Divo"], ["Leo", "Bê"], ["Zazá", "Z"], ["Aly", "Zozo"], ["Kaique", "Zazá"], ["Gelado", "Rafão"], ["Showshow", "Z"], ["Luiz", "Leo"], ["Markin", "Convidado surpresa"], ["Aly", "Divo"], ["Yushiro", "Zozo"], ["Bê", "Rafão"], ["Gelado", "Convidado surpresa"], ["Divo", "Luiz"]]; // sorteio oficial (rodízio sem repetição)
+function presBad(r){const seen=new Set();let bad=0;r.forEach(pr=>{pr.forEach(x=>{if(seen.size>=POOL.length)seen.clear();if(seen.has(x))bad++;seen.add(x)})});const ps=r.map(x=>[...x].sort().join('|'));return bad+ps.length-new Set(ps).size}
 function goodDraw(cfg){let best=null,bb=1e9;for(let t=0;t<400;t++){const r=drawPres(cfg,(Math.random()*1e9)|0),b=presBad(r);if(b<bb){best=r;bb=b}if(!b)break}return best}
 /* ---- falas dos apresentadores (QR Code -> celular) ----
    FALAS[categoria-1] = {1:['fala','fala'], 2:['fala']} ; enquanto vazio, usa um roteiro provisório */
@@ -340,13 +342,13 @@ function falasDe(i){
     1:[`Boa noite, ZFORCE! Chegou a hora de mais uma categoria: ${c[1]}.`,`${c[3]}`,`Vamos aos indicados?`],
     2:[`${c[2]}`,`Os indicados são: ${lista(n)}.`,`E o prêmio vai para… (aponta para o telão)`]};
 }
-function falaHash(i,k,name){const p=pic(name);return`fala-${String(i+1).padStart(2,'0')}-${k}${p&&p.kind==='p'?'-'+p.imgs[0]:''}`}
+function falaHash(i,k,name){const p=pic(name);return`fala-${String(i+1).padStart(2,'0')}-${k}${name===GUEST?'-convidado':p&&p.kind==='p'?'-'+p.imgs[0]:''}`}
 function qrSVG(txt){try{if(typeof qrcode!=='function')return'';const q=qrcode(0,'M');q.addData(txt);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){return''}}
 function qrHTML(i,k,name){const svg=qrSVG(BASE+'#'+falaHash(i,k,name));return svg?`<div class="qr">${svg}<p><b>${esc(name)}</b>aponte a câmera do celular para ver sua fala</p></div>`:''}
 function falaView(i,k,id){
   document.body.classList.add('phone');prog.hidden=true;$('#marq').hidden=true;
   const c=C[i];if(!c){main.innerHTML='<p class="k">Fala não encontrada.</p>';return}
-  const f=falasDe(i),name=id&&PEOPLE[id]?PEOPLE[id]:`Pessoa ${k}`;
+  const f=falasDe(i),name=id&&pname(id)?pname(id):`Pessoa ${k}`;
   main.innerHTML=`<section class="fala">
     <p class="k">// categoria ${String(i+1).padStart(2,'0')}/25 · ${esc(c[0])}</p>
     <div class="who">${id&&PEOPLE[id]?`<img src="fotos/${id}.jpg" alt="">`:''}<div><p class="k">sua fala</p><h2>${esc(name)}</h2></div></div>
@@ -382,7 +384,7 @@ function route(){if(location.hash==='#mesa'){mesaView();return true}const m=/^#f
 function presHTML(i){const p=S.pres&&S.pres[i];if(!p)return'';return`<p class="pres"><span class="pk">// apresentam</span>${p.map(x=>`<span class="pp">${avatar(x)}${esc(x)}</span>`).join('<span class="pe">&amp;</span>')}</p>`}
 
 // Vencedores definidos pela coordenação (sobrepõem a votação). Índice = categoria-1.
-const FIX={7:{w:'Aly'},11:{n:['Bê','Luiz','Kaká'],w:'Bê'}};const DV=4;
+const FIX={7:{w:'Aly'},11:{n:['Bê','Luiz','Kaká'],w:'Bê'}};const DV=5;
 function applyFix(cfg){Object.entries(FIX).forEach(([k,f])=>{const c=cfg[k];if(!c)return;if(f.n)c.n=f.n.slice();let i=c.n.indexOf(f.w);if(i<0){i=c.n.indexOf(TBD);if(i<0)i=2;c.n[i]=f.w}c.w=i})}
 function defaults(){
   const d=_defaults();applyFix(d);return d;
@@ -407,7 +409,7 @@ function issues(i){
 let S;
 function load(){
   S={cfg:defaults(),rev:C.map(()=>false),i:-1,votes:false,pres:null,seen:{},stage:false};
-  try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.cfg)&&d.cfg.length===C.length){S.cfg=d.cfg;S.rev=d.rev||S.rev;S.votes=!!d.votes;if(d.dv!==DV)applyFix(S.cfg);if((d.dv||0)>=4&&Array.isArray(d.pres)&&d.pres.length===C.length)S.pres=d.pres}}catch(e){}
+  try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.cfg)&&d.cfg.length===C.length){S.cfg=d.cfg;S.rev=d.rev||S.rev;S.votes=!!d.votes;if(d.dv!==DV)applyFix(S.cfg);if((d.dv||0)>=5&&Array.isArray(d.pres)&&d.pres.length===C.length)S.pres=d.pres}}catch(e){}
   if(!S.pres)S.pres=PRES.map(x=>x.slice());
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify({cfg:S.cfg,rev:S.rev,votes:S.votes,dv:DV,pres:S.pres}))}catch(e){}}
@@ -450,11 +452,11 @@ function presStage(i){
       <p class="cq">Para apresentar a categoria <em>${esc(c[1])}</em>, uma salva de palmas para:</p>
     </div>
     <div class="noms two">${p.map((x,k)=>`<div class="pcol">
-      <div class="vf${pic(x)?' hp':''}" style="animation-delay:${.15+k*.25}s">
+      <div class="vf${pic(x)?' hp':''}${x===GUEST?' guest':''}" style="animation-delay:${.15+k*.25}s">
         ${phHTML(x)}${figHTML(x)}<span class="cn"></span>
         <span class="hud l"><span class="dot"></span>REC</span><span class="hud r">PALCO ${k+1}</span>
-        <span class="ini">${esc((x||'?').charAt(0))}</span>
-        <p class="nm">${esc(x)}</p><p class="nk">Apresenta</p>
+        <span class="ini">${x===GUEST?'?':esc((x||'?').charAt(0))}</span>
+        <p class="nm">${esc(x)}</p><p class="nk">${x===GUEST?'Alguém da plateia · apresenta':'Apresenta'}</p>
       </div>${qrHTML(i,k+1,x)}</div>`).join('')}
     </div>
     <div class="act"><button class="btn" id="pgo">Chamar os indicados →</button></div>
