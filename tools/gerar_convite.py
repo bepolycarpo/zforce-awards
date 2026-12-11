@@ -18,8 +18,9 @@ KEY = os.environ.get('XI_KEY', 'injetada-pelo-proxy')
 def um(job):
     vk, vid, t = job
     dest = os.path.join(RAIZ, 'sons', 'convite', vk, t['arquivo'])
-    corpo = json.dumps({'text': t['texto'], 'model_id': 'eleven_multilingual_v2',
-                        'voice_settings': {'stability': 0.4, 'similarity_boost': 0.85, 'style': 0.55, 'use_speaker_boost': True}}).encode()
+    # modelo v3 travado em portugues: sem sotaque nas vozes clonadas (aprovado pelo Be)
+    corpo = json.dumps({'text': t['texto'], 'model_id': 'eleven_v3', 'language_code': 'pt',
+                        'voice_settings': {'stability': 0.5, 'similarity_boost': 0.8}}).encode()
     req = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_96', data=corpo,
                                  headers={'Content-Type': 'application/json', 'Accept': 'audio/mpeg', 'xi-api-key': KEY})
     for tent in range(4):
