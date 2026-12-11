@@ -108,7 +108,7 @@ body.phone header .ib,body.phone .marq{display:none}
 .mesa .st{font-family:var(--mono);font-size:12px;color:var(--muted);margin:0}.mesa .st.on{color:#3ddc84}
 .mesa .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .mesa button{appearance:none;border:1px solid var(--line3);background:var(--surface);color:inherit;border-radius:12px;padding:16px 10px;font:700 16px/1.2 inherit;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;touch-action:manipulation;transition:transform .08s,background .2s}
-.mesa button span{font-size:30px;line-height:1}.mesa button:active,.mesa button.hit{transform:scale(.95);background:var(--accent);color:#fff}
+.mesa button span{font-size:30px;line-height:1}.mesa button:disabled{opacity:.35;cursor:not-allowed}.mesa button:active:not(:disabled),.mesa button.hit{transform:scale(.95);background:var(--accent);color:#fff}
 .toast-som{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--accent);color:#fff;font-weight:800;padding:10px 20px;border-radius:999px;z-index:60;font-size:20px;animation:tsom 1.6s forwards;pointer-events:none}
 @keyframes tsom{0%{opacity:0;transform:translate(-50%,20px)}15%,75%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
 body.phone main{justify-content:flex-start!important;align-items:stretch!important;padding-top:20px!important}.fala li:only-child::before{display:none}
@@ -234,7 +234,7 @@ textarea{width:100%;min-height:110px;font:13px var(--mono);background:var(--bg);
     <span class="sp"></span>
     <button class="ib" id="bSnd" aria-pressed="true">Som ligado</button>
     <button class="ib" id="bRolTop">🎰 Roleta</button><button class="ib" id="bList">Categorias</button>
-    <button class="ib" id="bBack">Bastidores</button>
+    <button class="ib" id="bBack" hidden>Bastidores</button>
     <button class="ib" id="bFull">Tela cheia</button>
   </header>
   <div class="prog" id="prog" hidden></div>
@@ -389,7 +389,7 @@ function guestView(i,ids){
     <p class="note" style="font-size:15px;color:inherit">Você sobe ao palco no lugar de quem faltar. Leia a fala dessa pessoa:</p>
     ${[1,2].map(k=>`<h3 class="k" style="margin:6px 0 -6px;font-size:14px">se faltar ${esc(nm(k))}</h3><ol>${(f[k]||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`).join('')}
     ${mesaHTML()}
-  </section>`;bindMesa();
+  </section>`;bindMesa(i);
 }
 function falaView(i,k,id){
   document.body.classList.add('phone');prog.hidden=true;$('#marq').hidden=true;
@@ -402,35 +402,39 @@ function falaView(i,k,id){
     <ol>${(f[k]||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ol>
     ${f.prov?'<p class="note">Roteiro provisório: o texto oficial ainda vai ser cadastrado.</p>':''}
     ${mesaHTML()}
-  </section>`;bindMesa();
+  </section>`;bindMesa(i);
 }
 /* ---- mesa de sons: botões no celular, som no telão (capability room) ---- */
 const MEMES=[['boom','Vine Boom','💥'],['faaah','FAAAH','😱'],['kiko','Risada do Kiko','🤣'],['ilarie','Ilariê troll','🎵'],['amongus','Among Us','🔪'],['engracado','Tá tão engraçado hoje','😐'],['charlene','Não acredito, Charlene','🙄'],['bemamigos','Bem, amigos…','🎙️'],['gato','Gato rindo','🐱'],['palmas','Aplausos','👏']];
 const memeURL=k=>k==='palmas'?'sons/palco.mp3':`sons/memes/${k}.mp3`;
-let ROOM=null,roomOn=false,memeSeq=0,memeLocal=null;
+let ROOM=null,roomOn=false,memeSeq=0,memeLocal=null,mesaCat=null,telaI=null,telaSeen=0;
+// só toca no telão o som de quem está com a categoria no palco agora (ou da #mesa da coordenação)
+const somLiberado=c=>c==='mesa'||(typeof c==='number'&&c>=0&&c===S.i);
+const mesaAberta=()=>mesaCat==='mesa'||telaI===null||Date.now()-telaSeen>15000||telaI===mesaCat;
 /* fora do claude.ai: canal em tempo real do Supabase (só broadcast, não grava nada) */
 const SUPA={url:'https://cctitnxcqkgehtxprokn.supabase.co',key:'sb_publishable_HpvwG2ZGsaiCVi5PPWjRGA_07lV1pxU'};let supaCh=null,supaOn=false;
 function supaInit(onSom){if(supaCh||!SUPA.url||!SUPA.key||!(window.supabase&&supabase.createClient))return;try{const cl=supabase.createClient(SUPA.url,SUPA.key);
-  supaCh=cl.channel('zforce-awards-mesa',{config:{broadcast:{self:false}}});if(onSom)supaCh.on('broadcast',{event:'som'},m=>{const k=m&&m.payload&&m.payload.k;if(typeof k==='string')onSom(k)});
+  supaCh=cl.channel('zforce-awards-mesa',{config:{broadcast:{self:false}}});if(onSom)supaCh.on('broadcast',{event:'som'},m=>{const k=m&&m.payload&&m.payload.k;if(typeof k==='string')onSom(k,m.payload.c)});else supaCh.on('broadcast',{event:'estado'},m=>{const i=m&&m.payload&&m.payload.i;if(typeof i==='number'){telaI=i;telaSeen=Date.now();mesaStatus()}});
   supaCh.subscribe(st=>{supaOn=st==='SUBSCRIBED';mesaStatus()})}catch(e){supaCh=null}}
 const roomP=(window.claude&&claude.use?claude.use('room'):Promise.resolve(null)).catch(()=>null).then(r=>{ROOM=r;if(r&&r.onConnection)r.onConnection(c=>{roomOn=c;mesaStatus()},()=>{roomOn=false;mesaStatus()});return r});
 function playLocal(k){try{if(memeLocal)memeLocal.pause();memeLocal=new Audio(memeURL(k));memeLocal.play().catch(()=>{})}catch(e){}}
-function mesaStatus(){const el=$('#mesaSt');if(!el)return;const on=roomOn||supaOn;el.className='st'+(on?' on':'');el.textContent=on?'● conectado ao telão: o som sai na caixa de som':'○ sem conexão com o telão: o som toca aqui no celular'}
+function mesaStatus(){const el=$('#mesaSt');if(!el)return;const on=roomOn||supaOn,ab=mesaAberta();el.className='st'+(on&&ab?' on':'');el.textContent=!on?'○ sem conexão com o telão: o som toca aqui no celular':ab?'● conectado ao telão: o som sai na caixa de som':'🔒 Mesa travada: os sons só funcionam enquanto a sua categoria estiver no telão.';main.querySelectorAll('[data-meme]').forEach(b=>{b.disabled=on&&!ab})}
 function mesaHTML(){return`<section class="mesa"><h3>Mesa de sons</h3><p class="st" id="mesaSt"></p><div class="grid">${MEMES.map(([k,t,e])=>`<button data-meme="${k}"><span>${e}</span>${esc(t)}</button>`).join('')}</div></section>`}
-function bindMesa(){supaInit(null);mesaStatus();main.querySelectorAll('[data-meme]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.meme;b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),250);
-  if(ROOM&&roomOn){ROOM.presence({som:{k,n:Date.now()+':'+(++memeSeq)}}).catch(()=>playLocal(k))}else if(supaCh&&supaOn){supaCh.send({type:'broadcast',event:'som',payload:{k}}).catch(()=>playLocal(k))}else playLocal(k)}))}
+function bindMesa(cat){mesaCat=cat;supaInit(null);roomP.then(r=>{if(r&&r.onPeers)r.onPeers(ch=>{ch.joined.concat(ch.updated).forEach(p=>{const t=p.presence&&p.presence.tela;if(typeof t==='number'){telaI=t;telaSeen=Date.now();mesaStatus()}})})});setInterval(mesaStatus,3000);mesaStatus();main.querySelectorAll('[data-meme]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.meme;if(b.disabled)return;b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),250);
+  if(ROOM&&roomOn){ROOM.presence({som:{k,c:mesaCat,n:Date.now()+':'+(++memeSeq)}}).catch(()=>playLocal(k))}else if(supaCh&&supaOn){supaCh.send({type:'broadcast',event:'som',payload:{k,c:mesaCat}}).catch(()=>playLocal(k))}else playLocal(k)}))}
 // telão: toca o som pedido por um celular
 const memeSeen={};let memeBuf={},memeNode=null,memeLast=0;
-function telaoMeme(k){const m=MEMES.find(x=>x[0]===k);if(!m)return;const now=Date.now();if(now-memeLast<350)return;memeLast=now;
+function telaoMeme(k,cat){const m=MEMES.find(x=>x[0]===k);if(!m||!somLiberado(cat))return;const now=Date.now();if(now-memeLast<900)return;memeLast=now;
   const c=ac();const go=buf=>{try{if(memeNode)memeNode.stop()}catch(e){}const s=c.createBufferSource(),g=c.createGain();g.gain.value=.9;s.buffer=buf;s.connect(g);g.connect(A.m||c.destination);s.start();memeNode=s};
   if(c&&A.on&&memeBuf[k])go(memeBuf[k]);else if(c&&A.on)fetch(memeURL(k)).then(r=>r.arrayBuffer()).then(a=>c.decodeAudioData(a)).then(b=>{memeBuf[k]=b;go(b)}).catch(()=>{});
   const t=document.createElement('div');t.className='toast-som';t.textContent=m[2]+' '+m[1];document.body.appendChild(t);setTimeout(()=>t.remove(),1700)}
 const memeBoot=Date.now();function telaoListen(){supaInit(telaoMeme);roomP.then(r=>{if(!r||!r.onPeers)return;r.onPeers(ch=>{
   const fresh=Date.now()-memeBoot>4000;
   ch.joined.forEach(p=>{const s=p.presence&&p.presence.som;if(s&&typeof s==='object'&&!fresh)memeSeen[p.peer]=s.n});
-  ch.joined.concat(ch.updated).forEach(p=>{if(p.sameTab)return;const s=p.presence&&p.presence.som;if(!s||typeof s!=='object'||typeof s.k!=='string')return;if(memeSeen[p.peer]===s.n)return;memeSeen[p.peer]=s.n;telaoMeme(s.k)})})})}
+  ch.joined.concat(ch.updated).forEach(p=>{if(p.sameTab)return;const s=p.presence&&p.presence.som;if(!s||typeof s!=='object'||typeof s.k!=='string')return;if(memeSeen[p.peer]===s.n)return;memeSeen[p.peer]=s.n;telaoMeme(s.k,s.c)})})});
+  let lastI=null,lastT=0;setInterval(()=>{const now=Date.now();if(S.i===lastI&&now-lastT<5000)return;lastI=S.i;lastT=now;try{if(supaCh&&supaOn)supaCh.send({type:'broadcast',event:'estado',payload:{i:S.i}})}catch(e){}try{if(ROOM&&roomOn)ROOM.presence({tela:S.i}).catch(()=>{})}catch(e){}},1000)}
 function mesaView(){document.body.classList.add('phone');prog.hidden=true;$('#marq').hidden=true;
-  main.innerHTML=`<section class="fala"><p class="k">// ZFORCE AWARDS 2026</p>${mesaHTML()}</section>`;bindMesa()}
+  main.innerHTML=`<section class="fala"><p class="k">// ZFORCE AWARDS 2026</p>${mesaHTML()}</section>`;bindMesa('mesa')}
 /* ---- roleta de desafios ---- */
 const RGUEST='Convidado';
 const FILMES=[["Que a Força esteja com você.", "Star Wars"], ["Luke, eu sou seu pai.", "Star Wars: O Império Contra-Ataca"], ["Faça ou não faça. Tentativa não há.", "Star Wars: O Império Contra-Ataca"], ["Ao infinito e além!", "Toy Story"], ["Hasta la vista, baby.", "O Exterminador do Futuro 2"], ["Eu voltarei.", "O Exterminador do Futuro"], ["Eu vejo gente morta.", "O Sexto Sentido"], ["Meu precioso…", "O Senhor dos Anéis"], ["Você não passará!", "O Senhor dos Anéis: A Sociedade do Anel"], ["Houston, temos um problema.", "Apollo 13"], ["Eu sou o rei do mundo!", "Titanic"], ["Por que tão sério?", "Batman: O Cavaleiro das Trevas"], ["Eu sou o Batman.", "Batman"], ["Hakuna Matata!", "O Rei Leão"], ["Lembre-se de quem você é.", "O Rei Leão"], ["Eu sou Groot.", "Guardiões da Galáxia"], ["Eu sou o Homem de Ferro.", "Vingadores: Ultimato"], ["Eu sou inevitável.", "Vingadores: Ultimato"], ["Vingadores… avante!", "Vingadores: Ultimato"], ["Wakanda para sempre!", "Pantera Negra"], ["Com grandes poderes vêm grandes responsabilidades.", "Homem-Aranha"], ["Hulk esmaga!", "Os Vingadores"], ["Corre, Forrest, corre!", "Forrest Gump"], ["A vida é como uma caixa de chocolates.", "Forrest Gump"], ["Continue a nadar!", "Procurando Nemo"], ["Livre estou, livre estou!", "Frozen"], ["Você é um bruxo, Harry.", "Harry Potter e a Pedra Filosofal"], ["Dobby é um elfo livre!", "Harry Potter e a Câmara Secreta"], ["Expecto Patronum!", "Harry Potter"], ["Isso é Esparta!", "300"], ["Pílula azul ou pílula vermelha?", "Matrix"], ["Grande Scott!", "De Volta para o Futuro"], ["Ogros são como cebolas.", "Shrek"], ["Já chegamos?", "Shrek 2"], ["E.T. telefone, minha casa.", "E.T. – O Extraterrestre"], ["Vamos precisar de um barco maior.", "Tubarão"], ["Adriaaaana!", "Rocky"], ["Pede pra sair!", "Tropa de Elite"], ["Não sei, só sei que foi assim.", "O Auto da Compadecida"], ["Pelos poderes de Grayskull… eu tenho a força!", "He-Man"], ["O inverno está chegando.", "Game of Thrones"], ["Eu bebo e sei das coisas.", "Game of Thrones"]];
@@ -686,9 +690,9 @@ function list(){S.stage=false;
 }
 
 /* bastidores */
-function panel(){
+function panel(){if(!isAdm()){admUI();return}
   const p=$('#panel'),pend=C.map((_,i)=>issues(i)).filter(x=>x.length).length;
-  p.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2>Bastidores</h2><button class="ib" id="close">Fechar</button></div>
+  p.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2>Bastidores</h2><span style="display:flex;gap:8px"><button class="ib" id="admOut">Sair do admin</button><button class="ib" id="close">Fechar</button></span></div>
   <p>Ajuste indicados e vencedores antes da cerimônia. Começa com a apuração da primeira fase (14 votos). Fica salvo neste navegador: use “Copiar configuração” para levar a outro computador.</p>
   <p><b style="color:var(--warn)">${pend} categoria(s) pedem decisão</b> (empate ou indicado faltando).</p>
   <div class="tools"><button class="ib" id="cp">Copiar configuração</button><button class="ib" id="pt">Colar configuração</button><button class="ib" id="vt">${S.votes?'Esconder':'Mostrar'} votos após revelar</button><button class="ib" id="rs">Reiniciar revelações</button><button class="ib" id="rd">Voltar à apuração original</button><button class="ib" id="rp">Sortear apresentadores de novo</button></div>
@@ -700,7 +704,7 @@ function panel(){
     <datalist id="dl${i}">${Object.keys(c[4]).map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
   </div>`}).join('')}`;
   $('#drawer').hidden=false;
-  $('#close').onclick=closeP;
+  $('#close').onclick=closeP;$('#admOut').onclick=()=>{admLogout();closeP()};
   p.querySelectorAll('.row').forEach(row=>{
     const i=+row.dataset.i;
     row.querySelectorAll('input[type=text]').forEach(inp=>inp.onchange=()=>{S.cfg[i].n[+inp.dataset.k]=inp.value.trim()||TBD;save();refreshFlags(row,i)});
@@ -733,6 +737,16 @@ $('#bSnd').onclick=()=>{setSound(!A.on);SFX.click()};
 setSound(A.on);
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!['rev','bSnd','next','skip'].includes(b.id))SFX.click()},true);
 $('#bBack').onclick=panel;
+// acesso de administrador: só quem tem a senha vê os Bastidores (fica salvo neste aparelho)
+const ADM_H='556bf45e431d0262be9a07092ae8cfa7da5eb4739176787e9455373b636be50d',ADM_K='zforce-awards-admin';
+const isAdm=()=>{try{return localStorage.getItem(ADM_K)===ADM_H}catch(e){return false}};
+function admUI(){$('#bBack').hidden=!isAdm()}
+async function admLogin(){const pw=prompt('Senha de administrador:');if(!pw)return false;let h='';try{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw));h=[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){}
+  if(h!==ADM_H){alert('Senha errada.');return false}try{localStorage.setItem(ADM_K,h)}catch(e){}admUI();return true}
+function admLogout(){try{localStorage.removeItem(ADM_K)}catch(e){}admUI()}
+admUI();
+if(location.hash==='#admin'){history.replaceState(null,'',location.pathname);setTimeout(async()=>{if(isAdm()||await admLogin())panel()},300)}
+
 $('#drawer').onclick=e=>{if(e.target.id==='drawer')closeP()};
 $('#bFull').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>toast('Tela cheia indisponível aqui'))}catch(e){toast('Tela cheia indisponível aqui')}};
 addEventListener('keydown',e=>{
