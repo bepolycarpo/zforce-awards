@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZFORCE AWARDS 2026</title>
+<meta name="claude:search" content="App de cerimônia de premiação no estilo Oscar, com 25 categorias e três indicados em cada uma. O apresentador abre cada categoria, mostra os indicados em molduras de câmera e aperta Revelar vencedor para uma contagem regressiva e a revelação com confete. Visual escuro com magenta e letras largas em caixa alta, como um palco de transmissão ao vivo. Tem modo bastidores para ajustar indicados e vencedores.">
+<style>
+/* VOICE: noite de gala transmitida ao vivo pela própria ZFORCE: nerd, festiva, direta
+   IDEA: o visor da câmera de cobertura do site (cantos de mira, REC, HUD em mono) virando palco de premiação
+   PICTURE: três molduras de visor com os indicados; a vencedora acende em magenta com confete
+   COLOUR/TYPE: preto #0C0B14, magenta #E10178/#FF5CAD, amarelo #FFD23F só no selo de vencedor; Archivo larga + JetBrains Mono, fontes do site
+   LAYOUT: cabeçalho fino, categoria grande, três visores lado a lado (empilham no celular), botão pílula central */
+@font-face{font-family:'Archivo';font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url(archivo.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:500 700;font-display:swap;src:url(jbm.woff2) format('woff2')}
+:root{--bg:#0C0B14;--deep:#08070E;--band:#110F1B;--surface:#15131F;--frame:#1D1A2B;--line:#221F33;--line3:#3A3554;
+--text:#F4F2FA;--text2:#C9C4DB;--muted:#A9A3BF;--accent:#E10178;--pink:#FF5CAD;--warn:#FFD23F;
+--display:"Archivo",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--display);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.k{margin:0;font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--pink)}
+.app{min-height:100%;display:flex;flex-direction:column;background:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(225,1,120,.16),transparent 70%),var(--bg)}
+header{display:flex;align-items:center;gap:16px;padding:14px max(4vw,16px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+header img{height:22px;width:auto;display:block}
+header .k{color:var(--muted)}
+.sp{flex:1}
+.ib{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line3);background:transparent;font-weight:700;font-size:14px;color:var(--text2)}
+.ib:hover{border-color:var(--pink);color:var(--pink)}
+#bSnd[aria-pressed=false]{color:var(--muted);text-decoration:line-through}
+.prog{display:flex;gap:3px;padding:0 max(4vw,16px);margin-top:14px}
+.prog i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.prog i.d{background:var(--accent)}.prog i.c{background:var(--text)}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,4vw,56px) max(4vw,16px) clamp(28px,4vw,48px);max-width:1320px;width:100%;margin:0 auto}
+[hidden]{display:none!important}
+
+/* abertura */
+.intro{text-align:center;display:flex;flex-direction:column;align-items:center;gap:26px}
+.intro img{width:min(360px,70vw)}
+.h1{margin:0;font-weight:850;font-stretch:125%;font-size:clamp(44px,8vw,112px);line-height:.95;letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance}
+.h1 b{color:var(--accent);font-weight:inherit}
+.cur{display:inline-block;width:.42em;height:.74em;margin-left:.08em;background:var(--accent);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{margin:0;font-size:clamp(17px,1.6vw,20px);color:var(--text2);max-width:36em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:0 34px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:800;font-stretch:112%;font-size:18px;text-transform:uppercase;letter-spacing:.02em;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px -10px rgba(225,1,120,.8)}
+.btn.gh{background:transparent;border:1px solid var(--pink);color:var(--pink)}
+.reset{margin-top:8px;display:flex;flex-direction:column;align-items:center}
+.rzc{background:var(--surface);border:1px solid var(--line3);border-radius:12px;padding:20px 22px;max-width:520px;display:flex;flex-direction:column;gap:16px}
+.rzc p{margin:0;color:var(--text2)}
+.rzc .btn{min-height:50px;font-size:15px;padding:0 24px}
+.marq{overflow:hidden;background:var(--accent);padding:14px 0;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marq div{display:flex;width:max-content;animation:mq 60s linear infinite}
+.marq span{white-space:nowrap;padding-right:28px;font-weight:800;font-stretch:125%;font-size:20px;text-transform:uppercase;color:#fff}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* categoria */
+.cat{display:flex;flex-direction:column;gap:clamp(22px,3vw,36px)}
+.chead{display:flex;flex-direction:column;gap:12px;max-width:980px}
+.ct{margin:0;font-weight:850;font-stretch:122%;font-size:clamp(32px,4.4vw,62px);line-height:1;letter-spacing:-.015em;text-transform:uppercase;text-wrap:balance}
+.pres{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:16px 0 0;font-weight:800;font-stretch:112%;text-transform:uppercase;font-size:15px;letter-spacing:.02em}.pres .pk{font-family:var(--mono);font-weight:500;font-stretch:100%;text-transform:none;color:var(--pink);font-size:13px;margin-right:4px}.pres .pp{display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;border:1px solid var(--line3);border-radius:999px;background:var(--surface)}.pres .pp .av{width:30px;height:30px}.pres .pe{color:var(--muted)}
+.cq{margin:0;color:var(--text2);font-size:clamp(16px,1.5vw,19px);max-width:46em}
+.cq em{color:var(--pink);font-style:normal}
+.pcol{display:flex;flex-direction:column;gap:12px;align-items:center}.pcol .vf{width:100%}
+.qr{display:flex;align-items:center;gap:12px;background:#fff;color:#0C0B14;border-radius:10px;padding:8px 14px 8px 8px;box-shadow:0 0 0 2px var(--accent)}
+.qr svg{width:clamp(84px,11vh,124px);height:auto;display:block}.qr p{margin:0;font-family:var(--mono);font-size:12px;line-height:1.35;max-width:12em}.qr b{display:block;font-family:inherit;font-size:14px}
+.fala{max-width:640px;margin:0 auto;padding:8px 0 40px;display:flex;flex-direction:column;gap:18px}
+.fala .who{display:flex;align-items:center;gap:14px}.fala .who img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:3px solid var(--accent)}
+.fala h2{margin:0;font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:clamp(26px,7vw,40px);line-height:1.05}
+.fala ol{margin:0;padding:0;list-style:none;counter-reset:f;display:flex;flex-direction:column;gap:14px}
+.fala li{counter-increment:f;background:var(--surface);border:1px solid var(--line3);border-left:4px solid var(--accent);border-radius:10px;padding:16px 18px;font-size:clamp(20px,5.4vw,26px);line-height:1.4}
+.fala li::before{content:"Fala " counter(f);display:block;font-family:var(--mono);font-size:12px;color:var(--pink);margin-bottom:6px}
+.fala .note{font-family:var(--mono);font-size:12px;color:var(--muted)}
+body.phone header .ib,body.phone .marq{display:none}
+.mesa{margin-top:10px;display:flex;flex-direction:column;gap:12px}.mesa h3{margin:0;font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:22px}
+.mesa .st{font-family:var(--mono);font-size:12px;color:var(--muted);margin:0}.mesa .st.on{color:#3ddc84}
+.mesa .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mesa button{appearance:none;border:1px solid var(--line3);background:var(--surface);color:inherit;border-radius:12px;padding:16px 10px;font:700 16px/1.2 inherit;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;touch-action:manipulation;transition:transform .08s,background .2s}
+.mesa button span{font-size:30px;line-height:1}.mesa button:active,.mesa button.hit{transform:scale(.95);background:var(--accent);color:#fff}
+.toast-som{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--accent);color:#fff;font-weight:800;padding:10px 20px;border-radius:999px;z-index:60;font-size:20px;animation:tsom 1.6s forwards;pointer-events:none}
+@keyframes tsom{0%{opacity:0;transform:translate(-50%,20px)}15%,75%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+body.phone main{justify-content:flex-start!important;align-items:stretch!important;padding-top:20px!important}.fala li:only-child::before{display:none}
+.noms.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:min(760px,calc((100vh - 540px)*1.6));min-width:min(100%,520px);width:100%;margin:0 auto}.noms.two .vf{aspect-ratio:4/5}
+.noms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.vf{--c:14px;position:relative;aspect-ratio:1/1;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 26px 26px;
+background:radial-gradient(circle at 50% 38%,#2A2540,var(--frame) 70%);
+transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s,filter .6s,box-shadow .6s;animation:in .55s cubic-bezier(.2,.8,.2,1) both}
+.vf:nth-child(2){animation-delay:.12s}.vf:nth-child(3){animation-delay:.24s}
+@keyframes in{from{opacity:0;transform:translateY(24px)}}
+.cn{position:absolute;inset:0;pointer-events:none;z-index:3;--c:14px;background:linear-gradient(#F4F2FA,#F4F2FA) top var(--c) left var(--c)/22px 2px no-repeat,linear-gradient(#F4F2FA,#F4F2FA) top var(--c) left var(--c)/2px 22px no-repeat,
+linear-gradient(#F4F2FA,#F4F2FA) top var(--c) right var(--c)/22px 2px no-repeat,linear-gradient(#F4F2FA,#F4F2FA) top var(--c) right var(--c)/2px 22px no-repeat,
+linear-gradient(#F4F2FA,#F4F2FA) bottom var(--c) left var(--c)/22px 2px no-repeat,linear-gradient(#F4F2FA,#F4F2FA) bottom var(--c) left var(--c)/2px 22px no-repeat,
+linear-gradient(#F4F2FA,#F4F2FA) bottom var(--c) right var(--c)/22px 2px no-repeat,linear-gradient(#F4F2FA,#F4F2FA) bottom var(--c) right var(--c)/2px 22px no-repeat}
+.ph{position:absolute;inset:0;display:flex;gap:2px;z-index:0}
+.ph img{flex:1;width:0;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.ph.logo{background:#1A1230}.ph.logo img{object-fit:contain;padding:14% 10% 34%}
+.vf.hp::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,7,14,.55),transparent 22%,transparent 48%,rgba(8,7,14,.94))}
+.vf.hp .ini{display:none}
+.vf .fig{position:absolute;right:10px;bottom:8px;height:42%;width:auto;z-index:2;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6));transform:translateY(8px) rotate(4deg);transition:transform .5s}
+.vf:hover .fig{transform:translateY(0) rotate(0)}
+.hud{z-index:3;position:absolute;font-family:var(--mono);font-size:12px;color:var(--text);top:24px}
+.hud.l{left:44px;display:flex;align-items:center;gap:8px;font-weight:700}
+.hud.r{right:44px;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);animation:blink 1.1s steps(1) infinite}
+.ini{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-weight:900;font-stretch:125%;font-size:clamp(60px,9vw,128px);line-height:1;color:rgba(244,242,250,.07);text-transform:uppercase;pointer-events:none}
+.nm{z-index:2;margin:0;font-weight:850;font-stretch:118%;font-size:clamp(22px,2.6vw,36px);line-height:1.05;text-transform:uppercase;overflow-wrap:anywhere;position:relative}
+.nk{z-index:2;margin:6px 0 0;font-family:var(--mono);font-size:12px;color:var(--muted);position:relative}
+.seal{z-index:4;position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.3) rotate(-8deg);opacity:0;font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:.14em;background:var(--warn);color:var(--bg);padding:8px 14px;border-radius:4px;white-space:nowrap}
+.noms.done .vf{opacity:.32;filter:grayscale(1);transform:scale(.96)}
+.noms.done .vf.win{opacity:1;filter:none;transform:scale(1.04);z-index:1;box-shadow:0 0 0 2px var(--accent),0 24px 70px -18px rgba(225,1,120,.9);
+background-color:transparent}
+.noms.done .vf.win::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(circle at 50% 40%,transparent 45%,rgba(225,1,120,.5));animation:glow 2.4s ease-in-out infinite alternate}
+/* destaque do vencedor */
+.spot{position:fixed;inset:0;z-index:42;display:flex;overflow:auto;padding:24px max(4vw,16px);background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(225,1,120,.35),transparent 70%),rgba(8,7,14,.96)}
+.spot::before{content:"";position:fixed;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,92,173,.07) 0 6deg,transparent 6deg 18deg);animation:rays 40s linear infinite;pointer-events:none}
+@keyframes rays{to{transform:rotate(360deg)}}
+.sbox{margin:auto;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;max-width:1240px;width:100%}
+.sph{position:relative;height:min(72vh,640px);aspect-ratio:4/5;border-radius:10px;overflow:visible;animation:zoom .8s cubic-bezier(.2,1.2,.3,1) both}
+.sph .inner{position:absolute;inset:0;border-radius:10px;overflow:hidden;box-shadow:0 0 0 3px var(--accent),0 30px 90px -20px rgba(225,1,120,.9);background:radial-gradient(circle at 50% 40%,#3A2558,#1A1230)}
+.sph .ph{z-index:0}
+.sph .big{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-stretch:125%;font-size:clamp(120px,22vh,240px);color:rgba(244,242,250,.18);text-transform:uppercase}
+.sph .cn{--c:18px}
+.sph .hud{top:30px}.sph .hud.l{left:52px}.sph .hud.r{right:52px}
+.sph .fig{position:absolute;left:-13%;bottom:-6%;height:48%;width:auto;z-index:5;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6));animation:figpop .7s .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes zoom{from{transform:scale(.6);opacity:0}}
+@keyframes figpop{from{transform:scale(.2) rotate(-20deg);opacity:0}to{transform:rotate(6deg)}}
+.stx{display:flex;flex-direction:column;gap:16px;animation:in .7s .25s cubic-bezier(.2,.8,.2,1) both}
+.stx .badge{align-self:flex-start;font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:.14em;background:var(--warn);color:var(--bg);padding:8px 14px;border-radius:4px;transform:rotate(-2deg)}
+.stx .wn{margin:0;font-weight:900;font-stretch:125%;font-size:clamp(44px,7vw,110px);line-height:.95;text-transform:uppercase;letter-spacing:-.02em;overflow-wrap:normal;word-break:normal;hyphens:none;text-wrap:balance;text-shadow:0 0 40px rgba(225,1,120,.6)}
+.stx .wc{margin:0;font-weight:800;font-stretch:112%;font-size:clamp(18px,2vw,26px);text-transform:uppercase;color:var(--pink)}
+.stx .act{justify-content:flex-start;margin-top:10px}
+@media (max-width:860px){.sbox{grid-template-columns:1fr;justify-items:center;text-align:center}.sph{height:min(52vh,460px)}.stx{align-items:center}.stx .badge{align-self:center}.stx .act{justify-content:center}.sph .fig{left:-8%;height:40%}.stx .wn{font-size:clamp(30px,9.5vw,64px)}}
+.av{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--accent);flex:none}
+.cell .who{display:flex;align-items:center;gap:10px}
+@keyframes glow{to{opacity:.55}}
+.noms.done .vf.win .seal{opacity:1;transform:translate(-50%,-50%) rotate(-4deg);transition:all .5s .25s cubic-bezier(.2,1.6,.4,1)}
+.noms.done .vf.win .ini{color:rgba(255,255,255,.14)}
+.noms.done .vf.win .nk{color:var(--text)}
+.act{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}
+.nav .k{color:var(--muted);text-align:center}
+.nav .ib{white-space:nowrap}
+.noms.done.st .vf{animation:none}
+
+/* contagem */
+.cd{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(8,7,14,.86);backdrop-filter:blur(6px)}
+.cd .n{font-weight:900;font-stretch:125%;font-size:clamp(140px,30vw,360px);line-height:1;color:var(--text);text-shadow:0 0 60px rgba(225,1,120,.8);animation:pop .7s ease-out both}
+.cd .k{position:absolute;bottom:14vh;left:0;right:0;text-align:center;font-size:15px}
+.cd::after{content:"";position:absolute;left:8vw;right:8vw;top:20vh;height:2px;background:var(--pink);opacity:.6;animation:scan 2.1s ease-in-out infinite alternate}
+@keyframes pop{from{transform:scale(1.8);opacity:0}30%{opacity:1}to{transform:scale(.9);opacity:.2}}
+@keyframes scan{to{top:80vh}}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
+
+/* lista e final */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.cell{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-height:96px}
+.cell:hover{border-color:var(--pink)}
+.cell b{font-weight:800;font-stretch:112%;text-transform:uppercase;font-size:15px;line-height:1.2}
+.cell span{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.cell .w{color:var(--warn);font-family:var(--display);font-weight:800;font-size:17px;text-transform:uppercase;font-stretch:112%}
+.cell.cur2{border-color:var(--text)}
+.sec-h{margin:28px 0 12px;font-family:var(--mono);font-size:13px;color:var(--pink)}
+
+/* bastidores */
+.drawer{position:fixed;inset:0;z-index:50;background:rgba(5,4,10,.7);display:flex;justify-content:flex-end}
+.panel{width:min(760px,100%);height:100%;overflow:auto;background:var(--band);border-left:1px solid var(--line3);padding:24px clamp(16px,3vw,32px) 60px}
+.panel h2{margin:0 0 6px;font-weight:850;font-stretch:118%;font-size:28px;text-transform:uppercase}
+.panel p{color:var(--text2);margin:0 0 14px;font-size:15px}
+.row{border-top:1px solid var(--line);padding:16px 0;display:grid;gap:10px}
+.row h3{margin:0;font-size:16px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.flag{font-family:var(--mono);font-size:11px;font-weight:700;background:var(--warn);color:var(--bg);padding:3px 8px;border-radius:4px}
+.votes{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fields label{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.fields input[type=text]{font:16px var(--display);padding:9px 10px;background:var(--bg);color:var(--text);border:1px solid var(--line3);border-radius:6px;width:100%}
+.fields .wr{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2)}
+.fields input[type=radio]{accent-color:var(--accent);width:18px;height:18px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px}
+textarea{width:100%;min-height:110px;font:13px var(--mono);background:var(--bg);color:var(--text);border:1px solid var(--line3);border-radius:6px;padding:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--text);color:var(--bg);font-weight:700;padding:10px 18px;border-radius:999px}
+
+@media (max-width:760px){
+  .noms{grid-template-columns:1fr}.noms.two{grid-template-columns:1fr 1fr;gap:10px}.noms.two .vf{padding:14px}.noms.two .nm{font-size:20px;padding-right:0}.noms.two .hud{display:none}.noms.two .fig{height:40%}
+  .seal{left:auto;right:18px;top:auto;bottom:24px;transform:scale(.3);font-size:12px}
+  .noms.done .vf.win .seal{transform:rotate(-3deg)}
+  .nm{padding-right:120px}
+  header{gap:8px}.ib{min-height:40px;padding:0 12px;font-size:13px}
+  #bFull{display:none}
+  .vf{aspect-ratio:4/3.4}
+  .ini{font-size:64px}
+  .fields{grid-template-columns:1fr}
+  header .k{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <img src="logo.svg" alt="ZFORCE">
+    <p class="k">// AWARDS 2026 · cerimônia</p>
+    <span class="sp"></span>
+    <button class="ib" id="bSnd" aria-pressed="true">Som ligado</button>
+    <button class="ib" id="bList">Categorias</button>
+    <button class="ib" id="bBack">Bastidores</button>
+    <button class="ib" id="bFull">Tela cheia</button>
+  </header>
+  <div class="prog" id="prog" hidden></div>
+  <main id="main"></main>
+  <div class="marq" id="marq"><div></div></div>
+</div>
+<div class="cd" id="cd" hidden><p class="n" id="cdn">3</p><p class="k" id="cdk"></p></div>
+<canvas id="fx" hidden></canvas>
+<div class="drawer" id="drawer" hidden><div class="panel" id="panel"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+{
+const C=[
+['Hall da Fama','Melhor Edição de Humor','Quem mais se destacou criando vídeos engraçados, com cortes, efeitos sonoros e memes?','Transforma uma gravação desastrosa em uma obra-prima da comédia.',{McLovin:12,'Bê':1,Marquim:1}],
+['Hall da Fama','Ideia do Ano','Quem apresentou as ideias mais criativas, interessantes e úteis para a ZFORCE?','Começa com “tive uma ideia” e termina com um projeto inteiro.',{'Bê':12,'Zoel (Zozô)':1,Leozeira:1}],
+['Hall da Fama','Vídeo do Ano','Qual produção mais se destacou pela qualidade, criatividade e impacto durante 2026?','Aquele vídeo que dá orgulho de assistir novamente.',{'Vem Dar uma Volta pelo Ostara':9,'Por Trás de Vozes Inesquecíveis':3,'Contagem, o Geek Festival':2}],
+['Hall da Fama','Apresentador do Ano','Quem mais se destacou apresentando conteúdos, entrevistas e vídeos com carisma, clareza e desenvoltura?','A câmera liga e a pessoa já nasce pronta.',{'Zazá':6,Marquim:4,Aly:3,Z:1}],
+['Hall da Fama','Host do Ano — ZCAST','Quem mais se destacou conduzindo o podcast, acolhendo convidados e mantendo a conversa interessante?','Transforma até uma conversa sobre o clima em um episódio completo.',{Marquim:5,Leozeira:4,'Zoel (Zozô)':4,'Zazá':1}],
+['Hall da Fama','Design do Ano','Quem mais se destacou pela criatividade, qualidade e consistência na identidade visual da ZFORCE?','Recebe um briefing confuso e devolve uma arte maravilhosa.',{Leozeira:12,'Bê':1,McLovin:1}],
+['Hall da Fama','Cobertura do Ano','Qual evento recebeu a melhor cobertura da ZFORCE, considerando organização, fotos, vídeos, entrevistas e resultado final?','Valeu cada minuto de trabalho e cada dor nas costas.',{'Ostara — Setembro':7,'Ostara — Abril':3,'Geek Festival':2,'Contagem Geek':1,'Halloween do Condado Bar':1}],
+['Hall da Fama','Revelação do Ano','Quem mais evoluiu, surpreendeu positivamente ou demonstrou novos talentos em 2026?','Começou discretamente e terminou roubando a cena.',{Isa:4,Aly:2,Leozeira:2,'Zazá':1,Marquim:1,McLovin:1,Shoshow:1,Z:1,Divo:1}],
+['Hall da Fama','Nerd do Ano','Quem mais demonstrou conhecimento e paixão por animes, games, quadrinhos, filmes, séries e cultura nerd?','Passaria no ENEM da cultura nerd sem estudar.',{Z:5,'Bê':4,Gelado:2,'Zoel (Zozô)':1,Leozeira:1,McLovin:1}],
+['Hall da Fama','Profissional do Ano','Quem mais se destacou pela responsabilidade, dedicação, comprometimento e qualidade das entregas?','Entrega a missão mesmo quando tudo parece impossível.',{'Bê':4,Leozeira:3,Aly:2,Marquim:2,Cyborg:1,'Rafão':1,Gelado:1}],
+['Hall da Fama','Fotografia do Ano','Quem mais se destacou pela qualidade, criatividade e composição das fotografias produzidas pela ZFORCE?','Tira uma foto bonita até de quem não sabe posar.',{Divo:11,Leozeira:3}],
+['Hall da Fama','Edição Cinematográfica dos Vídeos da ZFORCE','Quem mais se destacou pela narrativa visual, ritmo, trilha sonora, tratamento de imagem e acabamento das edições?','Entrega Hollywood sem ter o orçamento de Hollywood.',{'Bê':13,Divo:1}],
+['Multiverso da Zoeira','Atrasado do Ano','Quem mais se atrasou para reuniões, gravações e eventos durante 2026?','Manda “tô chegando” quando ainda está em casa.',{McLovin:2,Gelado:2,'Zazá':2,Yuuchiro:2,Isa:1,Z:1,Marquim:1,'Zoel (Zozô)':1,Divo:1,'Rafão':1}],
+['Multiverso da Zoeira','Sumido do Ano','Quem mais desapareceu sem dar notícias durante o ano?','Some por semanas e volta dando bom dia como se nada tivesse acontecido.',{Yuuchiro:11,McLovin:1,Aly:1,Divo:1}],
+['Multiverso da Zoeira','Meme do Ano','Quem protagonizou os momentos, frases, reações e situações mais engraçadas da equipe?','Não precisa criar memes. Basta existir.',{Leozeira:6,Marquim:3,McLovin:2,'Zazá':1,Aly:1,Gelado:1}],
+['Multiverso da Zoeira','Rei da Resenha','Quem mais animou os encontros, fez a galera rir, quebrou o gelo e ajudou a manter a equipe unida?','Transforma qualquer reunião séria em uma resenha.',{'Bê':4,Leozeira:4,Marquim:3,Gelado:2,Shoshow:1}],
+['Multiverso da Zoeira','Maior Enrolado do Ano','Quem mais prometeu entregar tarefas ou dar respostas, mas acabou adiando?','Os cinco minutinhos mais longos da história.',{'Kaká':5,Aly:2,'Zazá':2,Cyborg:1,Divo:1,McLovin:1,Zoe:1,Marquim:1}],
+['Multiverso da Zoeira','Dorminhoco do Ano','Quem mais protagonizou momentos de sono ou cochilos durante as atividades da equipe?','Encontrou uma cadeira confortável? Já era.',{Leozeira:9,Aly:3,Marquim:1,'Zazá':1}],
+['Multiverso da Zoeira','Rei das Desculpas','Quem mais apresentou justificativas criativas para atrasos, ausências ou tarefas pendentes?','A explicação dá mais trabalho do que a própria tarefa.',{'Rafão':3,Zoe:2,'Zoel (Zozô)':2,Aly:2,Divo:2,Cyborg:1,McLovin:1,Leozeira:1}],
+['Multiverso da Zoeira','Sem Filtro do Ano','Quem mais falou o que pensava de maneira espontânea, rendendo momentos engraçados ou inesperados?','O pensamento ainda está carregando, mas a mensagem já foi enviada.',{Z:4,'Zazá':2,Zoe:2,'Zoel (Zozô)':1,Marquim:1,Leozeira:1,'Bê':1,Aly:1,Gelado:1}],
+['Multiverso da Zoeira','Personagem Invisível do Ano','Quem faz parte da ZFORCE, mas raramente participa das reuniões, eventos e atividades da equipe?','Todo mundo sabe que existe, mas encontrar essa pessoa é um acontecimento especial.',{Yuuchiro:13,Zoe:1}],
+['Multiverso da Zoeira','Protagonista do Ano','Quem esteve presente em mais ações, acontecimentos e momentos marcantes da ZFORCE durante 2026?','Você começa a contar uma história e essa pessoa aparece em praticamente todas.',{'Bê':7,'Zazá':3,Leozeira:2,Divo:1,Marquim:1}],
+['Lendas da Guilda','Suporte Lendário','Quem mais ajudou os colegas, resolveu problemas e deu apoio nos bastidores?','Salva todo mundo e ainda pergunta se alguém precisa de mais alguma coisa.',{Gelado:10,Leozeira:2,Z:1,Aly:1}],
+['Lendas da Guilda','Collab do Ano','Qual colaboração externa mais contribuiu para a ZFORCE em conteúdo, experiências, repercussão e resultados?','O encontro de universos que deu certo!',{'Haizza — Projeto em parceria':11,'Mayara — Condado Bar':2,'Troco — Podcast':1}],
+['Lendas da Guilda','Dupla Dinâmica do Ano','Qual dupla mais se destacou pela sintonia, amizade, parceria e momentos memoráveis?','Separados já são interessantes. Juntos, rendem uma temporada inteira.',{'Marquinho e Léo':13,'Shoshow e Zazá':0,'Z e Aly':0,'Zazá e Kaká':1},['Marquinho e Léo','Shoshow e Zazá','Z e Aly']]
+];
+const TBD='A definir';
+const KEY='zforce-awards-2026-v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rank=c=>Object.entries(c[4]).sort((a,b)=>b[1]-a[1]);
+
+/* som: tudo sintetizado com Web Audio, nada baixado */
+const A={ctx:null,on:true,m:null};
+try{A.on=localStorage.getItem(KEY+'-som')!=='0'}catch(e){}
+function ac(){
+  if(!A.on)return null;
+  if(!A.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;A.ctx=new AC();A.m=A.ctx.createGain();A.m.gain.value=.8;
+    const comp=A.ctx.createDynamicsCompressor();A.m.connect(comp);comp.connect(A.ctx.destination)}
+  if(A.ctx.state==='suspended')A.ctx.resume();
+  loadSamples(A.ctx);
+  return A.ctx;
+}
+/* sons gravados (myinstants), com os sintetizados como reserva */
+const SMP={},SMP_FILES={rufar:'sons/rufar.mp3',aplausos:'sons/aplausos.mp3',palco:'sons/palco.mp3',tada:'sons/tada.mp3'};let smpCtx=null;
+function loadSamples(c){if(smpCtx===c)return;smpCtx=c;Object.entries(SMP_FILES).forEach(([k,u])=>{delete SMP[k];fetch(u).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>c.decodeAudioData(b)).then(buf=>{if(smpCtx===c)SMP[k]=buf}).catch(()=>{})})}
+function play(k,vol=1,delay=0){const c=ac();if(!c||!SMP[k])return false;const s=c.createBufferSource(),g=c.createGain();s.buffer=SMP[k];g.gain.value=vol;s.connect(g);g.connect(A.m);s.start(c.currentTime+delay);return true}
+let NB=null;
+function noiseBuf(c){if(NB)return NB;NB=c.createBuffer(1,c.sampleRate*2,c.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return NB}
+function env(g,t,a,peak,dec){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec)}
+function noise(t,dur,type,freq,q,peak,a=.002){const c=A.ctx,n=c.createBufferSource();n.buffer=noiseBuf(c);n.loop=true;const f=c.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q;const g=c.createGain();env(g,t,a,peak,dur);n.connect(f);f.connect(g);g.connect(A.m);n.start(t,Math.random());n.stop(t+a+dur+.05);return f}
+function tone(t,freq,dur,type,peak,a=.005,to){const c=A.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+dur);env(g,t,a,peak,dur);o.connect(g);g.connect(A.m);o.start(t);o.stop(t+a+dur+.05);return o}
+const SFX={
+  click(){const c=ac();if(!c)return;const t=c.currentTime;tone(t,880,.07,'sine',.18,.003,1320);tone(t+.03,1760,.05,'sine',.06)},
+  whoosh(){const c=ac();if(!c)return;const t=c.currentTime;const f=noise(t,.45,'bandpass',400,1.2,.25,.12);f.frequency.exponentialRampToValueAtTime(3200,t+.5)},
+  roll(dur){const c=ac();if(!c)return;const t0=c.currentTime;let t=t0,k=0;
+    while(t<t0+dur){const p=(t-t0)/dur;const v=.05+.32*p*p;noise(t,.05,'highpass',1800,.7,v);tone(t,190+Math.random()*20,.04,'triangle',v*.5);t+=.045-.012*p+(k++%2?.004:0)}},
+  boom(){const c=ac();if(!c)return;const t=c.currentTime;tone(t,110,.5,'sine',.9,.004,46);noise(t,.12,'lowpass',600,1,.3)},
+  crash(){const c=ac();if(!c)return;const t=c.currentTime;noise(t,2.2,'highpass',5000,.5,.45);noise(t,.9,'bandpass',3000,.8,.3);tone(t,65,.9,'sine',.9,.004,40)},
+  fanfare(){const c=ac();if(!c)return;const t=c.currentTime+.05;
+    const notes=[[523.25,0,.16],[659.25,.16,.16],[783.99,.32,.16],[1046.5,.5,1.1]];
+    notes.forEach(([f,d,l])=>{[0,-6,6].forEach(det=>{const o=tone(t+d,f,l,'sawtooth',.07,.02);o.detune.value=det});tone(t+d,f/2,l,'square',.035,.02)});
+    [523.25,659.25,783.99].forEach(f=>tone(t+.5,f,1.3,'triangle',.06,.03))},
+  applause(dur=5){const c=ac();if(!c)return;const t0=c.currentTime+.15;
+    const bed=noise(t0,dur,'bandpass',1400,.5,.09,.6);
+    for(let i=0;i<dur*55;i++){const p=i/(dur*55);const t=t0+Math.pow(p,1.25)*dur+Math.random()*.03;if(Math.random()<p*.6)continue;
+      noise(t,.02+Math.random()*.03,'bandpass',900+Math.random()*1800,1.5,.12+Math.random()*.25*(1-p))}},
+  cheer(){const c=ac();if(!c)return;const t0=c.currentTime+.2;
+    for(let i=0;i<7;i++){const t=t0+Math.random()*1.6,f=380+Math.random()*420,o=c.createOscillator(),g=c.createGain(),lf=c.createOscillator(),lg=c.createGain(),bp=c.createBiquadFilter();
+      o.type='sawtooth';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*(1.7+Math.random()*.6),t+.25);o.frequency.exponentialRampToValueAtTime(f*1.2,t+.7);
+      lf.frequency.value=6+Math.random()*3;lg.gain.value=f*.04;lf.connect(lg);lg.connect(o.frequency);
+      bp.type='bandpass';bp.frequency.value=1500;bp.Q.value=1.2;env(g,t,.06,.05+Math.random()*.04,.7);
+      o.connect(bp);bp.connect(g);g.connect(A.m);o.start(t);lf.start(t);o.stop(t+.9);lf.stop(t+.9)}}
+};
+function setSound(v){A.on=v;try{localStorage.setItem(KEY+'-som',v?'1':'0')}catch(e){}const b=$('#bSnd');b.textContent=v?'Som ligado':'Som desligado';b.setAttribute('aria-pressed',v);if(!v&&A.ctx){A.ctx.close();A.ctx=null;NB=null}}
+
+
+/* fotos da ZTEAM (portfólio e mídia kit do site) */
+const PEOPLE={z:'Z',be:'Bê',gelado:'Gelado',kaique:'Kaique',zaza:'Zazá',luiz:'Luiz',yushiro:'Yushiro',showshow:'Showshow',zozo:'Zozo',markin:'Markin',divo:'Divo',aly:'Aly',leo:'Leo',rafao:'Rafão'};
+const ALIAS={mclovin:'luiz',luiz:'luiz',maclove:'luiz',be:'be',breno:'be',z:'z',william:'z',gelado:'gelado',cauan:'gelado',kaka:'kaique',kaique:'kaique',kk:'kaique',zaza:'zaza',yuuchiro:'yushiro',yushiro:'yushiro',shoshow:'showshow',showshow:'showshow',zoelzozo:'zozo',zozo:'zozo',zoel:'zozo',marquim:'markin',markin:'markin',markim:'markin',marquinho:'markin',divo:'divo',emanuel:'divo',isa:'isa',shosho:'showshow',gelas:'gelado',aly:'aly',leozeira:'leo',leo:'leo',rafao:'rafao'};
+const THINGS={'vemdarumavoltapeloostara':['vid-ostara','t'],'portrasdevozesinesqueciveis':['vid-vozes','t'],'contagemogeekfestival':['vid-geek','t'],'ostarasetembro':['ev-ostara','l'],'ostaraabril':['ev-ostara','l'],'geekfestival':['ev-geek','l'],'contagemgeek':['ev-contagem','l']};
+const norm=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const NOFIG=new Set(['isa']); // foto já é a figurinha
+function pic(x){
+  const n=norm(x);if(!n||n===norm(TBD))return null;
+  if(THINGS[n])return{imgs:[THINGS[n][0]],kind:THINGS[n][1],figs:[]};
+  if(ALIAS[n])return{imgs:[ALIAS[n]],kind:'p',figs:NOFIG.has(ALIAS[n])?[]:[ALIAS[n]]};
+  const parts=String(x).split(/\s+e\s+|\s*&\s*/i).map(norm);
+  if(parts.length>1){const ids=parts.map(p=>ALIAS[p]).filter(Boolean);if(ids.length)return{imgs:ids,kind:'p',figs:[]}}
+  return null;
+}
+const POS={};
+function phHTML(x){const p=pic(x);if(!p)return'';return`<div class="ph${p.kind==='l'?' logo':''}">${p.imgs.map(id=>`<img src="fotos/${id}.jpg" alt="${esc(x)}"${POS[id]?` style="object-position:${POS[id]}"`:''}>`).join('')}</div>`}
+function figHTML(x){const p=pic(x);return p&&p.figs.length?`<img class="fig" src="fotos/fig-${p.figs[0]}.webp" alt="">`:''}
+function avatar(x){const p=pic(x);return p&&p.kind==='p'?`<img class="av" src="fotos/${p.imgs[0]}.jpg" alt="">`:''}
+/* apresentadores: 2 por categoria, sorteados entre a equipe, sem apresentar categoria em que concorrem, distribuindo por igual */
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function drawPres(cfg,seed){
+  /* rodízio: ninguém repete até todos terem apresentado; depois zera e recomeça.
+     quem concorre na categoria não apresenta; evita repetir quem acabou de apresentar */
+  const R=rng(seed),ids=Object.keys(PEOPLE),cnt={};ids.forEach(k=>cnt[k]=0);let last=[];
+  return C.map((_,i)=>{
+    const ex=new Set();cfg[i].n.forEach(x=>{const p=pic(x);if(p&&p.kind==='p')p.imgs.forEach(k=>ex.add(k))});
+    const pick=ids.filter(k=>!ex.has(k)).map(k=>[k,cnt[k]*10+(last.includes(k)?5:0)+R()]).sort((a,b)=>a[1]-b[1]).slice(0,2).map(x=>x[0]);
+    pick.forEach(k=>cnt[k]++);last=pick;return pick.map(k=>PEOPLE[k]);
+  });
+}
+const PRES=[["Gelado", "Zazá"], ["Z", "Markin"], ["Aly", "Leo"], ["Showshow", "Zozo"], ["Yushiro", "Bê"], ["Rafão", "Kaique"], ["Luiz", "Divo"], ["Yushiro", "Gelado"], ["Aly", "Rafão"], ["Divo", "Kaique"], ["Luiz", "Showshow"], ["Zazá", "Leo"], ["Z", "Zozo"], ["Markin", "Bê"], ["Z", "Rafão"], ["Gelado", "Zozo"], ["Luiz", "Bê"], ["Showshow", "Kaique"], ["Yushiro", "Leo"], ["Divo", "Aly"], ["Zazá", "Markin"], ["Yushiro", "Zozo"], ["Markin", "Kaique"], ["Luiz", "Rafão"], ["Divo", "Gelado"]]; // sorteio oficial (rodízio sem repetição)
+function presBad(r){const seen=new Set();let bad=0;r.forEach(pr=>{pr.forEach(x=>{if(seen.has(x))bad++;seen.add(x)});if(seen.size>=Object.keys(PEOPLE).length)seen.clear()});const ps=r.map(x=>[...x].sort().join('|'));return bad+ps.length-new Set(ps).size}
+function goodDraw(cfg){let best=null,bb=1e9;for(let t=0;t<400;t++){const r=drawPres(cfg,(Math.random()*1e9)|0),b=presBad(r);if(b<bb){best=r;bb=b}if(!b)break}return best}
+/* ---- falas dos apresentadores (QR Code -> celular) ----
+   FALAS[categoria-1] = {1:['fala','fala'], 2:['fala']} ; enquanto vazio, usa um roteiro provisório */
+const FALAS={"0": {"1": ["Tem piada que já nasce boa. E tem piada que só vira boa depois que o editor dá um zoom na cara de quem claramente se arrependeu de ter aberto a boca."], "2": ["É a categoria de quem sabe exatamente quanto tempo deixar o silêncio durar. Um segundo e ninguém entende. Cinco segundos e o corte já virou prova no grupo. Bora ver quem dominou essa arte."]}, "1": {"1": ["Na ZFORCE, toda grande ideia começa com alguém falando “e se a gente fizesse um trem aqui?”. Nessa hora, geralmente já é tarde, ninguém tá com o computador aberto e todo mundo tinha combinado de ir embora."], "2": ["Aí alguém responde “pior que dá”. Pronto. Surgiram uma pasta, um grupo e uma reunião pra discutir o que a gente acabou de decidir. Essa categoria premia a ideia que fez tudo isso valer a pena."]}, "2": {"1": ["Sabe aquele vídeo que alguém manda no grupo com “confere rapidinho se tem algum erro”? Você abre pra revisar, assiste até o fim e volta pro começo porque ficou bom demais."], "2": ["Aí lembra que esqueceu de conferir o erro e assiste uma terceira vez. Essa categoria é pro vídeo que a gente reveria mesmo depois de perder o direito de chamar isso de trabalho."]}, "3": {"1": ["Apresentar é fácil até o microfone parar, o convidado responder só “sim” e alguém da produção fazer sinal pra você preencher mais cinco minutos."], "2": ["E a pessoa ainda olha pra plateia e solta “mas antes, deixa eu perguntar uma coisa pra vocês”, com a tranquilidade de quem ensaiou aquilo ontem. Esse prêmio vai pra quem segura o palco até quando o palco tenta derrubar."]}, "4": {"1": ["Host bom deixa o convidado tão à vontade que ele começa com “eu sou muito tímido” e, vinte minutos depois, tá contando um negócio que a família dele nem sabe."], "2": ["E ainda escuta “pode deixar isso no episódio?”. Pode. Já tem título, miniatura e três cortes. Essa categoria reconhece quem conduz a conversa e sabe a hora de fazer aquela pergunta que todo mundo queria ouvir."]}, "5": {"1": ["“Faz um negócio limpo, mas bem chamativo. Coloca bastante informação, só que deixa respirar. E usa o logo grande, mas discreto.” Se você entendeu esse briefing, já pode se considerar indicado."], "2": ["A pessoa entrega a arte e ainda escuta “isso, era exatamente o que eu tinha imaginado”. Claro que era. Tava tudo ali entre “deixa respirar” e “aumenta o logo”. Palmas pra quem fez esse trem ficar bonito de verdade."]}, "6": {"1": ["Cobrir evento é gravar uma entrevista, fotografar o palco e ouvir “cadê o story?” enquanto você ainda tá tentando descobrir em qual bolso enfiou a bateria."], "2": ["Aí você vê o material pronto e pensa “nossa, parece que tava tudo sob controle”. Essa é a categoria da cobertura que fez quem tava em casa sentir que tava lá. E quem tava lá descobrir metade do que aconteceu."]}, "7": {"1": ["Toda equipe tem aquela pessoa que chega dizendo “posso ajudar, só me fala o que precisa”. Na semana seguinte, já tá fazendo um negócio que o resto do grupo tava empurrando há três meses."], "2": ["E, quando ela tira um dia de folga, aparecem quatro mensagens de “gente, quem sabe fazer isso?”. Essa categoria é pra quem surpreendeu tanto que a gente já esqueceu como funcionava antes."]}, "8": {"1": ["Essa categoria é pra quem ouve “acho que isso acontece no segundo filme” e imediatamente endireita a postura. O resto da mesa já sabe que perdeu o direito de trocar de assunto."], "2": ["Vem o filme, o minuto, a cena cortada e uma explicação de por que, no livro, aquilo acontece de outro jeito. Se alguém disser que o Gimli pulou sozinho no Abismo de Helm, a gente perde mais vinte minutos de cerimônia."]}, "9": {"1": ["Essa é pra quem combina um prazo e entrega. Se dá ruim, avisa antes. Se precisa de ajuda, pede. Eu sei, parece ficção científica quando a gente fala tudo junto assim."], "2": ["E quando você pergunta “qual arquivo eu uso?”, recebe um link só. Um. Essa pessoa merece troféu, aplauso e o direito de nunca mais abrir um arquivo chamado FINAL_AGORA_SIM_7."]}, "10": {"1": ["Foto boa de evento é questão de timing. Meio segundo antes, todo mundo tá procurando onde olhar. Meio segundo depois, alguém fecha o olho e outra pessoa começa a mastigar."], "2": ["Essa categoria é pra quem pegou o único instante em que a equipe inteira parecia saber que tava sendo fotografada. E ainda conseguiu fazer a pessoa que falou “apaga isso” pedir a foto em alta."]}, "11": {"1": ["A pessoa pega um take de alguém desenrolando um cabo, coloca uma trilha, segura o corte no tempo certo e, de repente, eu tô torcendo praquele HDMI dar a volta por cima."], "2": ["É isso que tá em jogo aqui. A edição que deu peso, ritmo e emoção ao vídeo. Se no final você ficou esperando uma cena pós-créditos, a pessoa fez o serviço direito."]}, "12": {"1": ["Os indicados dessa categoria aperfeiçoaram a frase “tô chegando”. Na boca deles, ela pode significar “tô virando a esquina” ou “acabei de decidir qual camiseta eu vou usar”."], "2": ["A gente até pensou em entregar esse prêmio no começo da noite. Aí lembrou que, pra pessoa estar aqui, precisava ter marcado a cerimônia meia hora mais cedo só pra ela."]}, "13": {"1": ["O Sumido do Ano some do grupo, da reunião e do mapa. Aí reaparece duas semanas depois, curtindo uma mensagem antiga, como quem deixa uma prova de vida."], "2": ["E quando finalmente escreve é pra perguntar “ué, o que eu perdi?”. A essa altura, perdeu duas reuniões, um evento e a origem de três apelidos. Se estiver aqui, faz um sinal pra gente confirmar."]}, "14": {"1": ["O melhor meme do grupo geralmente começa com alguém falando “não tira print disso”. E a gente já sabe exatamente o que aconteceu em seguida."], "2": ["Daí em diante, a figurinha serve pra reunião cancelada, pra pauta aprovada e pra responder “bom dia” sem dizer bom dia. Essa categoria celebra aquilo que a ZFORCE podia ter esquecido, mas preferiu guardar em formato de sticker."]}, "15": {"1": ["Essa é pra quem fala “vou contar rapidinho” e abre a história com “cês lembram daquele dia?”. Em cinco minutos, já tem gente largando o prato pra ouvir melhor."], "2": ["A história vem com imitação, testemunha presente e alguém no fundo gritando “foi desse jeito mesmo!”. Quando termina, ninguém sabe mais por que entrou naquela sala. Sabe só que valeu a pena ficar."]}, "16": {"1": ["Essa pessoa começou na segunda. Na terça, resolveu organizar as pastas. Na quarta, percebeu que dava pra melhorar o processo. Na quinta, chamou uma reunião pra explicar o processo."], "2": ["Na sexta, você pergunta “e aí, ficou pronto?”. A resposta vem na hora. “Ficou não, mas agora vai rapidinho.” O mais impressionante é que, quando sai, costuma ficar bom. Aí a gente cai nessa de novo."]}, "17": {"1": ["Tem gente que precisa de quarto escuro, travesseiro bom e silêncio. Os indicados dessa categoria precisam de uma cadeira encostada na parede e alguém falando “vamos esperar só mais cinco minutinhos”."], "2": ["O pior é quando a pessoa acorda, ouve a última frase da reunião e fala “eu concordo”. Concorda com o quê? Ninguém sabe. Mas a ata saiu com aprovação unânime."]}, "18": {"1": ["Você pergunta “cadê o arquivo?”. A pessoa responde “calma, pra você entender, eu preciso voltar em ontem”. Nesse momento você já sabe que a resposta vai ter elenco de apoio."], "2": ["A internet caiu, o celular atualizou e, de algum jeito, um primo que nem mora em BH entrou na história. A gente ainda tá sem o arquivo, mas já tem material pra um episódio inteiro do ZCAST."]}, "19": {"1": ["Numa reunião, todo mundo tá procurando um jeito delicado de falar que a ideia deu errado. Aí essa pessoa abre o microfone e manda “gente, deu ruim. Quem teve essa ideia?”."], "2": ["E, se a ideia foi dela mesma, ela já emenda “pois é, eu devia ter ficado quieta”. Essa categoria é pra quem fala o que pensa antes que o resto do grupo termine de digitar “talvez a gente possa repensar”."]}, "20": {"1": ["Essa pessoa tava no evento. Ajudou a montar, resolveu problema e apareceu em zero das 250 fotos. O único registro é alguém no fundo falando “acabou de passar aqui”."], "2": ["Você revê a filmagem, dá zoom e encontra meio ombro saindo pela esquerda. É o suficiente pra gente confirmar a indicação. Na hora do prêmio, cerquem as saídas."]}, "21": {"1": ["A gente manda essa pessoa buscar água e ela volta com a água, um convite pra outro evento e uma história envolvendo alguém que jurou que conhecia a gente de outra vida."], "2": ["Aí você pergunta “mas onde foi isso?”. Foi ali na esquina. Foram três minutos. Essa categoria é pra quem transforma um dia normal da ZFORCE num episódio que acaba com “continua”."]}, "22": {"1": ["A tela ficou preta, o áudio sumiu e já tem três pessoas oferecendo soluções diferentes, todas começando com “desliga e liga”."], "2": ["Aí chega alguém do suporte, aperta um botão e pergunta “quem mudou a entrada?”. Todo mundo olha pro chão. Esse prêmio é pra quem salva a gravação, o evento e, às vezes, a reputação de quem mexeu na entrada."]}, "23": {"1": ["Toda collab começa educada. “Vamos pensar numa ação simples juntos?” Daqui a pouco tem roteiro, bastidor, publicação em dois perfis e alguém dizendo “aproveita que a gente já tá montado e grava mais um”."], "2": ["A melhor parte é quando dá tão certo que, antes de postar a primeira, já tem áudio de três minutos sobre a próxima. Essa categoria é pra parceria que juntou gente boa e fez os dois públicos pedirem bis."]}, "24": {"1": ["Dupla dinâmica é quando uma pessoa fala “tive uma ideia” e a outra já abre o tripé. Ninguém sabe ainda o que vai ser gravado, mas o enquadramento tá pronto."], "2": ["E quando dá errado, basta um olhar pra decidir quem improvisa e quem resolve. Quando dá certo, os dois dizem que tava no roteiro. Essa categoria é pra dupla que entrega tão bem junta que a gente até acredita."]}};
+const BASE='https://awards.studiozforce.com.br/';
+function lista(a){a=a.filter(x=>x&&x!==TBD);return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1]}
+function falasDe(i){
+  if(FALAS[i])return{...FALAS[i],prov:false};
+  const c=C[i],n=defaults()[i].n;
+  return{prov:true,
+    1:[`Boa noite, ZFORCE! Chegou a hora de mais uma categoria: ${c[1]}.`,`${c[3]}`,`Vamos aos indicados?`],
+    2:[`${c[2]}`,`Os indicados são: ${lista(n)}.`,`E o prêmio vai para… (aponta para o telão)`]};
+}
+function falaHash(i,k,name){const p=pic(name);return`fala-${String(i+1).padStart(2,'0')}-${k}${p&&p.kind==='p'?'-'+p.imgs[0]:''}`}
+function qrSVG(txt){try{if(typeof qrcode!=='function')return'';const q=qrcode(0,'M');q.addData(txt);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){return''}}
+function qrHTML(i,k,name){const svg=qrSVG(BASE+'#'+falaHash(i,k,name));return svg?`<div class="qr">${svg}<p><b>${esc(name)}</b>aponte a câmera do celular para ver sua fala</p></div>`:''}
+function falaView(i,k,id){
+  document.body.classList.add('phone');prog.hidden=true;$('#marq').hidden=true;
+  const c=C[i];if(!c){main.innerHTML='<p class="k">Fala não encontrada.</p>';return}
+  const f=falasDe(i),name=id&&PEOPLE[id]?PEOPLE[id]:`Pessoa ${k}`;
+  main.innerHTML=`<section class="fala">
+    <p class="k">// categoria ${String(i+1).padStart(2,'0')}/25 · ${esc(c[0])}</p>
+    <div class="who">${id&&PEOPLE[id]?`<img src="fotos/${id}.jpg" alt="">`:''}<div><p class="k">sua fala</p><h2>${esc(name)}</h2></div></div>
+    <p class="cq">Categoria: <em>${esc(c[1])}</em></p>
+    <ol>${(f[k]||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ol>
+    ${f.prov?'<p class="note">Roteiro provisório: o texto oficial ainda vai ser cadastrado.</p>':''}
+    ${mesaHTML()}
+  </section>`;bindMesa();
+}
+/* ---- mesa de sons: botões no celular, som no telão (capability room) ---- */
+const MEMES=[['boom','Vine Boom','💥'],['faaah','FAAAH','😱'],['kiko','Risada do Kiko','🤣'],['ilarie','Ilariê troll','🎵'],['amongus','Among Us','🔪'],['engracado','Tá tão engraçado hoje','😐'],['charlene','Não acredito, Charlene','🙄'],['bemamigos','Bem, amigos…','🎙️'],['gato','Gato rindo','🐱'],['palmas','Aplausos','👏']];
+const memeURL=k=>k==='palmas'?'sons/palco.mp3':`sons/memes/${k}.mp3`;
+let ROOM=null,roomOn=false,memeSeq=0,memeLocal=null;
+const roomP=(window.claude&&claude.use?claude.use('room'):Promise.resolve(null)).catch(()=>null).then(r=>{ROOM=r;if(r&&r.onConnection)r.onConnection(c=>{roomOn=c;mesaStatus()},()=>{roomOn=false;mesaStatus()});return r});
+function playLocal(k){try{if(memeLocal)memeLocal.pause();memeLocal=new Audio(memeURL(k));memeLocal.play().catch(()=>{})}catch(e){}}
+function mesaStatus(){const el=$('#mesaSt');if(!el)return;el.className='st'+(roomOn?' on':'');el.textContent=roomOn?'● conectado ao telão: o som sai na caixa de som':'○ sem conexão com o telão: o som toca aqui no celular'}
+function mesaHTML(){return`<section class="mesa"><h3>Mesa de sons</h3><p class="st" id="mesaSt"></p><div class="grid">${MEMES.map(([k,t,e])=>`<button data-meme="${k}"><span>${e}</span>${esc(t)}</button>`).join('')}</div></section>`}
+function bindMesa(){mesaStatus();main.querySelectorAll('[data-meme]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.meme;b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),250);
+  if(ROOM&&roomOn){ROOM.presence({som:{k,n:Date.now()+':'+(++memeSeq)}}).catch(()=>playLocal(k))}else playLocal(k)}))}
+// telão: toca o som pedido por um celular
+const memeSeen={};let memeBuf={},memeNode=null,memeLast=0;
+function telaoMeme(k){const m=MEMES.find(x=>x[0]===k);if(!m)return;const now=Date.now();if(now-memeLast<350)return;memeLast=now;
+  const c=ac();const go=buf=>{try{if(memeNode)memeNode.stop()}catch(e){}const s=c.createBufferSource(),g=c.createGain();g.gain.value=.9;s.buffer=buf;s.connect(g);g.connect(A.m||c.destination);s.start();memeNode=s};
+  if(c&&A.on&&memeBuf[k])go(memeBuf[k]);else if(c&&A.on)fetch(memeURL(k)).then(r=>r.arrayBuffer()).then(a=>c.decodeAudioData(a)).then(b=>{memeBuf[k]=b;go(b)}).catch(()=>{});
+  const t=document.createElement('div');t.className='toast-som';t.textContent=m[2]+' '+m[1];document.body.appendChild(t);setTimeout(()=>t.remove(),1700)}
+const memeBoot=Date.now();function telaoListen(){roomP.then(r=>{if(!r||!r.onPeers)return;r.onPeers(ch=>{
+  const fresh=Date.now()-memeBoot>4000;
+  ch.joined.forEach(p=>{const s=p.presence&&p.presence.som;if(s&&typeof s==='object'&&!fresh)memeSeen[p.peer]=s.n});
+  ch.joined.concat(ch.updated).forEach(p=>{if(p.sameTab)return;const s=p.presence&&p.presence.som;if(!s||typeof s!=='object'||typeof s.k!=='string')return;if(memeSeen[p.peer]===s.n)return;memeSeen[p.peer]=s.n;telaoMeme(s.k)})})})}
+function mesaView(){document.body.classList.add('phone');prog.hidden=true;$('#marq').hidden=true;
+  main.innerHTML=`<section class="fala"><p class="k">// ZFORCE AWARDS 2026</p>${mesaHTML()}</section>`;bindMesa()}
+function route(){if(location.hash==='#mesa'){mesaView();return true}const m=/^#fala-(\d{2})-([12])(?:-([a-z]+))?$/.exec(location.hash);if(m){falaView(+m[1]-1,+m[2],m[3]);return true}return false}
+function presHTML(i){const p=S.pres&&S.pres[i];if(!p)return'';return`<p class="pres"><span class="pk">// apresentam</span>${p.map(x=>`<span class="pp">${avatar(x)}${esc(x)}</span>`).join('<span class="pe">&amp;</span>')}</p>`}
+
+// Vencedores definidos pela coordenação (sobrepõem a votação). Índice = categoria-1.
+const FIX={7:{w:'Aly'},11:{n:['Bê','Luiz','Kaká'],w:'Bê'}};const DV=4;
+function applyFix(cfg){Object.entries(FIX).forEach(([k,f])=>{const c=cfg[k];if(!c)return;if(f.n)c.n=f.n.slice();let i=c.n.indexOf(f.w);if(i<0){i=c.n.indexOf(TBD);if(i<0)i=2;c.n[i]=f.w}c.w=i})}
+function defaults(){
+  const d=_defaults();applyFix(d);return d;
+}
+function _defaults(){
+  return C.map(c=>{
+    const r=rank(c);
+    let n=c[5]?c[5].slice():r.slice(0,3).map(x=>x[0]);
+    while(n.length<3)n.push(TBD);
+    let w=0,best=-1;n.forEach((x,i)=>{const v=c[4][x]??-1;if(v>best){best=v;w=i}});
+    return {n,w};
+  });
+}
+function issues(i){
+  const c=C[i],s=S.cfg[i],out=[];
+  if(s.n.some(x=>!x||x===TBD))out.push('falta indicado');
+  if(!c[5]){const r=rank(c);if(r.length>3&&r[2][1]===r[3][1])out.push('empate no 3º lugar')}
+  const vs=s.n.map(x=>c[4][x]??0),top=Math.max(...vs);
+  if(vs.filter(v=>v===top).length>1)out.push('empate no vencedor');
+  return out;
+}
+let S;
+function load(){
+  S={cfg:defaults(),rev:C.map(()=>false),i:-1,votes:false,pres:null,seen:{},stage:false};
+  try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.cfg)&&d.cfg.length===C.length){S.cfg=d.cfg;S.rev=d.rev||S.rev;S.votes=!!d.votes;if(d.dv!==DV)applyFix(S.cfg);if((d.dv||0)>=4&&Array.isArray(d.pres)&&d.pres.length===C.length)S.pres=d.pres}}catch(e){}
+  if(!S.pres)S.pres=PRES.map(x=>x.slice());
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({cfg:S.cfg,rev:S.rev,votes:S.votes,dv:DV,pres:S.pres}))}catch(e){}}
+load();save();
+
+const main=$('#main'),prog=$('#prog');
+$('#marq div').innerHTML=(()=>{const t=C.map(c=>`<span>${esc(c[1])} //</span>`).join('');return t+t})();
+
+function intro(){S.stage=false;
+  closeSpot();
+  S.i=-1;prog.hidden=true;$('#marq').hidden=false;
+  const done=S.rev.filter(Boolean).length;
+  main.innerHTML=`<section class="intro">
+    <img src="logo.svg" alt="ZFORCE">
+    <p class="k">// cerimônia de premiação · 25 categorias · 3 indicados em cada</p>
+    <h1 class="h1">Awards <b>2026</b><span class="cur"></span></h1>
+    <p class="lead">A equipe votou, a apuração fechou e os envelopes estão lacrados. Abra cada categoria, apresente os indicados e revele quem leva o troféu.</p>
+    <div class="act"><button class="btn" id="go">${done?'Continuar cerimônia':'Iniciar cerimônia'}</button>${done?'<button class="btn gh" id="fin">Ver vencedores</button>':''}</div>
+    ${done?`<p class="k" style="color:var(--muted)">${done} de 25 categorias já reveladas</p>`:''}
+    <div class="reset" id="rz">
+      <button class="ib" id="rzb">Resetar cerimônia</button>
+      <div class="rzc" id="rzc" hidden><p>Esconder todos os vencedores e começar a cerimônia do zero? Os indicados e ajustes dos bastidores continuam.</p>
+      <div class="act"><button class="btn" id="rzy">Sim, resetar tudo</button><button class="btn gh" id="rzn">Cancelar</button></div></div>
+    </div>
+  </section>`;
+  $('#rzb').onclick=()=>{$('#rzb').hidden=true;$('#rzc').hidden=false;$('#rzn').focus()};
+  $('#rzn').onclick=()=>{$('#rzc').hidden=true;$('#rzb').hidden=false};
+  $('#rzy').onclick=()=>{S.rev=C.map(()=>false);S.seen={};save();SFX.whoosh();intro();toast('Cerimônia resetada: tudo pronto para revelar de novo')};
+  $('#go').onclick=()=>{const n=S.rev.findIndex(r=>!r);show(n<0?0:n)};
+  $('#fin')&&($('#fin').onclick=finale);
+}
+function bars(){prog.hidden=false;prog.innerHTML=C.map((_,k)=>`<i class="${k===S.i?'c':S.rev[k]?'d':''}"></i>`).join('')}
+function presStage(i){
+  S.i=i;S.stage=true;$('#marq').hidden=true;bars();
+  const c=C[i],p=(S.pres&&S.pres[i])||[];
+  main.innerHTML=`<section class="cat">
+    <div class="chead">
+      <p class="k">// ${esc(c[0])} · categoria ${String(i+1).padStart(2,'0')}/25 · convite ao palco</p>
+      <h2 class="ct">Convidamos ao palco</h2>
+      <p class="cq">Para apresentar a categoria <em>${esc(c[1])}</em>, uma salva de palmas para:</p>
+    </div>
+    <div class="noms two">${p.map((x,k)=>`<div class="pcol">
+      <div class="vf${pic(x)?' hp':''}" style="animation-delay:${.15+k*.25}s">
+        ${phHTML(x)}${figHTML(x)}<span class="cn"></span>
+        <span class="hud l"><span class="dot"></span>REC</span><span class="hud r">PALCO ${k+1}</span>
+        <span class="ini">${esc((x||'?').charAt(0))}</span>
+        <p class="nm">${esc(x)}</p><p class="nk">Apresenta</p>
+      </div>${qrHTML(i,k+1,x)}</div>`).join('')}
+    </div>
+    <div class="act"><button class="btn" id="pgo">Chamar os indicados →</button></div>
+    <div class="nav"><button class="ib" id="prev">← Anterior</button><p class="k">Espaço ou Enter chama os indicados</p><button class="ib" id="skip">Pular →</button></div>
+  </section>`;
+  (function tryPalco(n){if(play('palco',.9))return;if(n>0&&A.on)return setTimeout(()=>tryPalco(n-1),100);SFX.applause(3.2)})(15);
+  $('#pgo').onclick=()=>goNoms(i);
+  $('#prev').onclick=()=>i>0?show(i-1):intro();
+  $('#skip').onclick=next;
+}
+function goNoms(i){S.seen[i]=true;SFX.whoosh();show(i)}
+function show(i){
+  if(!S.rev[i]&&!S.seen[i]&&S.pres&&S.pres[i])return presStage(i);
+  S.i=i;S.stage=false;$('#marq').hidden=true;bars();
+  const c=C[i],s=S.cfg[i],r=S.rev[i];
+  main.innerHTML=`<section class="cat">
+    <div class="chead">
+      <p class="k">// ${esc(c[0])} · categoria ${String(i+1).padStart(2,'0')}/25</p>
+      <h2 class="ct">${esc(c[1])}</h2>
+      <p class="cq">${esc(c[2])} <em>${esc(c[3])}</em></p>
+      ${presHTML(i)}
+    </div>
+    <div class="noms${r?' done st':''}" id="noms">${s.n.map((x,k)=>`
+      <div class="vf${k===s.w?' win':''}${pic(x)?' hp':''}">
+        ${phHTML(x)}${figHTML(x)}<span class="cn"></span>
+        <span class="hud l"><span class="dot"></span>REC</span><span class="hud r">CAM ${k+1}</span>
+        <span class="ini">${esc((x||'?').trim().charAt(0))}</span>
+        <span class="seal">★ VENCEDOR</span>
+        <p class="nm">${esc(x||TBD)}</p>
+        <p class="nk">Indicado ${k+1}${S.votes&&r?` · ${C[i][4][x]??0} voto(s)`:''}</p>
+      </div>`).join('')}
+    </div>
+    <div class="act">${r?`<button class="btn" id="next">${i<24?'Próxima categoria →':'Ver todos os vencedores'}</button>`:`<button class="btn" id="rev">Revelar vencedor</button>`}</div>
+    <div class="nav"><button class="ib" id="prev">← Anterior</button><p class="k">${r?'Vencedor revelado':'Espaço ou Enter revela · setas navegam'}</p><button class="ib" id="skip">Pular →</button></div>
+  </section>`;
+  $('#rev')&&($('#rev').onclick=reveal);
+  $('#next')&&($('#next').onclick=next);
+  $('#prev').onclick=()=>i>0?show(i-1):intro();
+  $('#skip').onclick=next;
+}
+function next(){closeSpot();SFX.whoosh();S.i<24?show(S.i+1):finale()}
+let busy=false;
+function reveal(){
+  if(busy||S.i<0||S.rev[S.i])return;
+  const i=S.i,cd=$('#cd'),n=$('#cdn');
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finish=()=>{cd.hidden=true;busy=false;S.rev[i]=true;save();
+    if(S.i!==i){return}
+    const nm=$('#noms');nm.querySelectorAll('.vf').forEach(v=>v.style.animation='none');nm.classList.add('done');
+    if(S.votes)nm.querySelectorAll('.nk').forEach((el,k)=>el.textContent+=` · ${C[i][4][S.cfg[i].n[k]]??0} voto(s)`);
+    $('.act').innerHTML=`<button class="btn" id="next">${i<24?'Próxima categoria →':'Ver todos os vencedores'}</button>`;$('#next').onclick=next;
+    $('.nav .k').textContent='Vencedor revelado';bars();spot(i);if(!rm)boom();
+    const hasRoll=!!SMP.rufar;if(!hasRoll)SFX.crash();
+    if(!play('tada',.9,.05))SFX.fanfare();
+    if(!play('aplausos',1,.25)){SFX.applause(5.5);SFX.cheer()}};
+  if(rm){finish();return}
+  busy=true;cd.hidden=false;$('#cdk').textContent='// rufem os tambores · '+C[i][1];
+  if(!play('rufar',1))SFX.roll(2.45);
+  let t=3;const step=()=>{if(t===0){finish();return}SFX.boom();n.textContent=t;n.style.animation='none';void n.offsetWidth;n.style.animation='';t--;setTimeout(step,800)};step();
+}
+function spot(i){
+  const s=S.cfg[i],x=s.n[s.w]||TBD,el=document.createElement('div');el.className='spot';el.id='spot';el.setAttribute('role','dialog');el.setAttribute('aria-label','Vencedor');
+  el.innerHTML=`<div class="sbox">
+    <div class="sph"><div class="inner">${phHTML(x)||`<div class="big">${esc(x.trim().charAt(0))}</div>`}<span class="cn"></span><span class="hud l"><span class="dot"></span>AO VIVO</span><span class="hud r">${String(i+1).padStart(2,'0')}/25</span></div>${figHTML(x)}</div>
+    <div class="stx"><span class="badge">★ VENCEDOR</span><p class="wn">${esc(x)}</p><p class="wc">${esc(C[i][1])}</p>
+      <p class="cq">${esc(C[i][3])}</p>
+      <div class="act"><button class="btn" id="snext">${i<24?'Próxima categoria →':'Ver todos os vencedores'}</button><button class="btn gh" id="sclose">Ver no palco</button></div></div>
+  </div>`;
+  document.body.append(el);
+  $('#snext').onclick=()=>{closeSpot();next()};$('#sclose').onclick=closeSpot;$('#snext').focus({preventScroll:true});
+}
+function closeSpot(){const e=$('#spot');e&&e.remove()}
+function finale(){S.stage=false;
+  S.i=25;bars();$('#marq').hidden=false;
+  const g=(name)=>C.map((c,k)=>c[0]!==name?'':`<button class="cell" data-k="${k}"><span>${String(k+1).padStart(2,'0')} · ${esc(c[1])}</span><span class="who">${S.rev[k]&&avatar(S.cfg[k].n[S.cfg[k].w])}<b class="w">${S.rev[k]?esc(S.cfg[k].n[S.cfg[k].w]):'— ainda não revelado'}</b></span></button>`).join('');
+  main.innerHTML=`<section>
+    <p class="k">// fim de transmissão · GG</p>
+    <h2 class="ct" style="margin:10px 0 6px">Os vencedores de 2026</h2>
+    <p class="cq">De nerds, para nerds. Obrigado a toda a ZTEAM por mais um ano.</p>
+    ${['Hall da Fama','Multiverso da Zoeira','Lendas da Guilda'].map(n=>`<p class="sec-h">// ${n}</p><div class="grid">${g(n)}</div>`).join('')}
+    <div class="act" style="margin-top:28px"><button class="btn gh" id="home">Voltar ao início</button></div>
+  </section>`;
+  main.querySelectorAll('.cell').forEach(b=>b.onclick=()=>show(+b.dataset.k));
+  $('#home').onclick=intro;
+}
+function list(){S.stage=false;
+  S.i=-2;prog.hidden=true;$('#marq').hidden=true;
+  main.innerHTML=`<section><p class="k">// roteiro da noite</p><h2 class="ct" style="margin:10px 0 18px">Categorias</h2>
+  <div class="grid">${C.map((c,k)=>`<button class="cell" data-k="${k}"><span>${String(k+1).padStart(2,'0')} · ${esc(c[0])}</span><b>${esc(c[1])}</b><span>${S.rev[k]?'✓ revelado':'aguardando'}</span></button>`).join('')}</div>
+  <div class="act" style="margin-top:24px"><button class="btn gh" id="fin2">Ver vencedores</button></div></section>`;
+  main.querySelectorAll('.cell').forEach(b=>b.onclick=()=>show(+b.dataset.k));
+  $('#fin2').onclick=finale;
+}
+
+/* bastidores */
+function panel(){
+  const p=$('#panel'),pend=C.map((_,i)=>issues(i)).filter(x=>x.length).length;
+  p.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2>Bastidores</h2><button class="ib" id="close">Fechar</button></div>
+  <p>Ajuste indicados e vencedores antes da cerimônia. Começa com a apuração da primeira fase (14 votos). Fica salvo neste navegador: use “Copiar configuração” para levar a outro computador.</p>
+  <p><b style="color:var(--warn)">${pend} categoria(s) pedem decisão</b> (empate ou indicado faltando).</p>
+  <div class="tools"><button class="ib" id="cp">Copiar configuração</button><button class="ib" id="pt">Colar configuração</button><button class="ib" id="vt">${S.votes?'Esconder':'Mostrar'} votos após revelar</button><button class="ib" id="rs">Reiniciar revelações</button><button class="ib" id="rd">Voltar à apuração original</button><button class="ib" id="rp">Sortear apresentadores de novo</button></div>
+  <div id="pbox" hidden><textarea id="pta" placeholder="Cole aqui a configuração copiada"></textarea><div class="tools"><button class="ib" id="pap">Aplicar</button></div></div>
+  ${C.map((c,i)=>{const s=S.cfg[i],is=issues(i);return `<div class="row" data-i="${i}">
+    <h3>${String(i+1).padStart(2,'0')} · ${esc(c[1])} ${is.map(x=>`<span class="flag">${x}</span>`).join('')}</h3>
+    <p class="votes">Votos: ${rank(c).map(([n,v])=>`${esc(n)} ${v}`).join(' · ')}</p>
+    <div class="fields">${s.n.map((x,k)=>`<label>Indicado ${k+1}<input type="text" list="dl${i}" value="${esc(x)}" data-k="${k}"><span class="wr"><input type="radio" name="w${i}" value="${k}" ${k===s.w?'checked':''}> vencedor</span></label>`).join('')}</div>
+    <datalist id="dl${i}">${Object.keys(c[4]).map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+  </div>`}).join('')}`;
+  $('#drawer').hidden=false;
+  $('#close').onclick=closeP;
+  p.querySelectorAll('.row').forEach(row=>{
+    const i=+row.dataset.i;
+    row.querySelectorAll('input[type=text]').forEach(inp=>inp.onchange=()=>{S.cfg[i].n[+inp.dataset.k]=inp.value.trim()||TBD;save();refreshFlags(row,i)});
+    row.querySelectorAll('input[type=radio]').forEach(r=>r.onchange=()=>{S.cfg[i].w=+r.value;save();refreshFlags(row,i)});
+  });
+  $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S.cfg));toast('Configuração copiada')}catch(e){$('#pbox').hidden=false;$('#pta').value=JSON.stringify(S.cfg);$('#pta').select();toast('Selecione o texto e copie')}};
+  $('#pt').onclick=()=>{$('#pbox').hidden=false;$('#pta').value='';$('#pta').focus()};
+  $('#pap').onclick=()=>{try{const d=JSON.parse($('#pta').value);if(!Array.isArray(d)||d.length!==25||!d.every(x=>Array.isArray(x.n)&&x.n.length===3))throw 0;S.cfg=d;save();panel();toast('Configuração aplicada')}catch(e){toast('Texto inválido')}};
+  $('#vt').onclick=()=>{S.votes=!S.votes;save();panel()};
+  $('#rs').onclick=()=>{S.rev=C.map(()=>false);S.seen={};save();toast('Revelações zeradas');rerender()};
+  $('#rp').onclick=()=>{S.pres=goodDraw(S.cfg);save();panel();toast('Novos apresentadores sorteados')};
+  $('#rd').onclick=()=>{S.cfg=defaults();save();panel();toast('Apuração original restaurada')};
+}
+function refreshFlags(row,i){row.querySelectorAll('.flag').forEach(f=>f.remove());row.querySelector('h3').insertAdjacentHTML('beforeend',issues(i).map(x=>`<span class="flag">${x}</span>`).join(''))}
+function closeP(){$('#drawer').hidden=true;rerender()}
+function rerender(){S.i>=0&&S.i<25?show(S.i):S.i===25?finale():S.i===-2?list():intro()}
+let tt;function toast(m){let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.append(t)}t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)}
+
+/* confete */
+function boom(){
+  const cv=$('#fx'),x=cv.getContext('2d');cv.hidden=false;
+  const W=cv.width=innerWidth*devicePixelRatio,H=cv.height=innerHeight*devicePixelRatio;
+  const cols=['#E10178','#FF5CAD','#FFD23F','#F4F2FA','#7B2FF7'];
+  const P=Array.from({length:180},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.55,vx:(Math.random()-.5)*W*.022,vy:-Math.random()*H*.03-H*.008,s:(6+Math.random()*8)*devicePixelRatio,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[Math.random()*cols.length|0]}));
+  let f=0;(function tick(){x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=H*.0009;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<150)requestAnimationFrame(tick);else{x.clearRect(0,0,W,H);cv.hidden=true}})();
+}
+
+$('#bList').onclick=list;
+$('#bSnd').onclick=()=>{setSound(!A.on);SFX.click()};
+setSound(A.on);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!['rev','bSnd','next','skip'].includes(b.id))SFX.click()},true);
+$('#bBack').onclick=panel;
+$('#drawer').onclick=e=>{if(e.target.id==='drawer')closeP()};
+$('#bFull').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>toast('Tela cheia indisponível aqui'))}catch(e){toast('Tela cheia indisponível aqui')}};
+addEventListener('keydown',e=>{
+  if(!$('#drawer').hidden){if(e.key==='Escape')closeP();return}
+  if(e.target.closest('input,textarea'))return;
+  if($('#spot')){if(e.key==='Escape'){closeSpot()}else if(e.key==='ArrowRight'){closeSpot();next()}return}
+  if(e.key==='ArrowRight'&&S.stage&&S.i>=0&&S.i<25){goNoms(S.i)}
+  else if(e.key==='ArrowRight'){if(S.i===-1){const n=S.rev.findIndex(r=>!r);show(n<0?0:n)}else if(S.i>=0&&S.i<25)next()}
+  else if(e.key==='ArrowLeft'){if(S.i>0&&S.i<25)show(S.i-1);else if(S.i===25)show(24)}
+  else if(S.stage&&S.i>=0&&S.i<25&&(e.key===' '||e.key==='Enter')&&!e.target.closest('button')){e.preventDefault();goNoms(S.i)}
+  else if((e.key===' '||e.key==='Enter')&&S.i>=0&&S.i<25&&!S.rev[S.i]&&!e.target.closest('button')){e.preventDefault();reveal()}
+});
+if(!route()){intro();telaoListen()}
+addEventListener('hashchange',()=>{if(!route()&&document.body.classList.contains('phone'))location.reload()});
+}
+</script>
+</body>
+</html>
