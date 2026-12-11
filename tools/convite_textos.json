@@ -1,236 +1,226 @@
 [
  {
-  "arquivo": "01.mp3",
-  "categoria": "Melhor Edição de Humor",
-  "dupla": [
-   "Gelado",
-   "Zazá"
-  ],
-  "texto": "Convidamos ao palco, para apresentar a categoria Melhor Edição de Humor... Gelado e Zazá!"
+  "arquivo": "cat-01.mp3",
+  "texto": "Convidamos ao palco, para apresentar a categoria Melhor Edição de Humor..."
  },
  {
-  "arquivo": "02.mp3",
-  "categoria": "Ideia do Ano",
-  "dupla": [
-   "Kaique",
-   "Markin"
-  ],
-  "texto": "Convidamos ao palco, para apresentar a categoria Ideia do Ano... Kaique e Marquim!"
+  "arquivo": "cat-02.mp3",
+  "texto": "Convidamos ao palco, para apresentar a categoria Ideia do Ano..."
  },
  {
-  "arquivo": "03.mp3",
-  "categoria": "Vídeo do Ano",
-  "dupla": [
-   "Divo",
-   "Bê"
-  ],
-  "texto": "Convidamos ao palco, para apresentar a categoria Vídeo do Ano... Divo e Bê!"
+  "arquivo": "cat-03.mp3",
+  "texto": "Convidamos ao palco, para apresentar a categoria Vídeo do Ano..."
  },
  {
-  "arquivo": "04.mp3",
-  "categoria": "Apresentador do Ano",
-  "dupla": [
-   "Yushiro",
-   "Luiz"
-  ],
-  "texto": "Convidamos ao palco, para apresentar a categoria Apresentador do Ano... Iuxiro e Luís!"
+  "arquivo": "cat-04.mp3",
+  "texto": "Convidamos ao palco, para apresentar a categoria Apresentador do Ano..."
  },
  {
-  "arquivo": "05.mp3",
-  "categoria": "Host do Ano — ZCAST",
-  "dupla": [
-   "Showshow",
-   "Aly"
-  ],
-  "texto": "Convidamos ao palco, para apresentar a categoria Host do Ano do Zê Cast... Xôxô e Áli!"
+  "arquivo": "cat-05.mp3",
+  "texto": "Convidamos ao palco, para apresentar a categoria Host do Ano do Zê Cast..."
  },
  {
-  "arquivo": "06.mp3",
-  "categoria": "Design do Ano",
-  "dupla": [
-   "Rafão",
-   "Zozo"
-  ],
-  "texto": "Convidamos ao palco, para apresentar a categoria Design do Ano... Rafão e Zozô!"
+  "arquivo": "cat-06.mp3",
+  "texto": "Convidamos ao palco, para apresentar a categoria Design do Ano..."
  },
  {
-  "arquivo": "07.mp3",
-  "categoria": "Cobertura do Ano",
-  "dupla": [
-   "Z",
-   "Leo"
-  ],
-  "texto": "Convidamos ao palco, para apresentar a categoria Cobertura do Ano... Zê e Léo!"
+  "arquivo": "cat-07.mp3",
+  "texto": "Convidamos ao palco, para apresentar a categoria Cobertura do Ano..."
  },
  {
-  "arquivo": "08.mp3",
-  "categoria": "Revelação do Ano",
-  "dupla": [
-   "Zazá",
-   "Zozo"
-  ],
-  "texto": "Convidamos ao palco, para apresentar a categoria Revelação do Ano... Zazá e Zozô!"
+  "arquivo": "cat-08.mp3",
+  "texto": "Convidamos ao palco, para apresentar a categoria Revelação do Ano..."
  },
  {
-  "arquivo": "09.mp3",
-  "categoria": "Nerd do Ano",
-  "dupla": [
-   "Luiz",
-   "Kaique"
-  ],
-  "texto": "Convidamos ao palco, para apresentar a categoria Nerd do Ano... Luís e Kaique!"
+  "arquivo": "cat-09.mp3",
+  "texto": "Convidamos ao palco, para apresentar a categoria Nerd do Ano..."
  },
  {
-  "arquivo": "10.mp3",
-  "categoria": "Profissional do Ano",
-  "dupla": [
-   "Gelado",
-   "Aly"
-  ],
-  "texto": "Convidamos ao palco, para apresentar a categoria Profissional do Ano... Gelado e Áli!"
+  "arquivo": "cat-10.mp3",
+  "texto": "Convidamos ao palco, para apresentar a categoria Profissional do Ano..."
  },
  {
-  "arquivo": "11.mp3",
-  "categoria": "Fotografia do Ano",
-  "dupla": [
-   "Z",
-   "Rafão"
-  ],
-  "texto": "Convidamos ao palco, para apresentar a categoria Fotografia do Ano... Zê e Rafão!"
+  "arquivo": "cat-11.mp3",
+  "texto": "Convidamos ao palco, para apresentar a categoria Fotografia do Ano..."
  },
  {
-  "arquivo": "12.mp3",
-  "categoria": "Edição Cinematográfica dos Vídeos da ZFORCE",
-  "dupla": [
-   "Yushiro",
-   "Leo"
-  ],
-  "texto": "Convidamos ao palco, para apresentar a categoria Edição Cinematográfica dos Vídeos da ZFORCE... Iuxiro e Léo!"
+  "arquivo": "cat-12.mp3",
+  "texto": "Convidamos ao palco, para apresentar a categoria Edição Cinematográfica dos Vídeos da ZFORCE..."
  },
  {
-  "arquivo": "13.mp3",
-  "categoria": "Atrasado do Ano",
-  "dupla": [
-   "Markin",
-   "Bê"
-  ],
-  "texto": "Convidamos ao palco, para apresentar a categoria Atrasado do Ano... Marquim e Bê!"
+  "arquivo": "cat-13.mp3",
+  "texto": "Convidamos ao palco, para apresentar a categoria Atrasado do Ano..."
  },
  {
-  "arquivo": "14.mp3",
-  "categoria": "Sumido do Ano",
-  "dupla": [
-   "Showshow",
-   "Divo"
-  ],
-  "texto": "Convidamos ao palco, para apresentar a categoria Sumido do Ano... Xôxô e Divo!"
+  "arquivo": "cat-14.mp3",
+  "texto": "Convidamos ao palco, para apresentar a categoria Sumido do Ano..."
  },
  {
-  "arquivo": "15.mp3",
-  "categoria": "Meme do Ano",
-  "dupla": [
-   "Yushiro",
-   "Gelado"
-  ],
-  "texto": "Convidamos ao palco, para apresentar a categoria Meme do Ano... Iuxiro e Gelado!"
+  "arquivo": "cat-15.mp3",
+  "texto": "Convidamos ao palco, para apresentar a categoria Meme do Ano..."
  },
  {
-  "arquivo": "16.mp3",
-  "categoria": "Rei da Resenha",
-  "dupla": [
-   "Rafão",
-   "Showshow"
-  ],
-  "texto": "Convidamos ao palco, para apresentar a categoria Rei da Resenha... Rafão e Xôxô!"
+  "arquivo": "cat-16.mp3",
+  "texto": "Convidamos ao palco, para apresentar a categoria Rei da Resenha..."
  },
  {
-  "arquivo": "17.mp3",
-  "categoria": "Maior Enrolado do Ano",
-  "dupla": [
-   "Zozo",
-   "Leo"
-  ],
-  "texto": "Convidamos ao palco, para apresentar a categoria Maior Enrolado do Ano... Zozô e Léo!"
+  "arquivo": "cat-17.mp3",
+  "texto": "Convidamos ao palco, para apresentar a categoria Maior Enrolado do Ano..."
  },
  {
-  "arquivo": "18.mp3",
-  "categoria": "Videomaker do Ano",
-  "dupla": [
-   "Divo",
-   "Markin"
-  ],
-  "texto": "Convidamos ao palco, para apresentar a categoria Videomaker do Ano... Divo e Marquim!"
+  "arquivo": "cat-18.mp3",
+  "texto": "Convidamos ao palco, para apresentar a categoria Videomaker do Ano..."
  },
  {
-  "arquivo": "19.mp3",
-  "categoria": "Dorminhoco do Ano",
-  "dupla": [
-   "Luiz",
-   "Zazá"
-  ],
-  "texto": "Convidamos ao palco, para apresentar a categoria Dorminhoco do Ano... Luís e Zazá!"
+  "arquivo": "cat-19.mp3",
+  "texto": "Convidamos ao palco, para apresentar a categoria Dorminhoco do Ano..."
  },
  {
-  "arquivo": "20.mp3",
-  "categoria": "Rei das Desculpas",
-  "dupla": [
-   "Z",
-   "Kaique"
-  ],
-  "texto": "Convidamos ao palco, para apresentar a categoria Rei das Desculpas... Zê e Kaique!"
+  "arquivo": "cat-20.mp3",
+  "texto": "Convidamos ao palco, para apresentar a categoria Rei das Desculpas..."
  },
  {
-  "arquivo": "21.mp3",
-  "categoria": "Sem Filtro do Ano",
-  "dupla": [
-   "Bê",
-   "Aly"
-  ],
-  "texto": "Convidamos ao palco, para apresentar a categoria Sem Filtro do Ano... Bê e Áli!"
+  "arquivo": "cat-21.mp3",
+  "texto": "Convidamos ao palco, para apresentar a categoria Sem Filtro do Ano..."
  },
  {
-  "arquivo": "22.mp3",
-  "categoria": "Personagem Invisível do Ano",
-  "dupla": [
-   "Luiz",
-   "Showshow"
-  ],
-  "texto": "Convidamos ao palco, para apresentar a categoria Personagem Invisível do Ano... Luís e Xôxô!"
+  "arquivo": "cat-22.mp3",
+  "texto": "Convidamos ao palco, para apresentar a categoria Personagem Invisível do Ano..."
  },
  {
-  "arquivo": "23.mp3",
-  "categoria": "Protagonista do Ano",
-  "dupla": [
-   "Zozo",
-   "Aly"
-  ],
-  "texto": "Convidamos ao palco, para apresentar a categoria Protagonista do Ano... Zozô e Áli!"
+  "arquivo": "cat-23.mp3",
+  "texto": "Convidamos ao palco, para apresentar a categoria Protagonista do Ano..."
  },
  {
-  "arquivo": "24.mp3",
-  "categoria": "Suporte Lendário",
-  "dupla": [
-   "Leo",
-   "Markin"
-  ],
-  "texto": "Convidamos ao palco, para apresentar a categoria Suporte Lendário... Léo e Marquim!"
+  "arquivo": "cat-24.mp3",
+  "texto": "Convidamos ao palco, para apresentar a categoria Suporte Lendário..."
  },
  {
-  "arquivo": "25.mp3",
-  "categoria": "Collab do Ano",
-  "dupla": [
-   "Rafão",
-   "Zazá"
-  ],
-  "texto": "Convidamos ao palco, para apresentar a categoria Collab do Ano... Rafão e Zazá!"
+  "arquivo": "cat-25.mp3",
+  "texto": "Convidamos ao palco, para apresentar a categoria Collab do Ano..."
  },
  {
-  "arquivo": "26.mp3",
-  "categoria": "Dupla Dinâmica do Ano",
-  "dupla": [
-   "Gelado",
-   "Divo"
-  ],
-  "texto": "Convidamos ao palco, para apresentar a categoria Dupla Dinâmica do Ano... Gelado e Divo!"
+  "arquivo": "cat-26.mp3",
+  "texto": "Convidamos ao palco, para apresentar a categoria Dupla Dinâmica do Ano..."
+ },
+ {
+  "arquivo": "nome-z.mp3",
+  "texto": "Zê..."
+ },
+ {
+  "arquivo": "e-z.mp3",
+  "texto": "e Zê!"
+ },
+ {
+  "arquivo": "nome-be.mp3",
+  "texto": "Bê..."
+ },
+ {
+  "arquivo": "e-be.mp3",
+  "texto": "e Bê!"
+ },
+ {
+  "arquivo": "nome-gelado.mp3",
+  "texto": "Gelado..."
+ },
+ {
+  "arquivo": "e-gelado.mp3",
+  "texto": "e Gelado!"
+ },
+ {
+  "arquivo": "nome-kaique.mp3",
+  "texto": "Kaique..."
+ },
+ {
+  "arquivo": "e-kaique.mp3",
+  "texto": "e Kaique!"
+ },
+ {
+  "arquivo": "nome-zaza.mp3",
+  "texto": "Zazá..."
+ },
+ {
+  "arquivo": "e-zaza.mp3",
+  "texto": "e Zazá!"
+ },
+ {
+  "arquivo": "nome-luiz.mp3",
+  "texto": "Luís..."
+ },
+ {
+  "arquivo": "e-luiz.mp3",
+  "texto": "e Luís!"
+ },
+ {
+  "arquivo": "nome-yushiro.mp3",
+  "texto": "Iuxiro..."
+ },
+ {
+  "arquivo": "e-yushiro.mp3",
+  "texto": "e Iuxiro!"
+ },
+ {
+  "arquivo": "nome-showshow.mp3",
+  "texto": "Xôxô..."
+ },
+ {
+  "arquivo": "e-showshow.mp3",
+  "texto": "e Xôxô!"
+ },
+ {
+  "arquivo": "nome-zozo.mp3",
+  "texto": "Zozô..."
+ },
+ {
+  "arquivo": "e-zozo.mp3",
+  "texto": "e Zozô!"
+ },
+ {
+  "arquivo": "nome-markin.mp3",
+  "texto": "Marquim..."
+ },
+ {
+  "arquivo": "e-markin.mp3",
+  "texto": "e Marquim!"
+ },
+ {
+  "arquivo": "nome-divo.mp3",
+  "texto": "Divo..."
+ },
+ {
+  "arquivo": "e-divo.mp3",
+  "texto": "e Divo!"
+ },
+ {
+  "arquivo": "nome-aly.mp3",
+  "texto": "Áli..."
+ },
+ {
+  "arquivo": "e-aly.mp3",
+  "texto": "e Áli!"
+ },
+ {
+  "arquivo": "nome-leo.mp3",
+  "texto": "Léo..."
+ },
+ {
+  "arquivo": "e-leo.mp3",
+  "texto": "e Léo!"
+ },
+ {
+  "arquivo": "nome-rafao.mp3",
+  "texto": "Rafão..."
+ },
+ {
+  "arquivo": "e-rafao.mp3",
+  "texto": "e Rafão!"
+ },
+ {
+  "arquivo": "nome-convidado.mp3",
+  "texto": "nosso convidado surpresa..."
+ },
+ {
+  "arquivo": "e-convidado.mp3",
+  "texto": "e nosso convidado surpresa!"
  }
 ]

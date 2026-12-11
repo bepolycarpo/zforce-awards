@@ -579,12 +579,18 @@ function intro(){S.stage=false;
   $('#fin')&&($('#fin').onclick=finale);
 }
 function bars(){prog.hidden=false;prog.innerHTML=C.map((_,k)=>`<i class="${k===S.i?'c':S.rev[k]?'d':''}"></i>`).join('')}
-// voz do locutor (ElevenLabs, gerada antes): sons/convite/NN.mp3 chama a dupla ao palco
-const VOZ={};let vozNode=null;
-function stopVoz(){try{if(vozNode)vozNode.stop()}catch(e){}vozNode=null}
-function vozConvite(i,onEnd){const c=ac();if(!c||!A.on)return onEnd(false);stopVoz();
-  const go=b=>{const s=c.createBufferSource();s.buffer=b;s.connect(A.m);s.onended=()=>{if(vozNode===s){vozNode=null;onEnd(true)}};s.start();vozNode=s};
-  if(VOZ[i])return go(VOZ[i]);fetch(`sons/convite/${String(i+1).padStart(2,'0')}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>c.decodeAudioData(a)).then(b=>{VOZ[i]=b;if(S.i===i&&S.stage)go(b);else onEnd(false)}).catch(()=>onEnd(false))}
+// voz do locutor (ElevenLabs, gerada antes). A chamada é montada na hora com a dupla sorteada:
+// sons/convite/cat-NN.mp3 + nome-ID.mp3 + e-ID.mp3  ("...categoria X..." "Gelado" "e Zazá!")
+const VOZ={};let vozNode=null,vozSeq=0;
+function stopVoz(){vozSeq++;try{if(vozNode)vozNode.stop()}catch(e){}vozNode=null}
+const vozId=n=>n===GUEST?'convidado':(ALIAS[norm(n)]||'');
+function vozBuf(f){const c=ac();if(VOZ[f])return Promise.resolve(VOZ[f]);return fetch('sons/convite/'+f).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>c.decodeAudioData(a)).then(b=>VOZ[f]=b)}
+function vozConvite(i,onEnd){const c=ac();if(!c||!A.on)return onEnd(false);stopVoz();const my=vozSeq;
+  const p=(S.pres&&S.pres[i])||[],ids=p.map(vozId);if(ids.length<2||!ids[0]||!ids[1])return onEnd(false);
+  const fs=[`cat-${String(i+1).padStart(2,'0')}.mp3`,`nome-${ids[0]}.mp3`,`e-${ids[1]}.mp3`];
+  Promise.all(fs.map(vozBuf)).then(bs=>{if(my!==vozSeq||S.i!==i||!S.stage)return;let t=c.currentTime+.05,last=null;
+    bs.forEach((b,k)=>{const s=c.createBufferSource();s.buffer=b;s.connect(A.m);s.start(t);t+=b.duration+(k===0?.25:.12);last=s});
+    vozNode=last;last.onended=()=>{if(my===vozSeq){vozNode=null;onEnd(true)}}}).catch(()=>{if(my===vozSeq)onEnd(false)})}
 function presStage(i){
   S.i=i;stopVoz();S.stage=true;$('#marq').hidden=true;bars();
   const c=C[i],p=(S.pres&&S.pres[i])||[];
