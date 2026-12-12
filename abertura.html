@@ -108,6 +108,12 @@ html,body{margin:0;height:100%;background:#000;color:var(--text);font-family:'Ar
 .zm .zb{position:absolute;left:50%;top:0;height:100%;aspect-ratio:4/5;transform:translateX(-50%);overflow:hidden;box-shadow:0 0 6cqw #000}
 .zm .zb i{position:absolute;inset:0;background-size:cover;background-position:center}
 .zm .red{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(200,0,40,.9) 100%);opacity:0}
+/* narração: trailer */
+#nar{background:#000}
+#narbg,#narbg2{position:absolute;inset:-4%;background-size:cover;background-position:center 30%;filter:grayscale(.55) contrast(1.15) brightness(.42);opacity:0}
+#nar::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,.85) 100%)}
+#nartx{position:absolute;inset:0;z-index:3;padding:0 10cqw}
+#narc{font-size:8.5cqh;line-height:1.05;text-shadow:0 0 4cqh rgba(225,1,120,.55),0 .5cqh 2cqh #000}
 /* tca: mural de polaroides */
 .wall{background:radial-gradient(ellipse at 50% 50%,rgba(225,1,120,.28),transparent 65%),var(--bg)}
 .pol{position:absolute;width:17cqw;padding:.8cqw .8cqw 3.2cqw;background:#f4f2fa;box-shadow:0 1.5cqw 3cqw rgba(0,0,0,.6);opacity:0}
@@ -143,6 +149,7 @@ body.rec #ui,body.rec #go2,body.rec #skipb{display:none!important}
   <div class="cap" id="cap"><div class="k" id="capk"></div><div class="t" id="capt"></div></div>
   <div class="L" id="team"><div class="hd"><p class="mono">// quem fez acontecer</p><div class="big">A ZTEAM</div></div><div id="grid"></div><div class="ft" id="teamft">17 pessoas. <em>uma força.</em></div></div>
   <div class="L" id="br"><div class="hd"><p class="mono">// um dragão, onze peles</p></div><img id="brim" alt=""><div class="ct" id="brct">01</div><div class="nm" id="brnm"></div></div>
+  <div class="L" id="nar"><div id="narbg"></div><div id="narbg2"></div><div class="cen" id="nartx"><div class="big" id="narc"></div></div></div>
   <div class="L cen" id="s4"><div class="big" id="frase"></div></div>
   <div class="L" id="cd"><div id="cdbg"></div><svg id="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1.2"/><circle id="arc" cx="50" cy="50" r="46" fill="none" stroke="url(#gr)" stroke-width="2.4" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="289" stroke-dashoffset="0"/><defs><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#E10178"/><stop offset=".6" stop-color="#FF5CAD"/><stop offset="1" stop-color="#FFD23F"/></linearGradient></defs></svg><div id="num">10</div><p class="mono">a cerimônia começa em</p></div>
   <div class="L" id="fin"><div id="rays"></div><canvas id="fx"></canvas><img id="drag" src="abertura/brasoes/ouro.jpg" alt=""><div id="ttl"><img src="logo.svg" alt="ZFORCE"><div class="aw">AWARDS <b>2026</b></div><p class="mono">de nerds, para nerds</p></div></div>
@@ -185,7 +192,9 @@ const T0=7.5,CARD=1.7,PH=2.8,FS=.62;let tt=T0;const SEG=[];
 const IT=x=>typeof x==='string'?{t:'ph',n:x}:x;
 const DUR=x=>({zoom:3.9,ph:PH,flip:x.im?x.im.length*FS+.8:0,trip:3.3,vs:3.6,punch:2.6,wall:6})[x.t];
 CH.forEach((c,ci)=>{SEG.push({type:'card',c,ci,a:tt,b:tt+CARD});tt+=CARD;c.im.forEach((x,j)=>{x=IT(x);const d=DUR(x);SEG.push({...x,type:x.t,c,a:tt,b:tt+d,j});tt+=d})});
-const TEAM_A=tt,TEAM_B=TEAM_A+8,BR_A=TEAM_B,BR_B=BR_A+4.5,FR_A=BR_B,FR_B=FR_A+4,CD_A=FR_B,CD_B=CD_A+10,FIN=CD_B,END=FIN+8.5;
+/* narração (Pedrinho, ElevenLabs v3): tempos tirados da transcrição do áudio */
+const NARR={dur:44.83,drag:33.28,sejam:39.74,fim:44.52,ph:[[0.14, 3.82, "Em um mundo onde as pautas eram impossíveis"], [5.04, 11.08, "os prazos cruéis e a zoeira não tinha fim"], [13.02, 17.2, "um grupo de nerds ousou fazer o que ninguém mais faria"], [18.98, 19.8, "Eles gravaram"], [20.8, 21.44, "editaram"], [22.78, 25.46, "viralizaram"], [25.58, 27.58, "contra todas as probabilidades"], [28.46, 29.28, "sobreviveram"], [31.22, 32.08, "Esta noite..."]]};
+const TEAM_A=tt,TEAM_B=TEAM_A+8,BR_A=TEAM_B,BR_B=BR_A+4.5,NA=BR_B+.3,FIN=NA+NARR.drag,TT=NARR.sejam-NARR.drag,END=NA+NARR.dur+4.5,FR_A=1e6,FR_B=1e6,CD_A=1e6,CD_B=1e6;
 /* brasões: troca no tempo (0.5s → 0.25s → 0.125s) e para no neon */
 const BRT=[];{let x=BR_A+.3;for(let i=0;i<4;i++){BRT.push(x);x+=.5}for(let i=0;i<4;i++){BRT.push(x);x+=.25}for(let i=0;i<8;i++){BRT.push(x);x+=.125}BRT.push(x)}
 const CUTS=SEG.map(s=>s.a);
@@ -265,17 +274,24 @@ function render(t){
   if(inCd){const k=Math.floor(t-CD_A),f=(t-CD_A)-k,n=10-k;$('#num').textContent=n;const pop=ease(lin(f,0,.18));$('#num').style.transform=`scale(${1.6-pop*.6})`;$('#num').style.opacity=1-lin(f,.75,1)*.6;
     $('#arc').setAttribute('stroke-dashoffset',289*(1-f));$('#num').style.color=n<=3?'#FFD23F':'#fff';
     const bg=$('#cdbg');bg.style.backgroundImage=`url(abertura/img/${ALLIM[(k*5)%ALLIM.length]}.jpg)`;bg.style.opacity=.55*(1-f*.6);bg.style.transform=`scale(${1.1-f*.08})`}
+  // narração
+  const inN=t>=NA-.3&&t<FIN+.1;set($('#nar'),inN?Math.min(lin(t,NA-.3,NA+.4),1-lin(t,FIN-.05,FIN+.1)):0);
+  if(inN){const u=t-NA;let k=-1;NARR.ph.forEach((x,i)=>{if(u>=x[0]-.25)k=i});
+    const bgs=[$('#narbg'),$('#narbg2')];
+    NARR.ph.forEach((x,i)=>{if(i!==k&&i!==k-1)return;const b=bgs[i%2],e=lin(u,x[0]-.6,x[0]+.4);b.style.backgroundImage=`url(abertura/img/${ALLIM[(i*7+3)%ALLIM.length]}.jpg)`;b.style.opacity=(i===k?e:1-lin(u,NARR.ph[k][0]-.6,NARR.ph[k][0]+.4))*.9;b.style.transform=`scale(${1.04+lin(u,x[0]-.6,x[0]+6)*.08})`});
+    const c=$('#narc');if(k>=0){const x=NARR.ph[k],nx=NARR.ph[k+1],out=nx?Math.min(nx[0]-.3,x[1]+1.4):x[1]+.8,o=Math.min(ease(lin(u,x[0]-.25,x[0]+.15)),1-lin(u,out-.25,out));
+      c.textContent=x[2];c.style.opacity=o;c.style.transform=`scale(${1.06-ease(lin(u,x[0]-.25,x[1]+.6))*.06})`;c.style.filter=`blur(${(1-ease(lin(u,x[0]-.25,x[0]+.2)))*10}px)`}else c.style.opacity=0}
   // final
   const fo=lin(t,FIN,FIN+.05);set($('#fin'),fo);
   if(t>=FIN){const k=t-FIN,d=ease(lin(k,.05,1.1));$('#drag').style.transform=`scale(${.2+d*.8}) rotate(${(1-d)*-25}deg)`;$('#drag').style.opacity=d;
     $('#rays').style.transform=`rotate(${k*8}deg) scale(${.6+ease(lin(k,0,1.5))*.4})`;$('#rays').style.opacity=ease(lin(k,.2,1.5));
-    const a=ease(lin(k,1.3,1.75));$('#ttl img').style.opacity=a;$('#ttl img').style.transform=`scale(${1.5-a*.5})`;
-    const b=ease(lin(k,1.8,2.2));$('#ttl .aw').style.opacity=b;$('#ttl .aw').style.letterSpacing=(.9-b*.48)+'em';
-    $('#ttl .mono').style.opacity=ease(lin(k,2.8,3.4))}
+    const a=ease(lin(k,TT,TT+.45));$('#ttl img').style.opacity=a;$('#ttl img').style.transform=`scale(${1.5-a*.5})`;
+    const b=ease(lin(k,TT+.9,TT+1.4));$('#ttl .aw').style.opacity=b;$('#ttl .aw').style.letterSpacing=(.9-b*.48)+'em';
+    $('#ttl .mono').style.opacity=ease(lin(k,NARR.fim-NARR.drag+.3,NARR.fim-NARR.drag+.9))}
   drawFx(t);
   // flash nos cortes
   let fl=0;CUTS.forEach(c=>{const u=t-c;if(u>=0&&u<.12)fl=Math.max(fl,.35*(1-u/.12))});
-  [CD_A,TEAM_A,BR_A,BRT[BRT.length-1]].forEach(c=>{const u=t-c;if(u>=0&&u<.2)fl=Math.max(fl,.5*(1-u/.2))});
+  [TEAM_A,BR_A,BRT[BRT.length-1],FIN+TT].forEach(c=>{const u=t-c;if(u>=0&&u<.2)fl=Math.max(fl,.5*(1-u/.2))});
   const uf=t-FIN;if(uf>=0&&uf<.6)fl=Math.max(fl,1-uf/.6);
   if(t>=CD_A&&t<CD_B){const f=(t-CD_A)%1;if(f<.08)fl=Math.max(fl,.12*(1-f/.08))}
   $('#flash').style.opacity=fl;
@@ -283,7 +299,7 @@ function render(t){
   return W8.length?Promise.all(W8):null;
 }
 /* ---------- som (mesma partitura para tempo real e para o vídeo) ---------- */
-const FILES={aplausos:'sons/aplausos.mp3',rufar:'sons/rufar.mp3',boom:'sons/memes/boom.mp3'};SEG.forEach(g=>{if(g.snd)FILES[g.snd]='sons/memes/'+g.snd+'.mp3'});
+const FILES={narr:'abertura/narracao.mp3',aplausos:'sons/aplausos.mp3',rufar:'sons/rufar.mp3',boom:'sons/memes/boom.mp3'};SEG.forEach(g=>{if(g.snd)FILES[g.snd]='sons/memes/'+g.snd+'.mp3'});
 async function loadBufs(ctx){const o={};await Promise.all(Object.entries(FILES).map(async([k,u])=>{try{const r=await fetch(u);o[k]=await ctx.decodeAudioData(await r.arrayBuffer())}catch(e){}}));return o}
 function score(ctx,B,t0){
   const M=ctx.createGain();M.gain.value=.9;const comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;M.connect(comp);comp.connect(ctx.destination);
@@ -316,15 +332,18 @@ function score(ctx,B,t0){
   // brasões: cada troca é uma batida, acelerando
   BRT.forEach((x,i)=>{const last=i===BRT.length-1;kick(x,last?1.2:.8);note(x,last?220:[220,261.6,329.6,392][i%4]*(i>=8?2:1),last?1.2:.12,last?.1:.06,'square',last?1800:2600);if(!last)hat(x+.06,.12)});
   pad(BR_A,4.6,[110,164.8,220],.04,1800);whoosh(BRT[8]-.1,BRT[BRT.length-1]-BRT[8]+.1,.3);
-  // frase: respira + subida
-  pad(FR_A,4.2,[110,130.8,164.8,220],.05,1400);whoosh(FR_A+1,3,.35);note(FR_A,A1,4,.2,'sine',200);
-  // contagem
-  for(let k=0;k<10;k++){const x=CD_A+k;kick(x,1);note(x,440*Math.pow(2,k/12),.12,.08,'square',2400);if(k>=6){hat(x+.25,.2);hat(x+.5,.2);hat(x+.75,.2)}if(k>=3)snare(x+.5,.15+k*.02)}
-  pad(CD_A,10,[A1*2,A1*3],.03,900);smp('rufar',CD_B-3.2,.9);whoosh(CD_B-1.4,1.4,.4);
+  // narração do Pedrinho por cima de um drone grave
+  smp('narr',NA,1.35);pad(NA,NARR.drag+.2,[A1,A1*1.5,A1*2],.035,700);note(NA,A1,NARR.drag,.12,'sine',180);
+  for(let x=NA+1;x<NA+18.5;x+=1.6){kick(x,.35);kick(x+.28,.22)}
+  [18.98,20.8,22.78].forEach((x,i)=>{kick(NA+x,1.1);note(NA+x,[55,49,41.2][i],1.2,.16,'sawtooth',500);whoosh(NA+x-.35,.35,.18)});
+  whoosh(NA+28.2,1.2,.25,false);for(let x=NA+29.6;x<FIN-.1;x+=.8)kick(x,.5);
+  smp('rufar',FIN-3.2,.55);whoosh(FIN-1.4,1.4,.3);
+  // título: "sejam bem-vindos"
+  kick(FIN+TT,1.2);note(FIN+TT,A1*2,3,.14,'sawtooth',700);smp('aplausos',NA+NARR.fim-.2,.9);kick(NA+NARR.fim-.1,1.1);
   // explosão final
-  smp('boom',FIN,1.1);kick(FIN,1.3);const sb=ctx.createOscillator(),sg=ctx.createGain();sb.frequency.setValueAtTime(90,T(FIN));sb.frequency.exponentialRampToValueAtTime(28,T(FIN)+1.6);env(sg,T(FIN),.9,.01,1.8);sb.connect(sg);sg.connect(M);sb.start(T(FIN));sb.stop(T(FIN)+2);
+  smp('boom',FIN,.7);kick(FIN,1.1);const sb=ctx.createOscillator(),sg=ctx.createGain();sb.frequency.setValueAtTime(90,T(FIN));sb.frequency.exponentialRampToValueAtTime(28,T(FIN)+1.6);env(sg,T(FIN),.9,.01,1.8);sb.connect(sg);sg.connect(M);sb.start(T(FIN));sb.stop(T(FIN)+2);
   whoosh(FIN,1.2,.35,false);pad(FIN+.05,7.5,[220,277.2,329.6,440,554.4],.05,3200);note(FIN+1.3,A1*2,4,.18,'sawtooth',600);
-  kick(FIN+1.3,1);kick(FIN+1.8,1);smp('aplausos',FIN+.6,.9);
+  
 }
 /* ---------- modos ---------- */
 if(REC)document.body.classList.add('rec');
