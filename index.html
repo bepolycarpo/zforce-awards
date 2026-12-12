@@ -233,6 +233,8 @@ body.ctlph .rolfab{display:none}
 .hm-ph{position:relative;height:min(70vh,640px);aspect-ratio:4/5;border-radius:20px;overflow:hidden;border:3px solid var(--warn);box-shadow:0 0 80px rgba(255,210,63,.3);background:var(--surface)}.hm-im{position:absolute;inset:0;background-size:cover;background-position:50% 25%;opacity:0;transition:opacity 1.5s}.hm-im.on{opacity:1;animation:kb 7s linear both}.hm-ini{display:flex;align-items:center;justify-content:center;height:100%;font-size:220px;font-weight:900;color:var(--warn)}
 .hm-tx{display:flex;flex-direction:column;gap:12px}.hm-tx .badge{align-self:flex-start;font-family:var(--mono);font-weight:700;letter-spacing:.12em;background:var(--warn);color:var(--bg);padding:8px 14px;border-radius:4px;transform:rotate(-2deg)}.hm-n{font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(56px,8vw,130px);line-height:.92}
 .hm-por{display:flex;align-items:center;gap:14px;font-size:clamp(22px,2.4vw,34px);text-transform:uppercase;font-stretch:112%}.hm-por img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:3px solid var(--accent)}.hm-tx .act{justify-content:flex-start;margin-top:8px}
+.hm-qr{display:flex;align-items:center;gap:14px;margin-left:auto;padding:10px 16px 10px 10px;border-radius:18px;background:linear-gradient(135deg,rgba(255,200,60,.16),rgba(230,0,126,.14));border:2px solid #FFC83C;box-shadow:0 0 28px rgba(255,200,60,.28);animation:hmq 2.4s ease-in-out infinite}.hm-qr svg{width:118px;background:#fff;border-radius:12px;padding:6px;display:block}.hm-qr .hq-t{display:flex;flex-direction:column;gap:3px;text-transform:none;text-align:left}.hm-qr .hq-t b{font-size:19px;color:#FFC83C;font-weight:800;letter-spacing:0}.hm-qr .hq-t span{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.35}@keyframes hmq{50%{box-shadow:0 0 44px rgba(255,200,60,.5)}}.hm-por{flex-wrap:wrap}
+.hm-fala{display:flex;flex-direction:column;gap:14px}.hm-fala p{margin:0;background:var(--surface);border:1px solid var(--line3);border-left:4px solid var(--warn);border-radius:10px;padding:14px 16px;font-size:clamp(20px,5.4vw,26px);line-height:1.4}
 .hm-tm{font-weight:900;font-size:clamp(34px,4vw,60px);font-variant-numeric:tabular-nums}.hm-tm.hurry{color:var(--warn)}.hm-tm.over{color:var(--accent)}
 @media (max-width:860px){.hm-card{grid-template-columns:1fr;justify-items:center;text-align:center}.hm-ph{height:46vh}}
 canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
@@ -590,7 +592,7 @@ function missaoView(di,pk,ak){document.body.classList.add('phone');prog.hidden=t
   if(d.alvo&&ak&&PEOPLE[ak]){const ids=Object.keys(PEOPLE),box=$('#mbox'),nm=$('#mnm');let n=0;const tot=20;
     (function st(){const k=n<tot?ids[(n*5+1)%ids.length]:ak;box.innerHTML=`<img src="fotos/${k}.jpg" alt="">`;nm.textContent=n<tot?'…':PEOPLE[ak];if(n++<tot)setTimeout(st,40+Math.pow(n/tot,3)*300)})()}
 }
-function route(){const rm=/^#roleta-(\d+)-([a-z]+)(?:-([a-z]+|\d+))?$/.exec(location.hash);if(rm){missaoView(+rm[1],rm[2],rm[3]);return true}if(location.hash==='#mesa'){mesaView();return true}if(location.hash==='#bolao'){bolaoView();return true}if(location.hash==='#controle'){controleView();return true}const g=/^#fala-(\d{2})-x((?:-[a-z]+)*)$/.exec(location.hash);if(g){guestView(+g[1]-1,g[2].split('-').filter(Boolean));return true}const m=/^#fala-(\d{2})-([12])(?:-([a-z]+))?$/.exec(location.hash);if(m){falaView(+m[1]-1,+m[2],m[3]);return true}return false}
+function route(){const rm=/^#roleta-(\d+)-([a-z]+)(?:-([a-z]+|\d+))?$/.exec(location.hash);if(rm){missaoView(+rm[1],rm[2],rm[3]);return true}if(location.hash==='#mesa'){mesaView();return true}if(location.hash==='#bolao'){bolaoView();return true}if(location.hash==='#controle'){controleView();return true}const hf=/^#homfala-(\d+)$/.exec(location.hash);if(hf){homFalaView(+hf[1]);return true}const g=/^#fala-(\d{2})-x((?:-[a-z]+)*)$/.exec(location.hash);if(g){guestView(+g[1]-1,g[2].split('-').filter(Boolean));return true}const m=/^#fala-(\d{2})-([12])(?:-([a-z]+))?$/.exec(location.hash);if(m){falaView(+m[1]-1,+m[2],m[3]);return true}return false}
 function presHTML(i){const p=S.pres&&S.pres[i];if(!p)return'';return`<p class="pres"><span class="pk">// apresentam</span>${p.map(x=>`<span class="pp">${avatar(x)}${esc(x===GUEST&&GSEL[i]?GSEL[i]:x)}</span>`).join('<span class="pe">&amp;</span>')}</p>`}
 
 // Vencedores definidos pela coordenação (sobrepõem a votação). Índice = categoria-1.
@@ -1000,7 +1002,7 @@ function controleView(){document.body.classList.add('phone','ctlph');prog.hidden
   k?pad():login()}
 /* ---- homenagens: parceiros que ajudaram a construir a ZFORCE; alguém da equipe sobe para falar de cada um ---- */
 const HOM=[
-  {n:'Kong',fotos:['hom-kong-1'],por:'markin',t:''},
+  {n:'Kong',fotos:['hom-kong-1'],por:'markin',t:'Amigo da ZFORCE desde a Play Minas.',fala:["Fala, galera! Hoje eu vim apresentar um grande amigo da ZFORCE!", "Pra quem não conhece, chegou a hora de conhecer. Agora, pra quem já conhece…", "Fala, tropinha! Fala, tropinha! E aí, tropinha?!", "Esse é o Kong!", "Nossa amizade começou em um projeto que a gente ama de coração: a Play Minas.", "De lá pra cá, a amizade só cresceu. O Kong sempre esteve com a gente, trocando ideias, dando conselhos e trazendo pontos de vista que foram muito importantes pro nosso crescimento.", "Hoje, ele é um dos melhores amigos da ZFORCE. Isso pra não dizer que ele já é da ZFORCE, né?", "Esse é o Kong! Um cara que a gente tem um carinho enorme e que faz parte da nossa história.", "Agora, uma coisa que até hoje a gente não sabe é se o currículo da Zazá ainda tá na gaveta do Kong ou se já saiu de lá, né?", "Tamo junto, meu irmão!"]},
   {n:'DG',fotos:[],por:null,t:''},
   {n:'Rafa Mel',fotos:['hom-rafamel'],por:null,t:''}
 ];
@@ -1018,12 +1020,15 @@ function homDraw(){const box=$('#hm');if(!box)return;homStop();
   const h=HOM[hj-1],p=h.por&&PEOPLE[h.por]?h.por:null;
   box.innerHTML=`<div class="hm-card">${homPhotos(h)}<div class="hm-tx"><span class="badge">💛 HOMENAGEM ${hj}/${HOM.length}</span><p class="hm-n">${esc(h.n)}</p>${h.t?`<p class="cq">${esc(h.t)}</p>`:''}
       <p class="k" style="margin-top:8px">${p?`para falar sobre ${esc(h.n)}, convidamos`:'quem vai falar'}</p>
-      <div class="hm-por">${p?`<img src="fotos/${p}.jpg" alt=""><b>${esc(PEOPLE[p])}</b>`:'<b>Quem tem uma história com '+esc(h.n)+' sobe aqui!</b>'}</div>
+      <div class="hm-por">${p?`<img src="fotos/${p}.jpg" alt=""><b>${esc(PEOPLE[p])}</b>`:'<b>Quem tem uma história com '+esc(h.n)+' sobe aqui!</b>'}${h.fala&&qrSVG(BASE)?`<div class="hm-qr">${qrSVG(BASE+'#homfala-'+(hj-1))}<div class="hq-t"><b>📱 ${p?esc(PEOPLE[p])+', sua fala':'Leia a fala'}</b><span>aponte a câmera<br>do celular aqui</span></div></div>`:''}</div>
       <div class="act"><button class="btn" id="hmgo">${hj<HOM.length?'Próximo homenageado →':'Encerrar homenagem →'}</button><button class="btn gh" id="hmfala">⏱ Fala 60s</button><button class="ib" id="hmprev">← Voltar</button></div>
       <p class="hm-tm" id="hmtm" hidden></p></div></div>`;
   $('#hmgo').onclick=homNext;$('#hmprev').onclick=homPrev;$('#hmfala').onclick=homFala;if(!play('aplausos',.6))SFX.applause(2.5);
   const ims=box.querySelectorAll('.hm-im');if(ims.length>1){let k=0;homFT=setInterval(()=>{ims[k].classList.remove('on');k=(k+1)%ims.length;ims[k].classList.add('on')},5000)}}
 function homNext(){hj++;homDraw()}
+function homFalaView(j){document.body.classList.add('phone');prog.hidden=true;$('#marq').hidden=true;const h=HOM[j];if(!h||!h.fala){main.innerHTML='<p class="k">Fala não encontrada.</p>';return}const p=h.por&&PEOPLE[h.por]?h.por:null;
+  main.innerHTML=`<section class="fala"><p class="k">// homenagem · ZFORCE AWARDS 2026</p><div class="who">${p?`<img src="fotos/${p}.jpg" alt="">`:''}<div><p class="k">fala de</p><h2>${esc(p?PEOPLE[p]:'Homenagem')}</h2></div></div>
+    <p class="cq">Homenageado: <em>${esc(h.n)}</em></p><div class="hm-fala">${h.fala.map(t=>`<p>${esc(t)}</p>`).join('')}</div><p class="note">💛 As fotos do ${esc(h.n)} passam no telão enquanto você fala.</p></section>`}
 function homPrev(){if(hj>0){hj--;homDraw()}else finale()}
 function homFala(){const tm=$('#hmtm');if(!tm)return;clearInterval(homT);homLeft=60;tm.hidden=false;tm.classList.remove('over');if(musCur===MUS.homenagem)musCur.volume=.18;
   const draw=()=>{tm.textContent=homLeft>0?'⏱ '+homLeft+'s':'⏱ tempo!';tm.classList.toggle('hurry',homLeft>0&&homLeft<=10)};draw();
