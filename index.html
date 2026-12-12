@@ -227,6 +227,7 @@ body.phone .bolbox{display:none}
 .ctl .ck{margin:6px 0 -6px;font-family:var(--mono);font-size:12px;color:var(--pink);text-transform:uppercase}
 body.ctlph .rolfab{display:none}
 .ctlqr{background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(225,1,120,.3),transparent 70%),#08070e}.cq-qr{width:min(300px,60vw);background:#fff;border-radius:16px;padding:10px;line-height:0}.cq-qr svg{width:100%;height:auto}
+.pn .hm-h{font-size:clamp(40px,5.5vw,76px);line-height:1}.pn{gap:12px}.pn-v{position:relative;width:min(1100px,92vw,calc((100vh - 330px)*16/9));aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:3px solid #FFC83C;box-shadow:0 0 50px rgba(255,200,60,.35);background:#000}.pn-v video{width:100%;height:100%;display:block}.pn-play{position:absolute;inset:0;margin:auto;width:130px;height:130px;border-radius:50%;border:0;background:rgba(230,0,126,.9);color:#fff;font-size:54px;cursor:pointer;box-shadow:0 0 40px rgba(230,0,126,.6)}.pn-play[hidden]{display:none}
 .hm{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}.hm p{margin:0}.hm-h{margin:0;font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(44px,7vw,110px);line-height:.95;text-wrap:balance}.hm .lead{font-size:clamp(18px,2vw,26px);color:var(--text2);max-width:900px}
 .hm-row{display:flex;gap:clamp(16px,3vw,40px);justify-content:center;flex-wrap:wrap;margin:10px 0}.hm-mini{display:flex;flex-direction:column;align-items:center;gap:10px}.hm-mini img,.hm-mini span{width:clamp(120px,14vw,200px);aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 20%;border:4px solid var(--warn);box-shadow:0 0 40px rgba(255,210,63,.3)}.hm-mini span{display:flex;align-items:center;justify-content:center;background:rgba(255,210,63,.12);color:var(--warn);font-weight:900;font-size:70px}.hm-mini p{font-weight:900;text-transform:uppercase;font-stretch:115%;font-size:clamp(18px,1.8vw,26px)}
 .hm-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;width:min(1240px,94vw);text-align:left;animation:in .7s cubic-bezier(.2,.8,.2,1) both}
@@ -544,7 +545,7 @@ function rpic(k,cls=''){return k&&PEOPLE[k]?`<div class="ph"><img src="fotos/${k
 function rtick(){const c=ac();if(!c||!A.on)return;try{tone(c.currentTime,1400,.035,'square',.035,.003)}catch(e){}}
 function spinReel(box,items,final,render,done){let n=0;const total=22+Math.floor(Math.random()*6);box.classList.add('spin');box.classList.remove('done');
   (function step(){if(n<total){render(items[(n*7+3)%items.length]);rtick();n++;rolTimer=setTimeout(step,35+Math.pow(n/total,3)*330)}else{render(final);box.classList.remove('spin');box.classList.add('done');if(!play('tada',.8))SFX.fanfare();done&&done()}})()}
-function roleta(after){if(S.i===-5){homStop();musStop(800)}closeSpot();try{document.activeElement&&document.activeElement.blur()}catch(e){}document.body.classList.add('inrol');S.stage=false;const back=S.i;S.i=-3;prog.hidden=true;$('#marq').hidden=true;R={step:0,after,back,p:null,d:null,a:null};
+function roleta(after){pnStop();if(S.i===-5){homStop();musStop(800)}closeSpot();try{document.activeElement&&document.activeElement.blur()}catch(e){}document.body.classList.add('inrol');S.stage=false;const back=S.i;S.i=-3;prog.hidden=true;$('#marq').hidden=true;R={step:0,after,back,p:null,d:null,a:null};
   main.innerHTML=`<section class="rol"><p class="k">// intervalo · roleta de desafios</p><h2 class="ct">Roleta de desafios</h2>
     <p class="cq" id="rmsg">Quem vai pagar o desafio? Aperte <em>Girar</em>.</p>
     <div class="steps"><div class="reel" id="r1"><p class="rk">// quem</p><div class="box">${rpic(null)}</div><p class="nm2"></p></div>
@@ -632,7 +633,7 @@ load();save();
 const main=$('#main'),prog=$('#prog');
 $('#marq div').innerHTML=(()=>{const t=C.map(c=>`<span>${esc(c[1])} //</span>`).join('');return t+t})();
 
-function intro(){S.stage=false;if(S.i===-5){homStop();musStop(800)}
+function intro(){pnStop();S.stage=false;if(S.i===-5){homStop();musStop(800)}
   closeSpot();
   S.i=-1;prog.hidden=true;$('#marq').hidden=false;
   const done=S.rev.filter(Boolean).length;
@@ -711,7 +712,7 @@ function presStage(i){
   $('#skip').onclick=next;
 }
 function goNoms(i){stopVoz();S.seen[i]=true;SFX.whoosh();show(i)}
-function show(i){
+function show(i){pnStop();
   stopVoz();if(S.i===-5){homStop();musStop(800)}
   if(!S.rev[i]&&!S.seen[i]&&S.pres&&S.pres[i])return presStage(i);
   S.i=i;S.stage=false;$('#marq').hidden=true;bars();
@@ -743,7 +744,7 @@ function show(i){
 }
 const BREAKS=[4,9,14,19,24],rolDone={};const HOM_AT=12;let homDone=false,homRet=null; // homenagens depois da 13ª categoria
  // roleta a cada 5 categorias
-function next(){closeSpot();SFX.whoosh();if(S.i===HOM_AT&&!homDone&&C.length>HOM_AT+1){homDone=true;homenagem(HOM_AT+1);return}if(BREAKS.includes(S.i)&&!rolDone[S.i]){rolDone[S.i]=1;roleta(S.i+1);return}S.i<C.length-1?show(S.i+1):finale()}
+function next(){closeSpot();SFX.whoosh();if(S.i===HOM_AT&&!homDone&&C.length>HOM_AT+1){homDone=true;homenagem(HOM_AT+1);return}if(BREAKS.includes(S.i)&&!rolDone[S.i]){rolDone[S.i]=1;roleta(S.i+1);return}S.i<C.length-1?show(S.i+1):premiado()}
 let busy=false;
 function reveal(){
   if(busy||S.i<0||S.rev[S.i])return;
@@ -783,7 +784,7 @@ function ganhadorAno(){const t={};C.forEach((c,k)=>{if(!S.rev[k])return;const w=
   const L=Object.values(t).sort((a,b)=>b.cats.length-a.cats.length);if(!L.length)return null;const top=L.filter(x=>x.cats.length===L[0].cats.length);return{top,rank:L}}
 function gaReveal(){const g=ganhadorAno(),box=$('#gaBox');if(!g||!box)return;$('#gaBtn').hidden=true;box.innerHTML='<p class="ga-drum">🥁</p>';if(!play('rufar',.9))SFX.whoosh();
   setTimeout(()=>{box.innerHTML=g.top.map(x=>`<div class="ga-w">${PEOPLE[x.id]?`<img src="fotos/${x.id}.jpg" alt="">`:''}<div><p class="ga-n">${esc(x.nome)}</p><p class="ga-c">🏆 ${x.cats.length} troféus</p><p class="ga-l">${x.cats.map(k=>esc(C[k][1])).join(' · ')}</p></div></div>`).join('')+(g.top.length>1?'<p class="ga-c">Empate no topo!</p>':'');if(!play('aplausos',.95))SFX.applause(4);try{confetti&&confetti()}catch(e){}},2200)}
-function finale(){S.stage=false;if(S.i===-5){homStop();musStop(800)}
+function finale(){pnStop();S.stage=false;if(S.i===-5){homStop();musStop(800)}
   S.i=C.length;bars();$('#marq').hidden=false;
   const g=(name)=>C.map((c,k)=>c[0]!==name?'':`<button class="cell" data-k="${k}"><span>${String(k+1).padStart(2,'0')} · ${esc(c[1])}</span><span class="who">${S.rev[k]&&avatar(S.cfg[k].n[S.cfg[k].w])}<b class="w">${S.rev[k]?esc(S.cfg[k].n[S.cfg[k].w]):'— ainda não revelado'}</b></span></button>`).join('');
   main.innerHTML=`<section>
@@ -939,20 +940,21 @@ function ctlState(){const x=$('#xov'),sp=$('#spot');let l='',m='',i=S.i;
   else if(S.stage&&i>=0&&i<C.length){l='Convite ao palco · '+String(i+1).padStart(2,'0')+' '+C[i][1];m='Chamar os indicados'}
   else if(i>=0&&i<C.length){l=String(i+1).padStart(2,'0')+'/'+C.length+' · '+C[i][1];m=S.rev[i]?'Próxima categoria':'Revelar vencedor'}
   else if(i===-1){l='Tela inicial';m='Iniciar cerimônia'}
+  else if(i===-6){const v=$('#pnv');l='27 · Premiado da Noite';m=v&&(v.currentTime>0)?'Ir para a tela final':'Rodar o vídeo'}
   else if(i===C.length){l='Tela final (vencedores)';m=''}
   else if(i===-2){l='Lista de categorias';m=''}
   const v=document.querySelector('.rt-cv video.ok');
   return{l,m,i,cats:C.map((c,k)=>(S.rev[k]?'✓ ':'')+String(k+1).padStart(2,'0')+' '+c[1]),disc:!!discT,mus:!!musCur,vid:!!v,vp:v?v.paused:false,g:!!$('.gsort')}}
-function ctlMain(){if(S.i===-5&&!$('#xov')){hj>HOM.length?homEnd():homNext();return}const x=$('#xov');if(x){if(x.classList.contains('retro'))retroNext();else closeX();return}
+function ctlMain(){if(S.i===-6){pnMain();return}if(S.i===-5&&!$('#xov')){hj>HOM.length?homEnd():homNext();return}const x=$('#xov');if(x){if(x.classList.contains('retro'))retroNext();else closeX();return}
   if($('#spot')){$('#snext').click();return}
   if(S.i===-3){const g=$('#rgo');if(g&&!g.hidden){if(!g.disabled)rolStep()}else $('#rback').click();return}
   if(S.stage&&S.i>=0&&S.i<C.length){goNoms(S.i);return}
   if(S.i>=0&&S.i<C.length){if(!S.rev[S.i])reveal();else next();return}
   if(S.i===-1)$('#go').click()}
-function ctlNext(){if(S.i===-5&&!$('#xov')){hj>HOM.length?homEnd():homNext();return}const x=$('#xov');if(x){if(x.classList.contains('retro'))retroNext();else closeX();return}
+function ctlNext(){if(S.i===-6){finale();return}if(S.i===-5&&!$('#xov')){hj>HOM.length?homEnd():homNext();return}const x=$('#xov');if(x){if(x.classList.contains('retro'))retroNext();else closeX();return}
   if($('#spot')){closeSpot();next();return}if(S.i===-3){rolExit();return}
   if(S.stage&&S.i>=0&&S.i<C.length){goNoms(S.i);return}if(S.i>=0&&S.i<C.length){next();return}if(S.i===-1)$('#go').click()}
-function ctlPrev(){if(S.i===-5&&!$('#xov')){homPrev();return}const x=$('#xov');if(x){if(x.classList.contains('retro')&&rj<RETRO.length){rj+=2;retroNext()}else closeX();return}
+function ctlPrev(){if(S.i===-6){show(C.length-1);return}if(S.i===-5&&!$('#xov')){homPrev();return}const x=$('#xov');if(x){if(x.classList.contains('retro')&&rj<RETRO.length){rj+=2;retroNext()}else closeX();return}
   if($('#spot')){closeSpot();return}if(S.i===-3){rolExit();return}
   if(S.i>0&&S.i<C.length)show(S.i-1);else if(S.i===0)intro();else if(S.i===C.length)show(C.length-1);else if(S.i===-4||S.i===-2)intro()}
 function ctlCmd(p){if(!p||typeof p.c!=='string')return;const c=p.c;try{
@@ -1031,6 +1033,15 @@ function homNext(){hj++;homDraw()}
 function homFalaView(j){document.body.classList.add('phone');prog.hidden=true;$('#marq').hidden=true;const h=HOM[j];if(!h||!h.fala){main.innerHTML='<p class="k">Fala não encontrada.</p>';return}const p=h.por&&PEOPLE[h.por]?h.por:null;
   main.innerHTML=`<section class="fala"><p class="k">// homenagem · ZFORCE AWARDS 2026</p><div class="who">${p?`<img src="fotos/${p}.jpg" alt="">`:''}<div><p class="k">fala de</p><h2>${esc(p?PEOPLE[p]:'Homenagem')}</h2></div></div>
     <p class="cq">Homenageado: <em>${esc(h.n)}</em></p><div class="hm-fala">${h.fala.map(t=>`<p>${esc(t)}</p>`).join('')}</div><p class="note">💛 As fotos do ${esc(h.n)} passam no telão enquanto você fala.</p></section>`}
+function premiado(){closeX();closeSpot();S.stage=false;S.i=-6;prog.hidden=true;$('#marq').hidden=true;musStop(500);
+  main.innerHTML=`<section class="hm pn"><p class="k">// categoria 27 · a última da noite</p><h2 class="hm-h">Premiado da Noite</h2><p class="lead">O prêmio mais importante (e menos sério) da ZFORCE AWARDS 2026.</p>
+    <div class="pn-v"><video id="pnv" src="sons/leo-premiado.mp4" playsinline preload="auto"></video><button class="pn-play" id="pnplay" aria-label="Rodar o vídeo">▶</button></div>
+    <div class="act"><button class="btn" id="pngo">▶ Rodar o vídeo</button><button class="btn gh" id="pnfin">Tela final →</button><button class="ib" id="pnx">← Voltar</button></div></section>`;
+  const v=$('#pnv');$('#pngo').onclick=pnMain;$('#pnplay').onclick=pnPlay;$('#pnfin').onclick=finale;$('#pnx').onclick=()=>show(C.length-1);
+  v.onended=()=>{boom();play('aplausos',.9);$('#pngo').textContent='Tela final →';$('#pnfin').hidden=true}}
+function pnPlay(){const v=$('#pnv');if(!v)return;$('#pnplay').hidden=true;v.currentTime=0;v.play().catch(()=>{});$('#pngo').textContent='Tela final →';$('#pnfin').hidden=true}
+function pnMain(){const v=$('#pnv');if(v&&v.currentTime===0&&v.paused)pnPlay();else finale()}
+function pnStop(){const v=$('#pnv');if(v){try{v.pause()}catch(e){}}}
 function homPrev(){if(hj>0){hj--;homDraw()}else homBack()}
 function homBack(){homStop();musStop(700);if(homRet!=null){const r=homRet;homRet=null;homDone=false;show(r-1)}else finale()}
 function homFala(){const tm=$('#hmtm');if(!tm)return;clearInterval(homT);homLeft=60;tm.hidden=false;tm.classList.remove('over');if(musCur===MUS.homenagem)musCur.volume=.18;
