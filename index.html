@@ -67,6 +67,7 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:cl
 .qr{display:flex;align-items:center;gap:12px;background:#fff;color:#0C0B14;border-radius:10px;padding:8px 14px 8px 8px;box-shadow:0 0 0 2px var(--accent)}
 .qr svg{width:clamp(84px,11vh,124px);height:auto;display:block}.qr p{margin:0;font-family:var(--mono);font-size:12px;line-height:1.35;max-width:12em}.qr b{display:block;font-family:inherit;font-size:14px}
 .srow{display:flex;gap:22px;justify-content:center;align-items:center;width:100%}.srow .noms.two{margin:0;flex:1 1 auto}
+.pcol .troca{align-self:center;margin-top:10px;font-size:14px}
 .resv{flex:0 0 200px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border:1px dashed var(--line3);border-radius:14px;padding:14px 12px;background:rgba(233,30,140,.06)}
 .resv .rk{margin:0;font-family:var(--mono);font-size:12px;color:var(--pink)}.resv .rq{font-weight:900;font-size:64px;line-height:1;color:var(--pink)}
 .resv .rn{margin:0;font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:18px;line-height:1.1}.resv .rt{margin:0;font-size:13px;color:var(--muted);line-height:1.35}
@@ -363,12 +364,12 @@ function drawPres(cfg,seed){
 }
 const PRES=[["Gelado", "Zazá"], ["Kaique", "Markin"], ["Divo", "Bê"], ["Yushiro", "Luiz"], ["Showshow", "Aly"], ["Rafão", "Zozo"], ["Z", "Leo"], ["Zazá", "Zozo"], ["Luiz", "Kaique"], ["Gelado", "Aly"], ["Z", "Rafão"], ["Yushiro", "Leo"], ["Markin", "Bê"], ["Showshow", "Divo"], ["Yushiro", "Gelado"], ["Rafão", "Showshow"], ["Zozo", "Leo"], ["Divo", "Markin"], ["Luiz", "Zazá"], ["Z", "Kaique"], ["Bê", "Aly"], ["Luiz", "Showshow"], ["Zozo", "Aly"], ["Leo", "Markin"], ["Rafão", "Zazá"], ["Gelado", "Divo"]]; // sorteio oficial (rodízio sem repetição)
 function presBad(r){const seen=new Set();let bad=0;r.forEach(pr=>{pr.forEach(x=>{if(seen.size>=POOL.length+1)seen.clear();if(seen.has(x))bad++;seen.add(x)})});const ps=r.map(x=>[...x].sort().join('|'));return bad+ps.length-new Set(ps).size}
-function reDraw(i){/* nova dupla só desta categoria: tira quem concorre e quem estava escalado, prioriza quem apresentou menos */
+function reDraw(i,pos){/* troca só a pessoa da posição pos (0 ou 1) desta categoria: tira quem concorre e quem já está escalado, prioriza quem apresentou menos */
   const ex=new Set(),cur=(S.pres[i]||[]).map(x=>x===GUEST?'convidado':ALIAS[norm(x)]);S.cfg[i].n.forEach(x=>{const p=pic(x);if(p&&p.kind==='p')p.imgs.forEach(k=>ex.add(k))});
   const cnt={};S.pres.forEach((pr,j)=>{if(j!==i)pr.forEach(x=>{const k=x===GUEST?'convidado':ALIAS[norm(x)];cnt[k]=(cnt[k]||0)+1})});
   let ok=[...POOL,'convidado'].filter(k=>!ex.has(k)&&!cur.includes(k));if(ok.length<2)ok=[...POOL,'convidado'].filter(k=>!ex.has(k));
-  const pick=ok.map(k=>[k,(cnt[k]||0)+Math.random()*1.5]).sort((a,b)=>a[1]-b[1]).slice(0,2).map(x=>pname(x[0]));
-  S.pres[i]=pick;save();return pick}
+  const nw=pname(ok.map(k=>[k,(cnt[k]||0)+Math.random()*1.5]).sort((a,b)=>a[1]-b[1])[0][0]);
+  S.pres[i]=S.pres[i].slice();S.pres[i][pos]=nw;save();return nw}
 function goodDraw(cfg){let best=null,bb=1e9;for(let t=0;t<400;t++){const r=drawPres(cfg,(Math.random()*1e9)|0),b=presBad(r);if(b<bb){best=r;bb=b}if(!b)break}return best}
 /* ---- falas dos apresentadores (QR Code -> celular) ----
    FALAS[categoria-1] = {1:['fala','fala'], 2:['fala']} ; enquanto vazio, usa um roteiro provisório */
@@ -621,16 +622,16 @@ function presStage(i){
         <span class="hud l"><span class="dot"></span>REC</span><span class="hud r">PALCO ${k+1}</span>
         <span class="ini">${x===GUEST?'?':esc((x||'?').charAt(0))}</span>
         <p class="nm">${esc(x)}</p><p class="nk">${x===GUEST?'Alguém da plateia apresenta':'Apresenta'}</p>
-      </div>${qrHTML(i,k+1,x)}</div>`).join('')}
+      </div><button class="ib troca" data-k="${k}" title="Não pode subir? Sorteia outra pessoa só para este lugar">🎲 Trocar ${esc(x)}</button>${qrHTML(i,k+1,x)}</div>`).join('')}
     </div>
     </div>
     <div class="act"><button class="btn" id="pgo">Chamar os indicados →</button></div>
-    <div class="nav"><button class="ib" id="prev">← Anterior</button><p class="k">Espaço ou Enter chama os indicados</p><span class="voztag" id="vozTag" hidden></span><button class="ib" id="resort" title="Alguém não pode subir? Sorteia outra dupla para esta categoria">🎲 Sortear de novo</button><button class="ib" id="voz" title="Tocar de novo a chamada (sorteia outra voz)">🎙️ Chamar de novo</button><button class="ib" id="skip">Pular →</button></div>
+    <div class="nav"><button class="ib" id="prev">← Anterior</button><p class="k">Espaço ou Enter chama os indicados</p><span class="voztag" id="vozTag" hidden></span><button class="ib" id="voz" title="Tocar de novo a chamada (sorteia outra voz)">🎙️ Chamar de novo</button><button class="ib" id="skip">Pular →</button></div>
   </section>`;
   const tryPalco=n=>{if(play('palco',.9))return;if(n>0&&A.on)return setTimeout(()=>tryPalco(n-1),100);SFX.applause(3.2)};
   vozConvite(i,()=>tryPalco(15));
   $('#voz').onclick=()=>{delete vozDe[i];vozConvite(i,()=>{})};
-  $('#resort').onclick=()=>{const n=reDraw(i);toast('Nova dupla: '+n.join(' e '));presStage(i)};
+  main.querySelectorAll('.troca').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,old=p[k],n=reDraw(i,k);toast(old+' sai, '+n+' sobe');presStage(i)});
   $('#pgo').onclick=()=>goNoms(i);
   $('#prev').onclick=()=>i>0?show(i-1):intro();
   $('#skip').onclick=next;
