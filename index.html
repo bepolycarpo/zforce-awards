@@ -354,7 +354,7 @@ function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t
 function drawPres(cfg,seed){
   /* rodízio: ninguém repete até todos terem apresentado; depois zera e recomeça.
      quem concorre na categoria não apresenta; evita repetir quem acabou de apresentar */
-  const R=rng(seed),ids=POOL,cnt={};ids.forEach(k=>cnt[k]=0);let last=[];
+  const R=rng(seed),ids=[...POOL,'convidado'],cnt={};ids.forEach(k=>cnt[k]=0);let last=[];
   return C.map((_,i)=>{
     const ex=new Set();cfg[i].n.forEach(x=>{const p=pic(x);if(p&&p.kind==='p')p.imgs.forEach(k=>ex.add(k))});
     const pick=ids.filter(k=>!ex.has(k)).map(k=>[k,cnt[k]*10+(last.includes(k)?5:0)+R()]).sort((a,b)=>a[1]-b[1]).slice(0,2).map(x=>x[0]);
@@ -362,7 +362,13 @@ function drawPres(cfg,seed){
   });
 }
 const PRES=[["Gelado", "Zazá"], ["Kaique", "Markin"], ["Divo", "Bê"], ["Yushiro", "Luiz"], ["Showshow", "Aly"], ["Rafão", "Zozo"], ["Z", "Leo"], ["Zazá", "Zozo"], ["Luiz", "Kaique"], ["Gelado", "Aly"], ["Z", "Rafão"], ["Yushiro", "Leo"], ["Markin", "Bê"], ["Showshow", "Divo"], ["Yushiro", "Gelado"], ["Rafão", "Showshow"], ["Zozo", "Leo"], ["Divo", "Markin"], ["Luiz", "Zazá"], ["Z", "Kaique"], ["Bê", "Aly"], ["Luiz", "Showshow"], ["Zozo", "Aly"], ["Leo", "Markin"], ["Rafão", "Zazá"], ["Gelado", "Divo"]]; // sorteio oficial (rodízio sem repetição)
-function presBad(r){const seen=new Set();let bad=0;r.forEach(pr=>{pr.forEach(x=>{if(seen.size>=POOL.length)seen.clear();if(seen.has(x))bad++;seen.add(x)})});const ps=r.map(x=>[...x].sort().join('|'));return bad+ps.length-new Set(ps).size}
+function presBad(r){const seen=new Set();let bad=0;r.forEach(pr=>{pr.forEach(x=>{if(seen.size>=POOL.length+1)seen.clear();if(seen.has(x))bad++;seen.add(x)})});const ps=r.map(x=>[...x].sort().join('|'));return bad+ps.length-new Set(ps).size}
+function reDraw(i){/* nova dupla só desta categoria: tira quem concorre e quem estava escalado, prioriza quem apresentou menos */
+  const ex=new Set(),cur=(S.pres[i]||[]).map(x=>x===GUEST?'convidado':ALIAS[norm(x)]);S.cfg[i].n.forEach(x=>{const p=pic(x);if(p&&p.kind==='p')p.imgs.forEach(k=>ex.add(k))});
+  const cnt={};S.pres.forEach((pr,j)=>{if(j!==i)pr.forEach(x=>{const k=x===GUEST?'convidado':ALIAS[norm(x)];cnt[k]=(cnt[k]||0)+1})});
+  let ok=[...POOL,'convidado'].filter(k=>!ex.has(k)&&!cur.includes(k));if(ok.length<2)ok=[...POOL,'convidado'].filter(k=>!ex.has(k));
+  const pick=ok.map(k=>[k,(cnt[k]||0)+Math.random()*1.5]).sort((a,b)=>a[1]-b[1]).slice(0,2).map(x=>pname(x[0]));
+  S.pres[i]=pick;save();return pick}
 function goodDraw(cfg){let best=null,bb=1e9;for(let t=0;t<400;t++){const r=drawPres(cfg,(Math.random()*1e9)|0),b=presBad(r);if(b<bb){best=r;bb=b}if(!b)break}return best}
 /* ---- falas dos apresentadores (QR Code -> celular) ----
    FALAS[categoria-1] = {1:['fala','fala'], 2:['fala']} ; enquanto vazio, usa um roteiro provisório */
@@ -612,18 +618,19 @@ function presStage(i){
     <div class="srow"><div class="noms two">${p.map((x,k)=>`<div class="pcol">
       <div class="vf${pic(x)?' hp':''}${x===GUEST?' guest':''}" style="animation-delay:${.15+k*.25}s">
         ${phHTML(x)}${figHTML(x)}<span class="cn"></span>
-        <span class="hud l"><span class="dot"></span>REC</span><span class="hud r">${x===GUEST?'RESERVA':'PALCO '+(k+1)}</span>
+        <span class="hud l"><span class="dot"></span>REC</span><span class="hud r">PALCO ${k+1}</span>
         <span class="ini">${x===GUEST?'?':esc((x||'?').charAt(0))}</span>
-        <p class="nm">${esc(x)}</p><p class="nk">${x===GUEST?'Reserva · sobe se alguém faltar':'Apresenta'}</p>
+        <p class="nm">${esc(x)}</p><p class="nk">${x===GUEST?'Alguém da plateia apresenta':'Apresenta'}</p>
       </div>${qrHTML(i,k+1,x)}</div>`).join('')}
     </div>
-    <aside class="resv"><p class="rk">// reserva</p><div class="rq">?</div><p class="rn">${esc(GUEST)}</p><p class="rt">Se alguém não subir, chame alguém da plateia.</p>${qrHTML(i,'x',GUEST,p)}</aside></div>
+    </div>
     <div class="act"><button class="btn" id="pgo">Chamar os indicados →</button></div>
-    <div class="nav"><button class="ib" id="prev">← Anterior</button><p class="k">Espaço ou Enter chama os indicados</p><span class="voztag" id="vozTag" hidden></span><button class="ib" id="voz" title="Tocar de novo a chamada (sorteia outra voz)">🎙️ Chamar de novo</button><button class="ib" id="skip">Pular →</button></div>
+    <div class="nav"><button class="ib" id="prev">← Anterior</button><p class="k">Espaço ou Enter chama os indicados</p><span class="voztag" id="vozTag" hidden></span><button class="ib" id="resort" title="Alguém não pode subir? Sorteia outra dupla para esta categoria">🎲 Sortear de novo</button><button class="ib" id="voz" title="Tocar de novo a chamada (sorteia outra voz)">🎙️ Chamar de novo</button><button class="ib" id="skip">Pular →</button></div>
   </section>`;
   const tryPalco=n=>{if(play('palco',.9))return;if(n>0&&A.on)return setTimeout(()=>tryPalco(n-1),100);SFX.applause(3.2)};
   vozConvite(i,()=>tryPalco(15));
   $('#voz').onclick=()=>{delete vozDe[i];vozConvite(i,()=>{})};
+  $('#resort').onclick=()=>{const n=reDraw(i);toast('Nova dupla: '+n.join(' e '));presStage(i)};
   $('#pgo').onclick=()=>goNoms(i);
   $('#prev').onclick=()=>i>0?show(i-1):intro();
   $('#skip').onclick=next;
