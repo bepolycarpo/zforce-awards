@@ -220,6 +220,13 @@ body.phone .bolbox{display:none}
 .rt-v{display:flex;align-items:baseline;gap:12px;font-size:clamp(22px,2.4vw,34px);font-weight:700;color:var(--text2)}.rt-v b{font-weight:900;font-stretch:120%;font-size:clamp(54px,7vw,110px);color:#fff;font-variant-numeric:tabular-nums}.rt-badge{align-self:flex-start;background:var(--warn);color:var(--bg);font-weight:800;padding:8px 14px;border-radius:6px;transform:rotate(-1.5deg)}.rt-m{font-family:var(--mono);font-size:clamp(14px,1.3vw,18px);color:var(--muted)}
 .rt-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;width:min(1100px,90vw);margin-top:10px}.rt-grid img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px}
 @media (max-width:860px){.rt-card{grid-template-columns:1fr;justify-items:center;text-align:center}.rt-cv{height:44vh}.rt-v{justify-content:center}.rt-grid{grid-template-columns:repeat(5,1fr)}}
+.ctl .ctop{display:flex;justify-content:space-between;align-items:center}.ctl input,.ctl select{min-height:54px;border-radius:12px;border:1px solid var(--line3);background:var(--surface);color:inherit;font:inherit;font-size:18px;padding:0 14px}
+.ctl .cst{margin:0;font-family:var(--mono);font-size:12px;color:var(--muted)}.ctl .cnow{background:var(--surface);border:1px solid var(--line3);border-left:4px solid var(--accent);border-radius:12px;padding:12px 16px}.ctl .cnow p{margin:0}.ctl .cl{font-weight:800;font-size:20px;line-height:1.25;margin-top:4px!important}
+.ctl .cmain{width:100%;min-height:84px;font-size:22px}.ctl .cmain:disabled{opacity:.4}.ctl .crow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ctl .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ctl .cb{min-height:60px;border-radius:14px;border:1px solid var(--line3);background:var(--surface);color:inherit;font:inherit;font-weight:800;font-size:16px;padding:6px 10px}.ctl .crow .cb{min-height:72px;font-size:19px}.ctl .cb.hit,.ctl .cmain.hit{transform:scale(.96);border-color:var(--accent);background:rgba(225,1,120,.25)}
+.ctl .ck{margin:6px 0 -6px;font-family:var(--mono);font-size:12px;color:var(--pink);text-transform:uppercase}
+body.ctlph .rolfab{display:none}
+.ctlqr{background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(225,1,120,.3),transparent 70%),#08070e}.cq-qr{width:min(300px,60vw);background:#fff;border-radius:16px;padding:10px;line-height:0}.cq-qr svg{width:100%;height:auto}
 canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
 
 /* lista e final */
@@ -575,7 +582,7 @@ function missaoView(di,pk,ak){document.body.classList.add('phone');prog.hidden=t
   if(d.alvo&&ak&&PEOPLE[ak]){const ids=Object.keys(PEOPLE),box=$('#mbox'),nm=$('#mnm');let n=0;const tot=20;
     (function st(){const k=n<tot?ids[(n*5+1)%ids.length]:ak;box.innerHTML=`<img src="fotos/${k}.jpg" alt="">`;nm.textContent=n<tot?'…':PEOPLE[ak];if(n++<tot)setTimeout(st,40+Math.pow(n/tot,3)*300)})()}
 }
-function route(){const rm=/^#roleta-(\d+)-([a-z]+)(?:-([a-z]+|\d+))?$/.exec(location.hash);if(rm){missaoView(+rm[1],rm[2],rm[3]);return true}if(location.hash==='#mesa'){mesaView();return true}if(location.hash==='#bolao'){bolaoView();return true}const g=/^#fala-(\d{2})-x((?:-[a-z]+)*)$/.exec(location.hash);if(g){guestView(+g[1]-1,g[2].split('-').filter(Boolean));return true}const m=/^#fala-(\d{2})-([12])(?:-([a-z]+))?$/.exec(location.hash);if(m){falaView(+m[1]-1,+m[2],m[3]);return true}return false}
+function route(){const rm=/^#roleta-(\d+)-([a-z]+)(?:-([a-z]+|\d+))?$/.exec(location.hash);if(rm){missaoView(+rm[1],rm[2],rm[3]);return true}if(location.hash==='#mesa'){mesaView();return true}if(location.hash==='#bolao'){bolaoView();return true}if(location.hash==='#controle'){controleView();return true}const g=/^#fala-(\d{2})-x((?:-[a-z]+)*)$/.exec(location.hash);if(g){guestView(+g[1]-1,g[2].split('-').filter(Boolean));return true}const m=/^#fala-(\d{2})-([12])(?:-([a-z]+))?$/.exec(location.hash);if(m){falaView(+m[1]-1,+m[2],m[3]);return true}return false}
 function presHTML(i){const p=S.pres&&S.pres[i];if(!p)return'';return`<p class="pres"><span class="pk">// apresentam</span>${p.map(x=>`<span class="pp">${avatar(x)}${esc(x===GUEST&&GSEL[i]?GSEL[i]:x)}</span>`).join('<span class="pe">&amp;</span>')}</p>`}
 
 // Vencedores definidos pela coordenação (sobrepõem a votação). Índice = categoria-1.
@@ -624,7 +631,7 @@ function intro(){S.stage=false;
     <p class="k">// cerimônia de premiação · ${C.length} categorias · 3 indicados em cada</p>
     <h1 class="h1">Awards <b>2026</b><span class="cur"></span></h1>
     <p class="lead">A equipe votou, a apuração fechou e os envelopes estão lacrados. Abra cada categoria, apresente os indicados e revele quem leva o troféu.</p>
-    <div class="act">${done?'':'<a class="btn gh" href="abertura.html">▶ Ver abertura</a>'}<button class="btn" id="go">${done?'Continuar cerimônia':'Iniciar cerimônia'}</button>${done?'<button class="btn gh" id="fin">Ver vencedores</button>':''}<button class="btn gh" id="rtI">📈 Retrospectiva</button><button class="btn gh" id="conv">👥 Convidados presentes${GUESTS.length?' ('+GUESTS.length+')':''}</button></div>
+    <div class="act">${done?'':'<a class="btn gh" href="abertura.html">▶ Ver abertura</a>'}<button class="btn" id="go">${done?'Continuar cerimônia':'Iniciar cerimônia'}</button>${done?'<button class="btn gh" id="fin">Ver vencedores</button>':''}<button class="btn gh" id="ctlI">🎮 Controle mestre</button><button class="btn gh" id="rtI">📈 Retrospectiva</button><button class="btn gh" id="conv">👥 Convidados presentes${GUESTS.length?' ('+GUESTS.length+')':''}</button></div>
     <div class="convbox" id="convbox" hidden><p><b>Quem são os convidados da festa?</b> Um nome por linha. Quando o sorteio cair em <em>Convidado surpresa</em>, a roleta gira com esses nomes.</p>
       <textarea id="convta" placeholder="Ex.:&#10;Maria&#10;João&#10;Tia do Gelado"></textarea>
       <div class="act"><button class="btn" id="convy">Salvar convidados</button><button class="btn gh" id="convn">Cancelar</button></div></div>
@@ -639,7 +646,7 @@ function intro(){S.stage=false;
   $('#rzn').onclick=()=>{$('#rzc').hidden=true;$('#rzb').hidden=false};
   $('#rzy').onclick=()=>{BOL={v:{},nm:{}};bolSave();S.rev=C.map(()=>false);S.seen={};S.pres=goodDraw(S.cfg);save();SFX.whoosh();intro();toast('Cerimônia resetada: tudo pronto para revelar de novo')};
   $('#go').onclick=()=>{const n=S.rev.findIndex(r=>!r);show(n<0?0:n)};
-  $('#rtI').onclick=retro;
+  $('#rtI').onclick=retro;$('#ctlI').onclick=ctlSetup;
   $('#conv').onclick=()=>{const b=$('#convbox');b.hidden=!b.hidden;if(!b.hidden){$('#convta').value=GUESTS.join('\n');$('#convta').focus()}};
   $('#convn').onclick=()=>{$('#convbox').hidden=true};
   $('#convy').onclick=()=>{const seen=new Set();GUESTS=$('#convta').value.split(/\n|,|;/).map(x=>x.trim().replace(/\s+/g,' ')).filter(x=>x&&!seen.has(x.toLowerCase())&&seen.add(x.toLowerCase()));gUsed=gUsed.filter(g=>GUESTS.includes(g));saveGuests();intro();toast(GUESTS.length?GUESTS.length+' convidado(s) salvo(s)':'Lista de convidados vazia')};
@@ -898,12 +905,91 @@ function retro(){const el=xov('retro',`<div class="rt-in" id="rtin"></div><div c
   $('#rtx').onclick=closeX;$('#rtgo').onclick=retroNext;$('#rtgo').focus();musPlay('lendaria',{loop:true,vol:.35,fade:1500});
   $('#rtin').innerHTML=`<div class="rt-cap"><img src="logo.svg" alt="ZFORCE"><p class="k">// retrospectiva 2026 · @zforce_ofc</p><h2>Top 10 Reels do Ano</h2><p class="lead">Os vídeos mais vistos da ZFORCE em 2026. Do décimo ao primeiro.</p></div>`}
 function retroNext(){if(!$('#rtin'))return;rj--;const box=$('#rtin'),go=$('#rtgo');
-  if(rj>=1){const r=RETRO[rj-1];SFX.whoosh();box.innerHTML=`<div class="rt-card${rj===1?' top':''}"><div class="rt-cv"><img src="retro/${String(rj).padStart(2,'0')}.jpg" alt=""><video src="retro/${String(rj).padStart(2,'0')}.mp4" muted playsinline autoplay loop preload="auto" onloadeddata="this.classList.add('ok')"></video></div>
+  if(rj>=1){const r=RETRO[rj-1];SFX.whoosh();box.innerHTML=`<div class="rt-card${rj===1?' top':''}"><div class="rt-cv"><img src="retro/${String(rj).padStart(2,'0')}.jpg" alt=""><video src="retro/${String(rj).padStart(2,'0')}.mp4" playsinline preload="auto"></video></div>
       <div class="rt-tx"><p class="rt-n">#${rj}</p><p class="rt-t">${esc(r[1])}</p><p class="k">${r[2].split('-').reverse().join('/')}${r[7].length?' · collab '+esc(r[7].join(', ')):''}</p>
       <p class="rt-v"><b id="rtv">0</b> views</p><p class="rt-m">❤️ ${fmt(r[4])} · 🔁 ${fmt(r[5])} compartilhamentos · 💬 ${fmt(r[6])}</p>${(()=>{const L=Math.max(...RETRO.map(x=>x[4])),Sh=Math.max(...RETRO.map(x=>x[5]));const t=[r[4]===L?'likes':'',r[5]===Sh?'compartilhamentos':''].filter(Boolean);return t.length?`<p class="rt-badge">👑 campeão de ${t.join(' e ')} do top 10</p>`:''})()}</div></div>`;
-    countUp($('#rtv'),r[3],rj===1?2400:1400);if(rj===1){setTimeout(()=>{boom();if(!play('tada',.9))SFX.fanfare();play('aplausos',.8)},2300)}go.textContent=rj>1?'Próximo →':'Ver o total →';return}
-  if(rj===0){const tot=RETRO.reduce((a,r)=>a+r[3],0);box.innerHTML=`<div class="rt-cap"><p class="k">// retrospectiva 2026</p><p class="rt-v" style="justify-content:center"><b id="rtv">0</b> views</p><p class="lead">só nos 10 reels mais vistos do ano. Bora fazer 2027 ainda maior!</p><div class="rt-grid">${RETRO.map((_,k)=>`<img src="retro/${String(k+1).padStart(2,'0')}.jpg" alt="">`).join('')}</div></div>`;countUp($('#rtv'),tot,2000);setTimeout(()=>{boom();play('aplausos',.9)},2000);go.textContent='Fechar';$('#rtx').hidden=true;return}
+    countUp($('#rtv'),r[3],rj===1?2400:1400);const vd=box.querySelector('video');if(vd){vd.onloadeddata=()=>{if(!vd.isConnected)return;vd.classList.add('ok');musStop(500);vd.muted=false;vd.play().catch(()=>{vd.muted=true;vd.play().catch(()=>{})})};vd.onerror=()=>{if(!musCur)musPlay('lendaria',{loop:true,vol:.35,fade:800})}}if(rj===1){setTimeout(()=>{boom();if(!play('tada',.9))SFX.fanfare();play('aplausos',.8)},2300)}go.textContent=rj>1?'Próximo →':'Ver o total →';return}
+  if(rj===0){if(!musCur)musPlay('lendaria',{loop:true,vol:.35,fade:800});const tot=RETRO.reduce((a,r)=>a+r[3],0);box.innerHTML=`<div class="rt-cap"><p class="k">// retrospectiva 2026</p><p class="rt-v" style="justify-content:center"><b id="rtv">0</b> views</p><p class="lead">só nos 10 reels mais vistos do ano. Bora fazer 2027 ainda maior!</p><div class="rt-grid">${RETRO.map((_,k)=>`<img src="retro/${String(k+1).padStart(2,'0')}.jpg" alt="">`).join('')}</div></div>`;countUp($('#rtv'),tot,2000);setTimeout(()=>{boom();play('aplausos',.9)},2000);go.textContent='Fechar';$('#rtx').hidden=true;return}
   closeX()}
+/* ---- controle mestre: o celular do coordenador vira controle remoto do telão (senha de admin) ---- */
+async function sha(s){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function ctlKey(pw){try{if(!pw||await sha(pw)!==ADM_H)return null;return await sha('zforce-controle|'+pw)}catch(e){return null}}
+const ctlChan=k=>'zforce-awards-ctl-'+k.slice(0,32);
+let CTL={ch:null,on:false,seen:0};
+function ctlState(){const x=$('#xov'),sp=$('#spot');let l='',m='',i=S.i;
+  if(x&&x.classList.contains('retro')){l='Retrospectiva · '+(rj>RETRO.length?'abertura':rj>=1?'#'+rj+' '+RETRO[rj-1][1]:'total');m=rj>1?'Próximo vídeo':rj===1?'Ver o total':'Fechar retrospectiva'}
+  else if(x&&x.classList.contains('fofi')){l='Foto oficial na tela';m='Fechar foto'}
+  else if(x&&x.classList.contains('fim')){l='Encerramento: agora é festa!';m='Fechar encerramento'}
+  else if(x){l='Tela sobreposta';m='Fechar'}
+  else if(sp&&i>=0&&i<C.length){const s=S.cfg[i];l='Vencedor: '+(s.n[s.w]||'')+' · '+C[i][1];m=i<C.length-1?'Próxima categoria':'Ver todos os vencedores'}
+  else if(S.i===-3){const g=$('#rgo');l='Roleta de desafios';m=g&&!g.hidden?g.textContent:'Continuar'}
+  else if(S.i===-4){l='Prêmio do Público';m=''}
+  else if(S.stage&&i>=0&&i<C.length){l='Convite ao palco · '+String(i+1).padStart(2,'0')+' '+C[i][1];m='Chamar os indicados'}
+  else if(i>=0&&i<C.length){l=String(i+1).padStart(2,'0')+'/'+C.length+' · '+C[i][1];m=S.rev[i]?'Próxima categoria':'Revelar vencedor'}
+  else if(i===-1){l='Tela inicial';m='Iniciar cerimônia'}
+  else if(i===C.length){l='Tela final (vencedores)';m=''}
+  else if(i===-2){l='Lista de categorias';m=''}
+  const v=document.querySelector('.rt-cv video.ok');
+  return{l,m,i,cats:C.map((c,k)=>(S.rev[k]?'✓ ':'')+String(k+1).padStart(2,'0')+' '+c[1]),disc:!!discT,mus:!!musCur,vid:!!v,vp:v?v.paused:false,g:!!$('.gsort')}}
+function ctlMain(){const x=$('#xov');if(x){if(x.classList.contains('retro'))retroNext();else closeX();return}
+  if($('#spot')){$('#snext').click();return}
+  if(S.i===-3){const g=$('#rgo');if(g&&!g.hidden){if(!g.disabled)rolStep()}else $('#rback').click();return}
+  if(S.stage&&S.i>=0&&S.i<C.length){goNoms(S.i);return}
+  if(S.i>=0&&S.i<C.length){if(!S.rev[S.i])reveal();else next();return}
+  if(S.i===-1)$('#go').click()}
+function ctlNext(){const x=$('#xov');if(x){if(x.classList.contains('retro'))retroNext();else closeX();return}
+  if($('#spot')){closeSpot();next();return}if(S.i===-3){rolExit();return}
+  if(S.stage&&S.i>=0&&S.i<C.length){goNoms(S.i);return}if(S.i>=0&&S.i<C.length){next();return}if(S.i===-1)$('#go').click()}
+function ctlPrev(){const x=$('#xov');if(x){if(x.classList.contains('retro')&&rj<RETRO.length){rj+=2;retroNext()}else closeX();return}
+  if($('#spot')){closeSpot();return}if(S.i===-3){rolExit();return}
+  if(S.i>0&&S.i<C.length)show(S.i-1);else if(S.i===0)intro();else if(S.i===C.length)show(C.length-1);else if(S.i===-4||S.i===-2)intro()}
+function ctlCmd(p){if(!p||typeof p.c!=='string')return;const c=p.c;try{
+  ({main:ctlMain,next:ctlNext,prev:ctlPrev,
+    home:()=>{closeX();closeSpot();intro()},
+    reveal:()=>{if(S.i>=0&&S.i<C.length&&!S.rev[S.i]&&!$('#spot')){if(S.stage)goNoms(S.i);setTimeout(reveal,S.stage?400:0)}},
+    goto:()=>{const k=+p.k;if(k>=0&&k<C.length){closeX();closeSpot();show(k)}},
+    disc:()=>{if($('#spot'))discStart()},disc15:()=>{if($('#disc')&&!$('#disc').hidden)discMore()},discstop:()=>{const d=$('#dstop');d&&d.click()},
+    foto:()=>{if($('#spot')&&S.i>=0)fotoOficial(S.i)},close:closeX,musstop:()=>musStop(500),
+    rol:()=>{closeX();if(!document.body.classList.contains('inrol'))roleta(null)},rolgo:()=>{const g=$('#rgo');if(S.i===-3&&g&&!g.hidden&&!g.disabled)rolStep()},rolx:()=>{if(S.i===-3)rolExit()},
+    retro:()=>{closeSpot();retro()},vidskip:()=>{if($('#xov.retro'))retroNext()},vidpause:()=>{const v=document.querySelector('.rt-cv video.ok');if(v){v.paused?v.play().catch(()=>{}):v.pause()}},
+    fin:()=>{closeX();closeSpot();finale()},fim:()=>{closeSpot();encerramento()},pp:()=>{closeX();premioPublico()},gsort:()=>{const b=$('.gsort');b&&b.click()}
+  })[c]?.()}catch(e){}setTimeout(ctlPush,250)}
+function ctlPush(){if(CTL.ch&&CTL.on)CTL.ch.send({type:'broadcast',event:'st',payload:ctlState()}).catch(()=>{})}
+function ctlTelao(k){const cl=bolClient();if(!cl||CTL.ch)return;CTL.ch=cl.channel(ctlChan(k),{config:{broadcast:{self:false}}});
+  CTL.ch.on('broadcast',{event:'cmd'},m=>{CTL.seen=Date.now();ctlCmd(m&&m.payload);ctlQRSt()});CTL.ch.on('broadcast',{event:'oi'},()=>{CTL.seen=Date.now();ctlPush();ctlQRSt()});
+  CTL.ch.subscribe(st=>{CTL.on=st==='SUBSCRIBED';ctlQRSt()});setInterval(ctlPush,1500)}
+function ctlQRSt(){const e=$('#ctlst');if(!e)return;e.textContent=!CTL.on?'○ conectando…':Date.now()-CTL.seen<20000?'● celular conectado: pode controlar pelo celular':'● pronto: escaneie e entre com a senha de administrador'}
+async function ctlSetup(){let k=localStorage.getItem('zfa-ctl-tela');
+  if(!k){const pw=prompt('Controle mestre: digite a senha de administrador (só desta vez, neste computador):');if(!pw)return;k=await ctlKey(pw);if(!k){alert('Senha errada.');return}localStorage.setItem('zfa-ctl-tela',k);ctlTelao(k)}
+  const el=xov('ctlqr',`<div class="fim-in"><p class="k">// controle mestre · só para o coordenador</p><h2 style="font-size:clamp(40px,6vw,80px);animation:none">Controle mestre</h2>
+    <div class="cq-qr">${qrSVG(BASE+'#controle')}</div><p class="lead">Aponte a câmera do celular e entre com a senha de administrador.</p><p class="k" id="ctlst"></p>
+    <div class="act"><button class="btn" id="ctlok">Pronto</button><button class="ib" id="ctloff">Desligar controle neste computador</button></div></div>`);
+  ctlQRSt();$('#ctlok').onclick=closeX;$('#ctloff').onclick=()=>{localStorage.removeItem('zfa-ctl-tela');location.reload()}}
+function controleView(){document.body.classList.add('phone','ctlph');prog.hidden=true;$('#marq').hidden=true;let k=localStorage.getItem('zfa-ctl-k');const cl=bolClient();
+  const login=()=>{main.innerHTML=`<section class="fala ctl"><p class="k">// ZFORCE AWARDS 2026</p><h2>🎮 Controle mestre</h2><p class="cq">Só para o coordenador. Entre com a senha de administrador.</p>
+    <input id="cpw" type="password" placeholder="Senha de administrador" autocomplete="current-password"><button class="btn" id="cgo">Entrar</button><p class="note" id="cerr"></p></section>`;
+    const go=async()=>{const kk=await ctlKey($('#cpw').value);if(!kk){$('#cerr').textContent='Senha errada.';return}k=kk;localStorage.setItem('zfa-ctl-k',k);pad()};$('#cgo').onclick=go;$('#cpw').onkeydown=e=>{if(e.key==='Enter')go()};$('#cpw').focus()};
+  const pad=()=>{if(!cl){main.innerHTML='<p class="k">Sem conexão. Recarregue.</p>';return}
+    main.innerHTML=`<section class="fala ctl"><div class="ctop"><p class="k">// controle mestre</p><button class="ib" id="cout">sair</button></div>
+      <p class="cst" id="cst">○ conectando ao telão…</p><div class="cnow"><p class="k">no telão agora</p><p class="cl" id="cl">—</p></div>
+      <button class="btn cmain" data-c="main" id="cmain">…</button>
+      <div class="crow"><button class="cb" data-c="prev">◀ Voltar</button><button class="cb" data-c="next">Avançar ▶</button></div>
+      <p class="ck">vencedor no palco</p><div class="cgrid"><button class="cb" data-c="reveal">🥁 Revelar</button><button class="cb" data-c="disc">🎤 Discurso 30s</button><button class="cb" data-c="disc15">+15s</button><button class="cb" data-c="discstop">⏹ Parar discurso</button><button class="cb" data-c="foto">📸 Foto oficial</button><button class="cb" data-c="musstop">🔇 Parar música</button></div>
+      <p class="ck">vídeos · retrospectiva</p><div class="cgrid"><button class="cb" data-c="retro">📈 Abrir retrospectiva</button><button class="cb" data-c="vidskip">⏭ Pular vídeo</button><button class="cb" data-c="vidpause" id="cvp">⏯ Pausar / tocar</button><button class="cb" data-c="close">✖ Fechar tela</button></div>
+      <p class="ck">roleta e convidados</p><div class="cgrid"><button class="cb" data-c="rol">🎰 Abrir roleta</button><button class="cb" data-c="rolgo">🎰 Girar</button><button class="cb" data-c="rolx">↩ Sair da roleta</button><button class="cb" data-c="gsort">🎲 Sortear convidado</button></div>
+      <p class="ck">ir para</p><select id="cgo2"><option value="">Escolher categoria…</option></select>
+      <div class="cgrid"><button class="cb" data-c="home">🏠 Início</button><button class="cb" data-c="fin">🏆 Tela final</button><button class="cb" data-c="pp">🏅 Prêmio do Público</button><button class="cb" data-c="fim">🎉 Encerramento</button></div></section>`;
+    const ch=cl.channel(ctlChan(k),{config:{broadcast:{self:false}}});let seen=0,cats=0;
+    const send=(c,x)=>{ch.send({type:'broadcast',event:'cmd',payload:Object.assign({c},x||{})}).catch(()=>{});if(navigator.vibrate)navigator.vibrate(25)};
+    main.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),200);send(b.dataset.c)});
+    $('#cgo2').onchange=e=>{if(e.target.value!==''){send('goto',{k:+e.target.value});e.target.value=''}};
+    $('#cout').onclick=()=>{localStorage.removeItem('zfa-ctl-k');location.reload()};
+    ch.on('broadcast',{event:'st'},m=>{const p=m&&m.payload;if(!p)return;seen=Date.now();$('#cst').textContent='● conectado ao telão';$('#cl').textContent=p.l||'—';const mb=$('#cmain');mb.textContent=p.m||'—';mb.disabled=!p.m;
+      $('#cvp').textContent=p.vid?(p.vp?'▶ Tocar vídeo':'⏸ Pausar vídeo'):'⏯ Pausar / tocar';
+      if(Array.isArray(p.cats)&&p.cats.length!==cats){cats=p.cats.length;$('#cgo2').innerHTML='<option value="">Escolher categoria…</option>'+p.cats.map((t,j)=>`<option value="${j}">${esc(t)}</option>`).join('')}else if(Array.isArray(p.cats)){[...$('#cgo2').options].slice(1).forEach((o,j)=>{if(p.cats[j]&&o.textContent!==p.cats[j])o.textContent=p.cats[j]})}});
+    ch.subscribe(st=>{if(st==='SUBSCRIBED'){$('#cst').textContent='conectado, procurando o telão…';ch.send({type:'broadcast',event:'oi',payload:{}}).catch(()=>{})}});
+    setInterval(()=>{if(Date.now()-seen>6000)$('#cst').textContent=seen?'○ sem sinal do telão: no notebook, abra o site e aperte 🎮 Controle mestre':'○ procurando o telão… no notebook, aperte 🎮 Controle mestre na tela inicial';if(Date.now()-seen>6000)ch.send({type:'broadcast',event:'oi',payload:{}}).catch(()=>{})},3000)};
+  k?pad():login()}
 function list(){S.stage=false;
   S.i=-2;prog.hidden=true;$('#marq').hidden=true;
   main.innerHTML=`<section><p class="k">// roteiro da noite</p><h2 class="ct" style="margin:10px 0 18px">Categorias</h2>
@@ -985,7 +1071,7 @@ addEventListener('keydown',e=>{
   else if(S.stage&&S.i>=0&&S.i<C.length&&(e.key===' '||e.key==='Enter')&&!e.target.closest('button')){e.preventDefault();goNoms(S.i)}
   else if((e.key===' '||e.key==='Enter')&&S.i>=0&&S.i<C.length&&!S.rev[S.i]&&!e.target.closest('button')){e.preventDefault();reveal()}
 });
-if(!route()){intro();telaoListen();bolTelao()}
+if(!route()){intro();telaoListen();bolTelao();try{const ck=localStorage.getItem('zfa-ctl-tela');if(ck)ctlTelao(ck)}catch(e){}}
 addEventListener('hashchange',()=>{if(!route()&&document.body.classList.contains('phone'))location.reload()});
 }
 </script>
