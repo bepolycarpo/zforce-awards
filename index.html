@@ -189,6 +189,37 @@ background-color:transparent}
 .cd::after{content:"";position:absolute;left:8vw;right:8vw;top:20vh;height:2px;background:var(--pink);opacity:.6;animation:scan 2.1s ease-in-out infinite alternate}
 @keyframes pop{from{transform:scale(1.8);opacity:0}30%{opacity:1}to{transform:scale(.9);opacity:.2}}
 @keyframes scan{to{top:80vh}}
+
+.disc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:6px;padding:14px 22px;border:2px solid var(--line3);border-radius:16px;background:rgba(0,0,0,.35)}.disc[hidden]{display:none}
+.disc .dn{margin:0;font-weight:900;font-stretch:125%;font-size:clamp(56px,8vw,110px);line-height:1;font-variant-numeric:tabular-nums}.disc.hurry .dn{color:var(--warn);animation:pulse .5s infinite alternate}.disc.over{border-color:var(--accent);box-shadow:0 0 40px rgba(225,1,120,.5)}.disc.over .dn{color:var(--accent)}.disc .act{margin-top:6px}
+@keyframes pulse{to{transform:scale(1.08)}}
+.bolres{margin:0;font-family:var(--mono);font-size:16px;color:var(--warn)}
+.bolbox{position:fixed;right:18px;top:92px;z-index:41;display:flex;gap:12px;align-items:center;background:rgba(14,11,24,.92);border:1px solid var(--line3);border-radius:14px;padding:10px 14px 10px 10px;max-width:300px}.bolbox[hidden]{display:none}
+.bolbox .bq{width:86px;background:#fff;border-radius:8px;padding:3px;line-height:0}.bolbox .bq svg{width:100%;height:auto}.bolbox p{margin:0}.bolbox .bt{font-weight:900;text-transform:uppercase;font-stretch:112%;font-size:15px}.bolbox .bs{font-family:var(--mono);font-size:11px;color:var(--muted)}.bolbox .bn{font-size:14px;margin-top:4px;color:var(--warn)}
+.vf .bolp{position:absolute;right:12px;top:42px;z-index:3;font-family:var(--mono);font-weight:700;font-size:15px;background:rgba(0,0,0,.65);color:var(--warn);padding:4px 10px;border-radius:999px}
+body.phone .bolbox{display:none}
+.bolao input{min-height:54px;border-radius:12px;border:1px solid var(--line3);background:var(--surface);color:inherit;font:inherit;font-size:20px;padding:0 16px}
+.bolao .big{font-size:clamp(22px,6vw,30px);font-weight:800;margin:4px 0}.bops{display:flex;flex-direction:column;gap:12px}
+.bop{display:flex;align-items:center;gap:14px;min-height:72px;padding:10px 16px;border-radius:14px;border:2px solid var(--line3);background:var(--surface);color:inherit;font:inherit;font-size:20px;font-weight:800;text-align:left}.bop .av{width:48px;height:48px;border-radius:50%;object-fit:cover}.bop span{flex:1}.bop.sel{border-color:var(--accent);background:rgba(225,1,120,.18)}.bop b{color:var(--accent);font-size:26px}
+.xov{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:#08070e}
+.fofi{background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(225,1,120,.4),transparent 70%),#08070e}.fo-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;width:min(1300px,92vw);border:3px solid var(--warn);border-radius:24px;padding:clamp(20px,3vw,44px);box-shadow:0 0 80px rgba(255,210,63,.25)}
+.fo-ph{position:relative;height:min(72vh,680px);aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:var(--surface)}.fo-ph .ph{position:absolute;inset:0}.fo-ph .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}.fo-ph .ph.logo img{object-fit:contain}.fo-ph .big{font-size:200px;font-weight:900;display:flex;align-items:center;justify-content:center;height:100%;color:var(--pink)}.fo-ph .fig{position:absolute;left:-4%;bottom:0;height:42%}
+.fo-tx{display:flex;flex-direction:column;gap:14px}.fo-tx img{width:min(320px,60%)}.fo-tx p{margin:0}.fo-tx .badge{align-self:flex-start;font-family:var(--mono);font-weight:700;letter-spacing:.14em;background:var(--warn);color:var(--bg);padding:8px 14px;border-radius:4px;transform:rotate(-2deg)}.fo-tx .wn{font-weight:900;font-stretch:125%;font-size:clamp(44px,6.5vw,104px);line-height:.95;text-transform:uppercase;text-wrap:balance}.fo-tx .wc{font-weight:800;font-stretch:112%;font-size:clamp(20px,2.2vw,30px);text-transform:uppercase;color:var(--pink)}
+.fo-x{position:fixed;right:18px;top:14px;opacity:.5}.fo-x:hover{opacity:1}
+.fim{overflow:hidden}.fim-bg{position:absolute;inset:0}.fim-ph{position:absolute;inset:-4%;background-size:cover;background-position:center 30%;opacity:0;transition:opacity 1.4s;filter:brightness(.42) saturate(1.1)}.fim-ph.on{opacity:1;animation:kb 7s linear both}@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.fim-in{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:20px}.fim-in img{width:min(420px,70vw)}.fim-in p{margin:0}.fim-in h2{margin:0;font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(60px,11vw,180px);line-height:.9;color:#fff;text-shadow:0 0 50px rgba(225,1,120,.8);animation:pulse 1.2s infinite alternate}.fim-in .lead{font-size:clamp(18px,2vw,26px);color:var(--text2)}.fim-call{font-weight:800;font-size:clamp(22px,2.6vw,36px);color:var(--warn)}
+.rb .rb-l{margin:6px 0 0;font-size:20px}
+.ppub{width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}.ppub input{min-height:50px;border-radius:10px;border:1px solid var(--line3);background:var(--bg,#0d0b14);color:inherit;font:inherit;font-size:18px;padding:0 14px}.pp-t{margin:0;font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:clamp(26px,3.4vw,46px);color:var(--warn)}
+.ppgrid{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;width:100%}.ppc{width:min(220px,42vw);display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:16px;border:1px solid var(--line3);background:var(--surface);position:relative}.ppc .av{width:84px;height:84px;border-radius:50%;object-fit:cover}.ppi{display:flex;align-items:center;justify-content:center;background:rgba(225,1,120,.25);color:var(--pink);font-weight:900;font-size:40px}.ppc p{margin:0}.ppn{font-weight:900;text-transform:uppercase;font-stretch:112%;font-size:20px}
+.ppm{width:100%;height:14px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}.ppm i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--warn));transition:width .1s}.pps{font-family:var(--mono);color:var(--warn)}.ppc.live{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent),0 0 40px rgba(225,1,120,.5)}.ppc.win{border-color:var(--warn);box-shadow:0 0 0 3px var(--warn),0 0 60px rgba(255,210,63,.5)}.ppman{position:absolute;right:8px;top:8px;min-height:34px;padding:0 10px}
+@media (max-width:860px){.fo-in{grid-template-columns:1fr;justify-items:center;text-align:center}.fo-ph{height:48vh}}
+.retro{background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(123,47,247,.35),transparent 70%),#08070e;flex-direction:column;gap:18px}.rt-in{width:min(1200px,92vw);display:flex;justify-content:center}.rt-nav{display:flex;gap:12px}
+.rt-cap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}.rt-cap img{width:min(360px,60vw)}.rt-cap p{margin:0}.rt-cap h2{margin:0;font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(48px,8vw,130px);line-height:.92}.rt-cap .lead{font-size:clamp(18px,2vw,26px);color:var(--text2)}
+.rt-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;animation:in .6s cubic-bezier(.2,.8,.2,1) both}.rt-cv{height:min(70vh,640px);aspect-ratio:9/16;border-radius:18px;overflow:hidden;border:3px solid var(--line3);box-shadow:0 20px 60px rgba(0,0,0,.6)}.rt-card.top .rt-cv{border-color:var(--warn);box-shadow:0 0 80px rgba(255,210,63,.45)}.rt-cv img{width:100%;height:100%;object-fit:cover}
+.rt-tx{display:flex;flex-direction:column;gap:12px}.rt-tx p{margin:0}.rt-n{font-weight:900;font-stretch:125%;font-size:clamp(70px,10vw,160px);line-height:.85;color:var(--pink)}.rt-card.top .rt-n{color:var(--warn)}.rt-t{font-weight:900;font-stretch:115%;text-transform:uppercase;font-size:clamp(26px,3.4vw,52px);line-height:1;text-wrap:balance}
+.rt-v{display:flex;align-items:baseline;gap:12px;font-size:clamp(22px,2.4vw,34px);font-weight:700;color:var(--text2)}.rt-v b{font-weight:900;font-stretch:120%;font-size:clamp(54px,7vw,110px);color:#fff;font-variant-numeric:tabular-nums}.rt-m{font-family:var(--mono);font-size:clamp(14px,1.3vw,18px);color:var(--muted)}
+.rt-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;width:min(1100px,90vw);margin-top:10px}.rt-grid img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px}
+@media (max-width:860px){.rt-card{grid-template-columns:1fr;justify-items:center;text-align:center}.rt-cv{height:44vh}.rt-v{justify-content:center}.rt-grid{grid-template-columns:repeat(5,1fr)}}
 canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
 
 /* lista e final */
@@ -544,7 +575,7 @@ function missaoView(di,pk,ak){document.body.classList.add('phone');prog.hidden=t
   if(d.alvo&&ak&&PEOPLE[ak]){const ids=Object.keys(PEOPLE),box=$('#mbox'),nm=$('#mnm');let n=0;const tot=20;
     (function st(){const k=n<tot?ids[(n*5+1)%ids.length]:ak;box.innerHTML=`<img src="fotos/${k}.jpg" alt="">`;nm.textContent=n<tot?'…':PEOPLE[ak];if(n++<tot)setTimeout(st,40+Math.pow(n/tot,3)*300)})()}
 }
-function route(){const rm=/^#roleta-(\d+)-([a-z]+)(?:-([a-z]+|\d+))?$/.exec(location.hash);if(rm){missaoView(+rm[1],rm[2],rm[3]);return true}if(location.hash==='#mesa'){mesaView();return true}const g=/^#fala-(\d{2})-x((?:-[a-z]+)*)$/.exec(location.hash);if(g){guestView(+g[1]-1,g[2].split('-').filter(Boolean));return true}const m=/^#fala-(\d{2})-([12])(?:-([a-z]+))?$/.exec(location.hash);if(m){falaView(+m[1]-1,+m[2],m[3]);return true}return false}
+function route(){const rm=/^#roleta-(\d+)-([a-z]+)(?:-([a-z]+|\d+))?$/.exec(location.hash);if(rm){missaoView(+rm[1],rm[2],rm[3]);return true}if(location.hash==='#mesa'){mesaView();return true}if(location.hash==='#bolao'){bolaoView();return true}const g=/^#fala-(\d{2})-x((?:-[a-z]+)*)$/.exec(location.hash);if(g){guestView(+g[1]-1,g[2].split('-').filter(Boolean));return true}const m=/^#fala-(\d{2})-([12])(?:-([a-z]+))?$/.exec(location.hash);if(m){falaView(+m[1]-1,+m[2],m[3]);return true}return false}
 function presHTML(i){const p=S.pres&&S.pres[i];if(!p)return'';return`<p class="pres"><span class="pk">// apresentam</span>${p.map(x=>`<span class="pp">${avatar(x)}${esc(x===GUEST&&GSEL[i]?GSEL[i]:x)}</span>`).join('<span class="pe">&amp;</span>')}</p>`}
 
 // Vencedores definidos pela coordenação (sobrepõem a votação). Índice = categoria-1.
@@ -593,7 +624,7 @@ function intro(){S.stage=false;
     <p class="k">// cerimônia de premiação · ${C.length} categorias · 3 indicados em cada</p>
     <h1 class="h1">Awards <b>2026</b><span class="cur"></span></h1>
     <p class="lead">A equipe votou, a apuração fechou e os envelopes estão lacrados. Abra cada categoria, apresente os indicados e revele quem leva o troféu.</p>
-    <div class="act">${done?'':'<a class="btn gh" href="abertura.html">▶ Ver abertura</a>'}<button class="btn" id="go">${done?'Continuar cerimônia':'Iniciar cerimônia'}</button>${done?'<button class="btn gh" id="fin">Ver vencedores</button>':''}<button class="btn gh" id="conv">👥 Convidados presentes${GUESTS.length?' ('+GUESTS.length+')':''}</button></div>
+    <div class="act">${done?'':'<a class="btn gh" href="abertura.html">▶ Ver abertura</a>'}<button class="btn" id="go">${done?'Continuar cerimônia':'Iniciar cerimônia'}</button>${done?'<button class="btn gh" id="fin">Ver vencedores</button>':''}<button class="btn gh" id="rtI">📈 Retrospectiva</button><button class="btn gh" id="conv">👥 Convidados presentes${GUESTS.length?' ('+GUESTS.length+')':''}</button></div>
     <div class="convbox" id="convbox" hidden><p><b>Quem são os convidados da festa?</b> Um nome por linha. Quando o sorteio cair em <em>Convidado surpresa</em>, a roleta gira com esses nomes.</p>
       <textarea id="convta" placeholder="Ex.:&#10;Maria&#10;João&#10;Tia do Gelado"></textarea>
       <div class="act"><button class="btn" id="convy">Salvar convidados</button><button class="btn gh" id="convn">Cancelar</button></div></div>
@@ -606,8 +637,9 @@ function intro(){S.stage=false;
   </section>`;
   $('#rzb').onclick=()=>{$('#rzb').hidden=true;$('#rzc').hidden=false;$('#rzn').focus()};
   $('#rzn').onclick=()=>{$('#rzc').hidden=true;$('#rzb').hidden=false};
-  $('#rzy').onclick=()=>{S.rev=C.map(()=>false);S.seen={};S.pres=goodDraw(S.cfg);save();SFX.whoosh();intro();toast('Cerimônia resetada: tudo pronto para revelar de novo')};
+  $('#rzy').onclick=()=>{BOL={v:{},nm:{}};bolSave();S.rev=C.map(()=>false);S.seen={};S.pres=goodDraw(S.cfg);save();SFX.whoosh();intro();toast('Cerimônia resetada: tudo pronto para revelar de novo')};
   $('#go').onclick=()=>{const n=S.rev.findIndex(r=>!r);show(n<0?0:n)};
+  $('#rtI').onclick=retro;
   $('#conv').onclick=()=>{const b=$('#convbox');b.hidden=!b.hidden;if(!b.hidden){$('#convta').value=GUESTS.join('\n');$('#convta').focus()}};
   $('#convn').onclick=()=>{$('#convbox').hidden=true};
   $('#convy').onclick=()=>{const seen=new Set();GUESTS=$('#convta').value.split(/\n|,|;/).map(x=>x.trim().replace(/\s+/g,' ')).filter(x=>x&&!seen.has(x.toLowerCase())&&seen.add(x.toLowerCase()));gUsed=gUsed.filter(g=>GUESTS.includes(g));saveGuests();intro();toast(GUESTS.length?GUESTS.length+' convidado(s) salvo(s)':'Lista de convidados vazia')};
@@ -704,7 +736,7 @@ function reveal(){
     const nm=$('#noms');nm.querySelectorAll('.vf').forEach(v=>v.style.animation='none');nm.classList.add('done');
     if(S.votes)nm.querySelectorAll('.nk').forEach((el,k)=>el.textContent+=` · ${C[i][4][S.cfg[i].n[k]]??0} voto(s)`);
     $('.act').innerHTML=`<button class="btn" id="next">${i<C.length-1?'Próxima categoria →':'Ver todos os vencedores'}</button>`;$('#next').onclick=next;
-    $('.nav .k').textContent='Vencedor revelado';bars();spot(i);if(!rm)boom();
+    $('.nav .k').textContent='Vencedor revelado';bars();spot(i);if(!rm)boom();setTimeout(()=>{if($('#spot')&&!discT)musPlay('lendaria',{vol:.8,fade:1800})},1600);
     const hasRoll=!!SMP.rufar;if(!hasRoll)SFX.crash();
     if(!play('tada',.9,.05))SFX.fanfare();
     if(!play('aplausos',1,.25)){SFX.applause(5.5);SFX.cheer()}};
@@ -719,12 +751,14 @@ function spot(i){
     <div class="sph"><div class="inner">${phHTML(x)||`<div class="big">${esc(x.trim().charAt(0))}</div>`}<span class="cn"></span><span class="hud l"><span class="dot"></span>AO VIVO</span><span class="hud r">${String(i+1).padStart(2,'0')}/${C.length}</span></div>${figHTML(x)}</div>
     <div class="stx"><span class="badge">★ VENCEDOR</span><p class="wn">${esc(x)}</p><p class="wc">${esc(C[i][1])}</p>
       <p class="cq">${esc(C[i][3])}</p>
-      <div class="act"><button class="btn" id="snext">${i<C.length-1?'Próxima categoria →':'Ver todos os vencedores'}</button><button class="btn gh" id="sclose">Ver no palco</button></div></div>
+      ${(()=>{const b=bolStats(i);return b.tot?`<p class="bolres">🎯 ${b.c[s.w]||0} de ${b.tot} da plateia acertaram no bolão (${Math.round((b.c[s.w]||0)/b.tot*100)}%)</p>`:''})()}
+      <div class="act"><button class="btn" id="snext">${i<C.length-1?'Próxima categoria →':'Ver todos os vencedores'}</button><button class="btn gh" id="sdisc">🎤 Discurso 30s</button><button class="btn gh" id="sfoto">📸 Foto oficial</button><button class="btn gh" id="sclose">Ver no palco</button><button class="ib" id="smus">🔇 Parar música</button></div>
+      <div class="disc" id="disc" hidden><p class="dn" id="dct">30</p><p class="k" id="dlab">tempo de discurso</p><div class="act"><button class="ib" id="dmore">+15 segundos</button><button class="ib" id="dstop">Parar</button></div></div></div>
   </div>`;
   document.body.append(el);
-  $('#snext').onclick=()=>{closeSpot();next()};$('#sclose').onclick=closeSpot;$('#snext').focus({preventScroll:true});
+  $('#snext').onclick=()=>{closeSpot();next()};$('#sclose').onclick=closeSpot;$('#sdisc').onclick=discStart;$('#sfoto').onclick=()=>fotoOficial(i);$('#smus').onclick=()=>musStop(500);$('#dmore').onclick=discMore;$('#dstop').onclick=()=>{discStop();musStop(500);$('#disc').hidden=true;$('#sdisc').hidden=false};$('#snext').focus({preventScroll:true});
 }
-function closeSpot(){const e=$('#spot');e&&e.remove()}
+function closeSpot(){const e=$('#spot');if(e){e.remove();discStop();musStop(700)}}
 // Ganhador do Ano: quem levou mais troféus (categorias individuais e de dupla contam para cada pessoa)
 function ganhadorAno(){const t={};C.forEach((c,k)=>{if(!S.rev[k])return;const w=S.cfg[k].n[S.cfg[k].w];if(!w||w===TBD)return;
     String(w).split(/\s+e\s+|\s*&\s*|\s*,\s*/).forEach(part=>{const id=ALIAS[norm(part)];if(!id||!PEOPLE[id])return;const o=t[id]=t[id]||{id,nome:part.trim(),cats:[]};if(!/\s+e\s+/.test(w))o.nome=String(w).trim();o.cats.push(k)})});
@@ -739,12 +773,137 @@ function finale(){S.stage=false;
     <h2 class="ct" style="margin:10px 0 6px">Os vencedores de 2026</h2>
     <p class="cq">De nerds, para nerds. Obrigado a toda a ZTEAM por mais um ano.</p>
     ${ganhadorAno()?`<div class="ga"><p class="k">// o prêmio máximo da noite</p><h3 class="ga-t">Ganhador do Ano</h3><p class="cq" style="margin:0">Quem levou mais troféus em 2026.</p><div id="gaBox"></div><button class="btn" id="gaBtn">Revelar o Ganhador do Ano</button></div>`:''}
+    <div class="act" style="margin:18px 0 6px"><button class="btn gh" id="rtBtn">📈 Retrospectiva 2026</button><button class="btn gh" id="ppBtn">🏅 Prêmio do Público</button><button class="btn" id="fimBtn">🎉 Encerrar: agora é festa!</button></div>
+    ${(()=>{const r=bolRank().slice(0,3);return r.length?`<div class="ga rb"><p class="k">// bolão da plateia</p><h3 class="ga-t">Rei do Bolão</h3>${r.map((x,j)=>`<p class="rb-l">${['🥇','🥈','🥉'][j]} <b>${esc(x.nm)}</b> · ${x.n} acerto${x.n===1?'':'s'}</p>`).join('')}</div>`:''})()}
     ${['Hall da Fama','Multiverso da Zoeira','Lendas da Guilda'].map(n=>`<p class="sec-h">// ${n}</p><div class="grid">${g(n)}</div>`).join('')}
     <div class="act" style="margin-top:28px"><button class="btn gh" id="home">Voltar ao início</button></div>
   </section>`;
   main.querySelectorAll('.cell').forEach(b=>b.onclick=()=>show(+b.dataset.k));
-  $('#home').onclick=intro;const gb=$('#gaBtn');if(gb)gb.onclick=gaReveal;
+  $('#home').onclick=intro;$('#ppBtn').onclick=premioPublico;$('#rtBtn').onclick=retro;$('#fimBtn').onclick=encerramento;const gb=$('#gaBtn');if(gb)gb.onclick=gaReveal;
 }
+/* ===== extras da noite: música lendária, discurso, foto oficial, bolão, prêmio do público, encerramento ===== */
+const MUS={};let musCur=null,musFade=null;
+function musPlay(k,{loop=false,vol=.9,fade=0}={}){if(!A.on)return;musStop(0);try{const a=MUS[k]||(MUS[k]=new Audio('sons/'+k+'.mp3'));a.loop=loop;a.currentTime=0;a.volume=fade?0:vol;a.play().catch(()=>{});musCur=a;
+  if(fade){const t0=Date.now();musFade=setInterval(()=>{const p=Math.min(1,(Date.now()-t0)/fade);a.volume=vol*p;if(p>=1){clearInterval(musFade);musFade=null}},80)}}catch(e){}}
+function musStop(fade=900){clearInterval(musFade);musFade=null;const a=musCur;musCur=null;if(!a)return;if(!fade){a.pause();return}const v0=a.volume,t0=Date.now();const id=setInterval(()=>{const p=Math.min(1,(Date.now()-t0)/fade);a.volume=Math.max(0,v0*(1-p));if(p>=1){clearInterval(id);a.pause()}},60)}
+['lendaria','saida','festa'].forEach(k=>{try{const a=new Audio();a.preload='auto';a.src='sons/'+k+'.mp3';MUS[k]=a}catch(e){}});
+/* discurso: 30s; acabou, entra a música de saída */
+let discT=null,discLeft=0;
+function discStop(){clearInterval(discT);discT=null}
+function discStart(){const box=$('#disc');if(!box)return;musStop(600);discStop();discLeft=30;box.hidden=false;box.classList.remove('over');$('#sdisc').hidden=true;
+  const draw=()=>{const n=$('#dct');if(!n)return discStop();n.textContent=discLeft>0?discLeft:'TEMPO!';box.classList.toggle('hurry',discLeft>0&&discLeft<=5)};draw();
+  discT=setInterval(()=>{discLeft--;if(discLeft>0&&discLeft<=5)rtick();draw();if(discLeft<=0){discStop();box.classList.add('over');$('#dlab').textContent='🎻 música de saída: obrigado, obrigado, próximo!';musPlay('saida',{vol:.25,fade:200});setTimeout(()=>{if(musCur===MUS.saida)musCur.volume=.9},2500)}},1000)}
+function discMore(){discLeft=Math.max(0,discLeft)+15;const box=$('#disc');box.classList.remove('over');$('#dlab').textContent='tempo de discurso';musStop(500);if(!discT)discT=setInterval(()=>{discLeft--;if(discLeft>0&&discLeft<=5)rtick();const n=$('#dct');if(!n)return discStop();n.textContent=discLeft>0?discLeft:'TEMPO!';box.classList.toggle('hurry',discLeft>0&&discLeft<=5);if(discLeft<=0){discStop();box.classList.add('over');$('#dlab').textContent='🎻 música de saída: obrigado, obrigado, próximo!';musPlay('saida',{vol:.9,fade:1500})}},1000);$('#dct').textContent=discLeft}
+/* overlay genérico (foto oficial, encerramento) */
+function xov(cls,html){closeX();const el=document.createElement('div');el.id='xov';el.className='xov '+cls;el.innerHTML=html;document.body.append(el);return el}
+let fimT=null;function closeX(){const e=$('#xov');if(!e)return;if(e.classList.contains('fim')||e.classList.contains('retro')){musStop(1200);clearInterval(fimT);fimT=null}e.remove()}
+function fotoOficial(i){const s=S.cfg[i],x=s.n[s.w]||TBD;
+  const el=xov('fofi',`<div class="fo-in"><div class="fo-ph">${phHTML(x)||`<div class="big">${esc(x.trim().charAt(0))}</div>`}${figHTML(x)}</div>
+    <div class="fo-tx"><img src="logo.svg" alt="ZFORCE"><p class="k">// AWARDS 2026 · foto oficial</p><span class="badge">★ VENCEDOR</span><p class="wn">${esc(x)}</p><p class="wc">${esc(C[i][1])}</p><p class="k">12.12.2026</p></div></div>
+    <button class="ib fo-x">Fechar foto (Esc)</button>`);
+  el.querySelector('.fo-x').onclick=closeX}
+/* encerramento */
+const FESTA_IMGS=['t-0039','p-13','t-3888','t-3832','t-0049','p-14','t-9811','t-3779','t-3792','t-0058','t-9769','t-9876','p-05','t-9927','t-3852','t-3873','t-0003','t-0029','p-01','p-03','t-9799','t-3771'];
+function encerramento(){const el=xov('fim',`<div class="fim-bg">${FESTA_IMGS.map((k,j)=>`<div class="fim-ph${j===0?' on':''}" style="background-image:url(abertura/img/${k}.jpg)"></div>`).join('')}</div>
+  <div class="fim-in"><img src="logo.svg" alt="ZFORCE"><p class="k">// ZFORCE AWARDS 2026 · fim da cerimônia</p><h2>Agora é festa!</h2>
+  <p class="lead">Obrigado, ZTEAM e convidados, por mais um ano lendário.</p><p class="fim-call">📸 Todo mundo pro palco: foto da galera!</p>
+  <div class="act"><button class="btn" id="fimMus">⏸ Pausar música</button><button class="btn gh" id="fimX">Fechar</button></div></div>`);
+  let j=0;const ph=el.querySelectorAll('.fim-ph');fimT=setInterval(()=>{ph[j].classList.remove('on');j=(j+1)%ph.length;ph[j].classList.add('on');if(j%2===0)boom()},3500);
+  boom();if(!play('aplausos',.9))SFX.applause(4);musPlay('festa',{loop:true,vol:.85,fade:2500});
+  $('#fimMus').onclick=()=>{const a=MUS.festa;if(musCur===a&&!a.paused){musStop(600);$('#fimMus').textContent='▶ Tocar música'}else{musPlay('festa',{loop:true,vol:.85,fade:800});$('#fimMus').textContent='⏸ Pausar música'}};
+  $('#fimX').onclick=closeX}
+/* ---- bolão ao vivo: palpites da plateia pelo celular (Supabase broadcast; nada é gravado no servidor) ---- */
+const BOLK=KEY+'-bolao';let BOL={v:{},nm:{}};try{const d=JSON.parse(localStorage.getItem(BOLK)||'null');if(d&&d.v&&d.nm)BOL=d}catch(e){}
+function bolSave(){try{localStorage.setItem(BOLK,JSON.stringify(BOL))}catch(e){}}
+let bolCl=null;function bolClient(){if(bolCl)return bolCl;if(!(window.supabase&&supabase.createClient))return null;try{bolCl=supabase.createClient(SUPA.url,SUPA.key,{auth:{persistSession:false,autoRefreshToken:false}})}catch(e){bolCl=null}return bolCl}
+const BOL_EST='zforce-awards-bolao-estado',BOL_PAL='zforce-awards-bolao-palpite';
+function bolStats(i){const v=BOL.v[i]||{},n=(S.cfg[i]||{n:[]}).n.length,c=Array(n).fill(0);let tot=0;Object.values(v).forEach(k=>{if(k>=0&&k<n){c[k]++;tot++}});return{c,tot}}
+function bolHits(){const h={};Object.entries(BOL.v).forEach(([i,v])=>{if(!S.rev[i])return;const w=S.cfg[i].w;Object.entries(v).forEach(([d,k])=>{h[d]=h[d]||0;if(k===w)h[d]++})});return h}
+function bolRank(){const h=bolHits();return Object.entries(h).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(([d,n])=>({d,n,nm:BOL.nm[d]||('Anônimo #'+d.slice(0,4))}))}
+let bolEst=null,bolOn=false,bolTick=0;
+function bolCur(){const i=S.i;return i>=0&&i<C.length&&!document.body.classList.contains('inrol')?i:-1}
+function bolRender(){const i=bolCur(),box=$('#bolbox');if(!box)return;box.hidden=!(bolEst&&i>=0);if(box.hidden)return;const st=bolStats(i);
+  $('#bolN').innerHTML=S.rev[i]?(st.tot?`🎯 <b>${st.c[S.cfg[i].w]||0}</b> de ${st.tot} acertaram`:'🎯 ninguém palpitou'):`🎯 <b>${st.tot}</b> palpite${st.tot===1?'':'s'} · ${bolOn?'aberto':'conectando…'}`;
+  main.querySelectorAll('#noms .vf').forEach((v,k)=>{let b=v.querySelector('.bolp');if(!st.tot){b&&b.remove();return}if(!b){b=document.createElement('span');b.className='bolp';v.append(b)}b.textContent='🎯 '+Math.round(st.c[k]/st.tot*100)+'%'})}
+function bolTelao(){const cl=bolClient();if(!cl)return;
+  const box=document.createElement('div');box.id='bolbox';box.className='bolbox';box.hidden=true;box.innerHTML=`<div class="bq">${qrSVG(BASE+'#bolao')}</div><div><p class="bt">Bolão da plateia</p><p class="bs">aponte a câmera e palpite</p><p class="bn" id="bolN"></p></div>`;document.body.append(box);
+  bolEst=cl.channel(BOL_EST,{config:{broadcast:{self:false}}});bolEst.subscribe(st=>{bolOn=st==='SUBSCRIBED';bolRender()});
+  const pal=cl.channel(BOL_PAL,{config:{broadcast:{self:false}}});
+  pal.on('broadcast',{event:'p'},m=>{const p=m&&m.payload;if(!p||typeof p.d!=='string'||p.d.length>40)return;const i=p.i,k=p.k;
+    if(typeof p.nm==='string'&&p.nm.trim())BOL.nm[p.d]=p.nm.trim().slice(0,28);
+    if(typeof i==='number'&&i===bolCur()&&!S.rev[i]&&Number.isInteger(k)&&k>=0&&k<S.cfg[i].n.length){(BOL.v[i]=BOL.v[i]||{})[p.d]=k;bolSave();bolRender()}else bolSave()});
+  pal.on('broadcast',{event:'oi'},()=>{bolTick=0});pal.subscribe();
+  let last='';setInterval(()=>{const i=bolCur();let st;if(i<0)st={i:-1};else{const v=BOL.v[i]||{};st={i,t:C[i][1],n:S.cfg[i].n,open:!S.rev[i],w:S.rev[i]?S.cfg[i].w:null,a:Object.keys(v).map(d=>d.slice(0,6))}}
+    const js=JSON.stringify(st);if(js!==last||++bolTick>=3){last=js;bolTick=0;if(bolOn)bolEst.send({type:'broadcast',event:'e',payload:st}).catch(()=>{})}bolRender()},1000)}
+function bolaoView(){document.body.classList.add('phone');prog.hidden=true;$('#marq').hidden=true;
+  let dev=localStorage.getItem('zfa-bolao-id');if(!dev){dev=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);localStorage.setItem('zfa-bolao-id',dev)}
+  let nome=localStorage.getItem('zfa-bolao-nome')||'',mine={};try{mine=JSON.parse(localStorage.getItem('zfa-bolao-meus')||'{}')}catch(e){}
+  let est=null,seen=0,lastSend=0;const cl=bolClient();
+  main.innerHTML=`<section class="fala bolao"><p class="k">// ZFORCE AWARDS 2026</p><h2>🎯 Bolão da plateia</h2><p class="note" id="bst">conectando ao telão…</p><div id="bbody"></div></section>`;
+  if(!cl){$('#bst').textContent='Sem conexão. Recarregue a página.';return}
+  const ech=cl.channel(BOL_EST,{config:{broadcast:{self:false}}}),pch=cl.channel(BOL_PAL);
+  const send=(ev,payload)=>pch.send({type:'broadcast',event:ev,payload}).catch(()=>{});
+  const saveMine=()=>{try{localStorage.setItem('zfa-bolao-meus',JSON.stringify(mine))}catch(e){}};
+  const hits=()=>Object.values(mine).filter(x=>x.ok===true).length;
+  function draw(){const b=$('#bbody');if(!nome){b.innerHTML=`<p class="cq">Qual é o seu nome? Vale ranking: quem acertar mais vira o <em>Rei do Bolão</em>.</p><input id="bnm" maxlength="28" placeholder="Seu nome" autocomplete="name"><button class="btn" id="bgo">Entrar no bolão</button>`;
+      $('#bgo').onclick=()=>{const v=$('#bnm').value.trim();if(!v){$('#bnm').focus();return}nome=v;localStorage.setItem('zfa-bolao-nome',nome);send('p',{d:dev,nm:nome});draw()};return}
+    const top=`<p class="note">Jogando como <b>${esc(nome)}</b> · ${hits()} acerto${hits()===1?'':'s'} <button class="ib" id="btroca" style="min-height:30px;font-size:12px">trocar nome</button></p>`;
+    if(!est||est.i<0){b.innerHTML=top+'<p class="big">Aguardando a próxima categoria no telão…</p>'}
+    else{const m=mine[est.i];
+      if(est.open)b.innerHTML=top+`<p class="k">categoria ${String(est.i+1).padStart(2,'0')}</p><p class="big" style="text-align:center">${esc(est.t)}</p><p class="cq">Quem leva? ${m?'Você pode trocar até a revelação.':'Toque no seu palpite:'}</p><div class="bops">${est.n.map((x,k)=>`<button class="bop${m&&m.k===k?' sel':''}" data-k="${k}">${avatar(x)}<span>${esc(x)}</span>${m&&m.k===k?'<b>✓</b>':''}</button>`).join('')}</div>`;
+      else{const w=est.n[est.w];b.innerHTML=top+`<p class="k">${esc(est.t)}</p><p class="big" style="text-align:center">${!m?'Você não palpitou nessa.':m.k===est.w?'✅ Acertou!':'❌ Errou!'}</p><p class="cq" style="text-align:center">Quem levou: <em>${esc(w||'')}</em></p><p class="note" style="text-align:center">Aguarde a próxima categoria…</p>`}}
+    const bt=$('#btroca');if(bt)bt.onclick=()=>{nome='';localStorage.removeItem('zfa-bolao-nome');draw()};
+    b.querySelectorAll('.bop').forEach(x=>x.onclick=()=>{const k=+x.dataset.k;mine[est.i]={k};saveMine();send('p',{i:est.i,k,d:dev,nm:nome});lastSend=Date.now();if(navigator.vibrate)navigator.vibrate(30);draw()})}
+  ech.on('broadcast',{event:'e'},msg=>{const p=msg&&msg.payload;if(!p||typeof p.i!=='number')return;seen=Date.now();const ch=!est||est.i!==p.i||est.open!==p.open;est=p;$('#bst').textContent='● conectado ao telão';
+    if(p.i>=0&&!p.open&&mine[p.i]&&mine[p.i].ok===undefined){mine[p.i].ok=mine[p.i].k===p.w;saveMine();if(navigator.vibrate)navigator.vibrate(mine[p.i].ok?[60,40,60]:200)}
+    if(p.i>=0&&p.open&&mine[p.i]&&Array.isArray(p.a)&&!p.a.includes(dev.slice(0,6))&&Date.now()-lastSend>2500){lastSend=Date.now();send('p',{i:p.i,k:mine[p.i].k,d:dev,nm:nome})}
+    if(ch)draw()});
+  ech.subscribe(st=>{if(st==='SUBSCRIBED'){$('#bst').textContent='conectado, esperando o telão…';send('oi',{d:dev})}});
+  setInterval(()=>{if(seen&&Date.now()-seen>12000)$('#bst').textContent='○ sem sinal do telão (ele pode estar entre categorias)'},3000);draw()}
+/* ---- prêmio do público: aplausômetro pelo microfone do notebook ---- */
+let PP={t:'Melhor look da noite',c:[],sc:{},w:null},ppMic=null;
+function ppMicGet(){if(ppMic)return Promise.resolve(ppMic);return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(s=>{const c=new (window.AudioContext||window.webkitAudioContext)(),src=c.createMediaStreamSource(s),an=c.createAnalyser();an.fftSize=2048;src.connect(an);return ppMic={c,an,s}})}
+function premioPublico(){closeSpot();S.stage=false;S.i=-4;prog.hidden=true;$('#marq').hidden=true;musStop(0);
+  main.innerHTML=`<section class="ppub"><p class="k">// prêmio do público · aplausômetro</p><h2 class="ct">Prêmio do Público</h2>
+    <p class="cq">Quem a plateia aplaudir mais alto leva. O microfone do notebook mede o barulho.</p>
+    <div class="convbox" id="ppcfg"><p><b>Nome do prêmio</b></p><input id="ppt" value="${esc(PP.t)}" maxlength="50"><p><b>Candidatos</b> (um por linha; vale gente da equipe e convidados)</p><textarea id="ppc" placeholder="Ex.:&#10;Gelado&#10;Maria Clara&#10;Zazá">${esc(PP.c.join('\n'))}</textarea>
+      <div class="act"><button class="btn" id="ppgo">Começar</button><button class="btn gh" id="ppback">← Voltar</button></div></div>
+    <div id="ppstage" hidden><h3 class="pp-t" id="ppT"></h3><p class="cq" id="ppmsg">Escolha um candidato e aperte <em>Medir aplausos</em>.</p><div class="ppgrid" id="ppgrid"></div>
+      <div class="act"><button class="btn" id="ppwin" hidden>🏅 Revelar o vencedor</button><button class="ib" id="ppedit">Editar candidatos</button><button class="ib" id="ppexit">← Voltar</button></div></div></section>`;
+  const stage=()=>{$('#ppcfg').hidden=true;$('#ppstage').hidden=false;$('#ppT').textContent=PP.t;drawPP()};
+  $('#ppgo').onclick=()=>{const seen=new Set();PP.t=$('#ppt').value.trim()||'Prêmio do Público';PP.c=$('#ppc').value.split(/\n|,|;/).map(x=>x.trim()).filter(x=>x&&!seen.has(x.toLowerCase())&&seen.add(x.toLowerCase()));if(PP.c.length<2){toast('Coloque pelo menos 2 candidatos');return}PP.sc={};PP.w=null;stage()};
+  $('#ppback').onclick=$('#ppexit').onclick=()=>finale();$('#ppedit').onclick=()=>{$('#ppcfg').hidden=false;$('#ppstage').hidden=true};
+  $('#ppwin').onclick=ppReveal;if(PP.c.length>=2)stage()}
+let ppBusy=false;
+function drawPP(){const max=Math.max(1,...Object.values(PP.sc));$('#ppgrid').innerHTML=PP.c.map((x,k)=>{const s=PP.sc[k];return`<div class="ppc${PP.w===k?' win':''}" data-k="${k}">${avatar(x)||`<span class="av ppi">${esc(x.charAt(0).toUpperCase())}</span>`}<p class="ppn">${esc(x)}</p><div class="ppm"><i style="width:${s!=null?Math.round(s/max*100):0}%"></i></div><p class="pps">${s!=null?'👏 '+s+' pts':'—'}</p><button class="ib ppb" data-k="${k}">${s!=null?'Medir de novo':'👏 Medir aplausos'}</button><button class="ib ppman" data-k="${k}" title="Sem microfone? Escolha na mão">👑</button></div>`}).join('');
+  $('#ppgrid').querySelectorAll('.ppb').forEach(b=>b.onclick=()=>ppMeasure(+b.dataset.k));
+  $('#ppgrid').querySelectorAll('.ppman').forEach(b=>b.onclick=()=>{PP.w=+b.dataset.k;ppReveal(true)});
+  $('#ppwin').hidden=!(PP.c.every((_,k)=>PP.sc[k]!=null))}
+function ppMeasure(k){if(ppBusy)return;ppBusy=true;musStop(0);const card=$(`#ppgrid .ppc[data-k="${k}"]`),msg=$('#ppmsg'),name=PP.c[k];
+  ppMicGet().then(m=>{m.c.resume&&m.c.resume();let n=3;msg.innerHTML=`Aplausos para <em>${esc(name)}</em> em <b>${n}</b>…`;card.classList.add('live');
+    const cd=setInterval(()=>{n--;if(n>0){msg.innerHTML=`Aplausos para <em>${esc(name)}</em> em <b>${n}</b>…`;return}clearInterval(cd);msg.innerHTML=`👏👏 <b>APLAUDE PRA ${esc(name.toUpperCase())}!</b> 👏👏`;
+      const buf=new Float32Array(m.an.fftSize),vals=[],t0=performance.now(),bar=card.querySelector('.ppm i');
+      (function loop(){m.an.getFloatTimeDomainData(buf);let s=0;for(let j=0;j<buf.length;j++)s+=buf[j]*buf[j];const r=Math.sqrt(s/buf.length);vals.push(r);bar.style.width=Math.min(100,r*400)+'%';
+        if(performance.now()-t0<5000)return requestAnimationFrame(loop);
+        vals.sort((a,b)=>b-a);const top=vals.slice(0,Math.max(1,vals.length>>1));const avg=top.reduce((a,b)=>a+b,0)/top.length;PP.sc[k]=Math.round(Math.min(1,avg*3)*1000);
+        card.classList.remove('live');ppBusy=false;msg.innerHTML=`<em>${esc(name)}</em>: ${PP.sc[k]} pontos de barulho!`;drawPP()})()},1000)}).catch(()=>{ppBusy=false;msg.innerHTML='🎤 Microfone bloqueado ou indisponível. Use o 👑 para escolher o vencedor pela reação da galera.'})}
+function ppReveal(manual){if(manual!==true){let b=-1,bk=0;PP.c.forEach((_,k)=>{if((PP.sc[k]||0)>b){b=PP.sc[k]||0;bk=k}});PP.w=bk}drawPP();$('#ppwin').hidden=true;
+  $('#ppmsg').innerHTML=`🏅 ${esc(PP.t)}: <em>${esc(PP.c[PP.w])}</em>!`;boom();if(!play('tada',.9))SFX.fanfare();setTimeout(()=>musPlay('lendaria',{vol:.8,fade:600}),900)}
+
+/* ---- retrospectiva: top 10 reels de 2026 (@zforce_ofc, dados de 12/12/2026) ---- */
+const RETRO=[[1, "Matsuri / Game Fest — 30+ atrações", "2026-05-28", 49756, 53, 3, 3, ["@driftmatsuri_br", "@mtmv.oficial"]], [2, "Soul do Mar no Ostara Festival", "2026-04-15", 41737, 280, 24, 33, ["@ostarafestivalbh", "@souldomarartes"]], [3, "Sorteio SESC Geek", "2026-07-12", 18856, 86, 24, 88, []], [4, "Cosplayers do Festival do Japão — parte 2", "2026-04-30", 18323, 1596, 271, 36, []], [5, "Entrevista com Mano Jobs no PlayMinas", "2026-01-31", 17978, 486, 14, 16, ["@mano_jobs"]], [6, "Mega Space vira Japão — Matsuri", "2026-05-20", 11548, 356, 176, 42, ["@driftmatsuri_br", "@mtmv.oficial"]], [7, "Me cumprimente como seu personagem — Matsuri", "2026-05-25", 10616, 411, 107, 17, ["@alerusso.cos", "@driftmatsuri_br", "@mtmv.oficial"]], [8, "Astro do PlayMinas — Joel de Carvalho / Silvio Santos MG", "2026-04-01", 7809, 71, 11, 14, ["@ojoeldecarvalho", "@silviosantosmg"]], [9, "TBT Dia 1 do Ostara Fest", "2026-04-18", 7494, 327, 46, 10, ["@ostarafestivalbh"]], [10, "Drift no Megaspace — piloto André", "2026-05-27", 6883, 148, 2, 10, ["@andre_injediesel", "@mtmv.oficial"]]];let rj=0;
+const fmt=n=>Number(n).toLocaleString('pt-BR');
+function countUp(el,to,ms=1400){const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(to*e));if(p<1)requestAnimationFrame(f)})(t0)}
+function retro(){const el=xov('retro',`<div class="rt-in" id="rtin"></div><div class="rt-nav"><button class="ib" id="rtx">Fechar (Esc)</button><button class="btn" id="rtgo">Começar →</button></div>`);rj=RETRO.length+1;
+  $('#rtx').onclick=closeX;$('#rtgo').onclick=retroNext;$('#rtgo').focus();musPlay('lendaria',{loop:true,vol:.35,fade:1500});
+  $('#rtin').innerHTML=`<div class="rt-cap"><img src="logo.svg" alt="ZFORCE"><p class="k">// retrospectiva 2026 · @zforce_ofc</p><h2>Top 10 Reels do Ano</h2><p class="lead">Os vídeos mais vistos da ZFORCE em 2026. Do décimo ao primeiro.</p></div>`}
+function retroNext(){if(!$('#rtin'))return;rj--;const box=$('#rtin'),go=$('#rtgo');
+  if(rj>=1){const r=RETRO[rj-1];SFX.whoosh();box.innerHTML=`<div class="rt-card${rj===1?' top':''}"><div class="rt-cv"><img src="retro/${String(rj).padStart(2,'0')}.jpg" alt=""></div>
+      <div class="rt-tx"><p class="rt-n">#${rj}</p><p class="rt-t">${esc(r[1])}</p><p class="k">${r[2].split('-').reverse().join('/')}${r[7].length?' · collab '+esc(r[7].join(', ')):''}</p>
+      <p class="rt-v"><b id="rtv">0</b> views</p><p class="rt-m">❤️ ${fmt(r[4])} · 🔁 ${fmt(r[5])} compartilhamentos · 💬 ${fmt(r[6])}</p></div></div>`;
+    countUp($('#rtv'),r[3],rj===1?2400:1400);if(rj===1){setTimeout(()=>{boom();if(!play('tada',.9))SFX.fanfare();play('aplausos',.8)},2300)}go.textContent=rj>1?'Próximo →':'Ver o total →';return}
+  if(rj===0){const tot=RETRO.reduce((a,r)=>a+r[3],0);box.innerHTML=`<div class="rt-cap"><p class="k">// retrospectiva 2026</p><p class="rt-v" style="justify-content:center"><b id="rtv">0</b> views</p><p class="lead">só nos 10 reels mais vistos do ano. Bora fazer 2027 ainda maior!</p><div class="rt-grid">${RETRO.map((_,k)=>`<img src="retro/${String(k+1).padStart(2,'0')}.jpg" alt="">`).join('')}</div></div>`;countUp($('#rtv'),tot,2000);setTimeout(()=>{boom();play('aplausos',.9)},2000);go.textContent='Fechar';$('#rtx').hidden=true;return}
+  closeX()}
 function list(){S.stage=false;
   S.i=-2;prog.hidden=true;$('#marq').hidden=true;
   main.innerHTML=`<section><p class="k">// roteiro da noite</p><h2 class="ct" style="margin:10px 0 18px">Categorias</h2>
@@ -815,6 +974,7 @@ if(location.hash==='#admin'){history.replaceState(null,'',location.pathname);set
 $('#drawer').onclick=e=>{if(e.target.id==='drawer')closeP()};
 $('#bFull').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>toast('Tela cheia indisponível aqui'))}catch(e){toast('Tela cheia indisponível aqui')}};
 addEventListener('keydown',e=>{
+  if($('#xov')){if(e.key==='Escape')closeX();else if($('#xov').classList.contains('retro')&&(e.key==='ArrowRight'||((e.key===' '||e.key==='Enter')&&!e.target.closest('button')))){e.preventDefault();retroNext()}return}
   if(!$('#drawer').hidden){if(e.key==='Escape')closeP();return}
   if(e.target.closest('input,textarea'))return;
   if(S.i===-3){if((e.key===' '||e.key==='Enter')&&!e.target.closest('button')){e.preventDefault();const g=$('#rgo');if(g&&!g.hidden)rolStep()}return}
@@ -825,7 +985,7 @@ addEventListener('keydown',e=>{
   else if(S.stage&&S.i>=0&&S.i<C.length&&(e.key===' '||e.key==='Enter')&&!e.target.closest('button')){e.preventDefault();goNoms(S.i)}
   else if((e.key===' '||e.key==='Enter')&&S.i>=0&&S.i<C.length&&!S.rev[S.i]&&!e.target.closest('button')){e.preventDefault();reveal()}
 });
-if(!route()){intro();telaoListen()}
+if(!route()){intro();telaoListen();bolTelao()}
 addEventListener('hashchange',()=>{if(!route()&&document.body.classList.contains('phone'))location.reload()});
 }
 </script>
