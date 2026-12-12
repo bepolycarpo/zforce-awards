@@ -23,6 +23,7 @@ html,body{margin:0;height:100%;background:#000;color:var(--text);font-family:'Ar
 #bar{position:absolute;left:0;bottom:0;height:.6cqh;background:linear-gradient(90deg,var(--accent),var(--pink),var(--gold));z-index:55;width:0}
 /* cena 0/1 */
 #s0 img{width:34cqw;filter:drop-shadow(0 0 2.5cqw rgba(255,92,173,.55))}
+#avstk{top:auto;bottom:12cqh;right:8cqw}#finstk{top:10cqh;right:6cqw}
 #s0 .mono{margin-top:3cqh;font-size:2cqw;color:var(--pink)}
 #s1 .big{font-size:30cqh;background:linear-gradient(180deg,#fff 30%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
 #s1 .mono{font-size:1.9cqw;color:var(--muted);margin-top:3cqh}
@@ -143,7 +144,7 @@ body.rec #ui,body.rec #go2,body.rec #skipb{display:none!important}
 </head>
 <body>
 <div id="stage">
-  <div class="L cen" id="s0"><img src="logo.svg" alt="ZFORCE"><p class="mono">apresenta</p></div>
+  <div class="L cen" id="s0"><img src="logo.svg" alt="ZFORCE"><p class="mono">apresenta</p><div class="stk" id="avstk">aviso: zoeira extrema</div></div>
   <div class="L cen" id="s1"><div class="big">2026</div><p class="mono">um ano inteiro de conteúdo, eventos e resenha</p></div>
   <div id="phs"></div>
   <div class="cap" id="cap"><div class="k" id="capk"></div><div class="t" id="capt"></div></div>
@@ -152,7 +153,7 @@ body.rec #ui,body.rec #go2,body.rec #skipb{display:none!important}
   <div class="L" id="nar"><div id="narbg"></div><div id="narbg2"></div><div class="cen" id="nartx"><div class="big" id="narc"></div></div></div>
   <div class="L cen" id="s4"><div class="big" id="frase"></div></div>
   <div class="L" id="cd"><div id="cdbg"></div><svg id="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1.2"/><circle id="arc" cx="50" cy="50" r="46" fill="none" stroke="url(#gr)" stroke-width="2.4" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="289" stroke-dashoffset="0"/><defs><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#E10178"/><stop offset=".6" stop-color="#FF5CAD"/><stop offset="1" stop-color="#FFD23F"/></linearGradient></defs></svg><div id="num">10</div><p class="mono">a cerimônia começa em</p></div>
-  <div class="L" id="fin"><div id="rays"></div><canvas id="fx"></canvas><img id="drag" src="abertura/brasoes/ouro.jpg" alt=""><div id="ttl"><img src="logo.svg" alt="ZFORCE"><div class="aw">AWARDS <b>2026</b></div><p class="mono">de nerds, para nerds</p></div></div>
+  <div class="L" id="fin"><div id="rays"></div><canvas id="fx"></canvas><img id="drag" src="abertura/brasoes/ouro.jpg" alt=""><div id="ttl"><img src="logo.svg" alt="ZFORCE"><div class="aw">AWARDS <b>2026</b></div><p class="mono">de nerds, para nerds</p></div><div class="stk" id="finstk">pauta no prazo, pfv</div></div>
   <div id="vig"></div><div id="grain"></div><div id="flash"></div><div id="bar"></div>
 </div>
 <div id="ui"><p>// zforce awards 2026</p><h1>Abertura</h1><p>tela cheia + som alto no telão</p><button class="btn" id="play">▶ Rodar abertura</button><a class="ghost" href="./">Pular direto para a cerimônia</a></div>
@@ -175,7 +176,7 @@ const CH=[
   {k:'Modo Zoeira',s:'a parte que o fotógrafo não pediu',im:[
     {t:'punch',n:'t-0049',w:'pose oficial',snd:'aura'},{t:'punch',n:'t-3888',w:'toca aqui!',snd:'animeahh'},{t:'punch',n:'t-9876',w:'caiu um',snd:'spongefail'},
     {t:'punch',n:'t-9769',w:'empurra!',snd:'faaah'},{t:'punch',n:'t-9900',w:'coreografia',snd:'pisadinha'}]},
-  {k:'Zoom Dramático',s:'toda foto merece um plot twist',im:[
+  {k:'Zoom Dramático',s:'toda foto merece um plot twist',cd:3.4,voz:'zoom',im:[
     {t:'zoom',n:'p-05',x:.5,y:.2,w:'confiança: nível máximo',snd:'genjutsu'},
     {t:'zoom',n:'t-9761',x:.29,y:.28,w:'rindo de nervoso',snd:'heehee'},
     {t:'zoom',n:'t-9927',x:.47,y:.12,w:'ele estava falando sério',snd:'mentalista'}]},
@@ -190,10 +191,10 @@ const FRASE='Hoje a noite é de *quem *fez *acontecer.';
 const T0=7.5,CARD=1.7,PH=2.8,FS=.62;let tt=T0;const SEG=[];
 const IT=x=>typeof x==='string'?{t:'ph',n:x}:x;
 const DUR=x=>({zoom:3.9,ph:PH,flip:x.im?x.im.length*FS+.8:0,trip:3.3,vs:3.6,punch:2.6,wall:6})[x.t];
-CH.forEach((c,ci)=>{SEG.push({type:'card',c,ci,a:tt,b:tt+CARD});tt+=CARD;c.im.forEach((x,j)=>{x=IT(x);const d=DUR(x);SEG.push({...x,type:x.t,c,a:tt,b:tt+d,j});tt+=d})});
+CH.forEach((c,ci)=>{const cd=c.cd||CARD;SEG.push({type:'card',c,ci,a:tt,b:tt+cd});tt+=cd;c.im.forEach((x,j)=>{x=IT(x);const d=DUR(x);SEG.push({...x,type:x.t,c,a:tt,b:tt+d,j});tt+=d})});
 /* narração (Pedrinho, ElevenLabs v3): tempos tirados da transcrição do áudio */
 const NARR={dur:44.83,drag:33.28,sejam:39.74,fim:44.52,ph:[[0.14, 3.82, "Em um mundo onde as pautas eram impossíveis"], [5.04, 11.08, "os prazos cruéis e a zoeira não tinha fim"], [13.02, 17.2, "um grupo de nerds ousou fazer o que ninguém mais faria"], [18.98, 19.8, "Eles gravaram"], [20.8, 21.44, "editaram"], [22.78, 25.46, "viralizaram"], [25.58, 27.58, "contra todas as probabilidades"], [28.46, 29.28, "sobreviveram"], [31.22, 32.08, "Esta noite..."]]};
-const TEAM_A=tt,TEAM_B=TEAM_A+8,BR_A=TEAM_B,BR_B=BR_A+4.5,NA=BR_B+.3,FIN=NA+NARR.drag,TT=NARR.sejam-NARR.drag,END=NA+NARR.dur+4.5,FR_A=1e6,FR_B=1e6,CD_A=1e6,CD_B=1e6;
+const TEAM_A=tt,TEAM_B=TEAM_A+8,BR_A=TEAM_B,BR_B=BR_A+4.5,NA=BR_B+.3,FIN=NA+NARR.drag,TT=NARR.sejam-NARR.drag,END=NA+NARR.fim+1.6+5.6+2.4,FR_A=1e6,FR_B=1e6,CD_A=1e6,CD_B=1e6;
 /* brasões: troca no tempo (0.5s → 0.25s → 0.125s) e para no neon */
 const BRT=[];{let x=BR_A+.3;for(let i=0;i<4;i++){BRT.push(x);x+=.5}for(let i=0;i<4;i++){BRT.push(x);x+=.25}for(let i=0;i<8;i++){BRT.push(x);x+=.125}BRT.push(x)}
 const CUTS=SEG.map(s=>s.a);
@@ -287,6 +288,8 @@ function render(t){
     const a=ease(lin(k,TT,TT+.45));$('#ttl img').style.opacity=a;$('#ttl img').style.transform=`scale(${1.5-a*.5})`;
     const b=ease(lin(k,TT+.9,TT+1.4));$('#ttl .aw').style.opacity=b;$('#ttl .aw').style.letterSpacing=(.9-b*.48)+'em';
     $('#ttl .mono').style.opacity=ease(lin(k,NARR.fim-NARR.drag+.3,NARR.fim-NARR.drag+.9))}
+  {const pop=(el,a)=>{const q=t-a,k=q<0?0:q<.12?q/.12*1.25:q<.24?1.25-(q-.12)/.12*.25:1;el.style.opacity=q<0?0:1;el.style.transform=`rotate(-7deg) scale(${k})`};
+   pop($('#avstk'),3.0);pop($('#finstk'),NA+NARR.fim+3.2)}
   drawFx(t);
   // flash nos cortes
   let fl=0;CUTS.forEach(c=>{const u=t-c;if(u>=0&&u<.12)fl=Math.max(fl,.35*(1-u/.12))});
@@ -298,7 +301,7 @@ function render(t){
   return W8.length?Promise.all(W8):null;
 }
 /* ---------- som (mesma partitura para tempo real e para o vídeo) ---------- */
-const FILES={narr:'abertura/narracao.mp3',aplausos:'sons/aplausos.mp3',rufar:'sons/rufar.mp3',boom:'sons/memes/boom.mp3'};SEG.forEach(g=>{if(g.snd)FILES[g.snd]='sons/memes/'+g.snd+'.mp3'});
+const FILES={narr:'abertura/narracao.mp3',aviso:'abertura/voz-aviso.mp3',zoom:'abertura/voz-zoom.mp3',prazo:'abertura/voz-prazo.mp3',aplausos:'sons/aplausos.mp3',rufar:'sons/rufar.mp3',boom:'sons/memes/boom.mp3'};SEG.forEach(g=>{if(g.snd)FILES[g.snd]='sons/memes/'+g.snd+'.mp3'});
 async function loadBufs(ctx){const o={};await Promise.all(Object.entries(FILES).map(async([k,u])=>{try{const r=await fetch(u);o[k]=await ctx.decodeAudioData(await r.arrayBuffer())}catch(e){}}));return o}
 function score(ctx,B,t0){
   const M=ctx.createGain();M.gain.value=.9;const comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;M.connect(comp);comp.connect(ctx.destination);
@@ -313,7 +316,9 @@ function score(ctx,B,t0){
   function whoosh(x,dur=.35,v=.22,up=true){const s=ctx.createBufferSource();s.buffer=nb;s.loop=true;const f=ctx.createBiquadFilter();f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(up?400:3000,T(x));f.frequency.exponentialRampToValueAtTime(up?4000:300,T(x)+dur);const g=ctx.createGain();g.gain.setValueAtTime(0,T(x));g.gain.linearRampToValueAtTime(v,T(x)+dur*.6);g.gain.linearRampToValueAtTime(0,T(x)+dur);s.connect(f);f.connect(g);g.connect(M);s.start(T(x));s.stop(T(x)+dur+.05)}
   function smp(k,x,v=1,off=0,dur){if(!B[k])return;const s=ctx.createBufferSource();s.buffer=B[k];const g=ctx.createGain();g.gain.value=v;s.connect(g);g.connect(M);s.start(T(x),off,dur)}
   const A1=55,F1=43.65,G1=49,C2=65.41,E2=82.41;
-  // 0–7.5: atmosfera
+  // 0–7.5: atmosfera + aviso do Pedrinho
+  smp('aviso',.15,1.4);
+  SEG.forEach(g=>{if(g.type==='card'&&g.c.voz)smp(g.c.voz,g.a+.1,1.4)});
   pad(0,7.8,[110,164.8,261.6],.045,1600);note(.4,A1,3,.16,'sine',300);note(3.6,F1,4,.16,'sine',300);
   whoosh(3.3,.4,.3);kick(3.6,.8);whoosh(7.1,.4,.3);
   // 7.5–TEAM_B: batida 120bpm
@@ -338,7 +343,7 @@ function score(ctx,B,t0){
   whoosh(NA+28.2,1.2,.25,false);for(let x=NA+29.6;x<FIN-.1;x+=.8)kick(x,.5);
   smp('rufar',FIN-3.2,.55);whoosh(FIN-1.4,1.4,.3);
   // título: "sejam bem-vindos"
-  kick(FIN+TT,1.2);note(FIN+TT,A1*2,3,.14,'sawtooth',700);smp('aplausos',NA+NARR.fim-.2,.9);kick(NA+NARR.fim-.1,1.1);
+  kick(FIN+TT,1.2);note(FIN+TT,A1*2,3,.14,'sawtooth',700);smp('aplausos',NA+NARR.fim-.2,.6);smp('prazo',NA+NARR.fim+1.6,1.4);kick(NA+NARR.fim-.1,1.1);
   // explosão final
   smp('boom',FIN,.7);kick(FIN,1.1);const sb=ctx.createOscillator(),sg=ctx.createGain();sb.frequency.setValueAtTime(90,T(FIN));sb.frequency.exponentialRampToValueAtTime(28,T(FIN)+1.6);env(sg,T(FIN),.9,.01,1.8);sb.connect(sg);sg.connect(M);sb.start(T(FIN));sb.stop(T(FIN)+2);
   whoosh(FIN,1.2,.35,false);pad(FIN+.05,7.5,[220,277.2,329.6,440,554.4],.05,3200);note(FIN+1.3,A1*2,4,.18,'sawtooth',600);
