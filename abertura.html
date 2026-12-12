@@ -162,30 +162,29 @@ body.rec #ui,body.rec #go2,body.rec #skipb{display:none!important}
 const $=s=>document.querySelector(s);
 const CH=[
   {k:'A ZTEAM',s:'17 pessoas · zero poses combinadas',im:[
-    {t:'flip',im:['p-01','t-3766','p-03','t-3844','p-05','t-9751','p-10','t-3867','p-04','t-9836','p-02','t-9786','p-07','t-9948','p-08','t-9854'],
-     cap:['modo CEO','modo boy band','modo cria','modo diva','modo influencer','modo filósofo','modo galã','modo "eu sou a braba"','modo misterioso','modo capa de revista','modo pose de RG','modo "cadê o pix?"','modo desfile','modo vilão de anime','modo sério (falhou)','modo paparazzi']},
+    {t:'flip',im:['p-01','t-3766','p-03','t-3844','p-05','t-9751','p-10','t-3867','p-04','t-3873','p-02','t-9786','p-07','t-9799','p-08','t-3852'],
+     cap:['modo CEO','modo boy band','modo cria','modo diva','modo influencer','modo filósofo','modo galã','modo "eu sou a braba"','modo misterioso','modo capa de revista','modo pose de RG','modo "cadê o pix?"','modo desfile','modo vilão de anime','modo sério (falhou)','modo passarela']},
     {t:'trip',im:['p-09','p-11','p-06'],w:'elenco aprovado',snd:'aura'}]},
   {k:'Duplas',s:'os ships do ano (nenhum confirmado)',im:[
     {t:'vs',im:['t-0003','t-0029'],w:'&amp;',l:['costas','com costas'],snd:'kiko'},
     {t:'ph',n:'t-0039',w:'bem amigos',snd:'bemamigos'},{t:'ph',n:'t-9811',w:'gravata nível: ajuda',snd:'romance'},
-    {t:'ph',n:'t-9982',w:'ele tá bem?',snd:'aichaves'},{t:'ph',n:'t-3771',w:'dupla dinâmica',snd:'engracado'},
-    {t:'vs',im:['p-14','p-15'],w:'+',l:['ship 1','ship 2'],snd:'ilarie'}]},
+    {t:'ph',n:'t-3832',w:'carregando o time',snd:'aichaves'},{t:'ph',n:'t-3771',w:'dupla dinâmica',snd:'engracado'}]},
   {k:'Modo Combate',s:'nenhuma nerf foi ferida nesta produção',im:[
     {t:'punch',n:'t-0058',w:'pew pew!',snd:'lutador'},{t:'ph',n:'t-0015',w:'treino do bope',snd:'zap'},
-    {t:'vs',im:['t-9927','t-9854'],w:'VS',l:['a nerf','a lente'],snd:'brigagato'}]},
+    {t:'vs',im:['t-9927','t-3766'],w:'VS',l:['a nerf','a paz'],snd:'brigagato'}]},
   {k:'Modo Zoeira',s:'a parte que o fotógrafo não pediu',im:[
     {t:'punch',n:'t-0049',w:'pose oficial',snd:'aura'},{t:'punch',n:'t-3888',w:'toca aqui!',snd:'animeahh'},{t:'punch',n:'t-9876',w:'caiu um',snd:'spongefail'},
     {t:'punch',n:'t-9769',w:'empurra!',snd:'faaah'},{t:'punch',n:'t-9900',w:'coreografia',snd:'pisadinha'}]},
   {k:'Zoom Dramático',s:'toda foto merece um plot twist',im:[
-    {t:'zoom',n:'t-9948',x:.5,y:.2,w:'estilo: questionável',snd:'genjutsu'},
-    {t:'zoom',n:'t-9982',x:.38,y:.16,w:'pisca 2x se precisar de ajuda',snd:'heehee'},
+    {t:'zoom',n:'p-05',x:.5,y:.2,w:'confiança: nível máximo',snd:'genjutsu'},
+    {t:'zoom',n:'t-9761',x:.29,y:.28,w:'rindo de nervoso',snd:'heehee'},
     {t:'zoom',n:'t-9927',x:.47,y:.12,w:'ele estava falando sério',snd:'mentalista'}]},
   {k:'O Esquadrão',s:'vingadores de BH · versão orçamento baixo',im:[
-    {t:'ph',n:'t-3792',w:'modo sério (5 seg)',snd:'dexter'},{t:'ph',n:'t-3825',w:'vai ter treta?',snd:'querfalar'},{t:'ph',n:'p-13',w:'foto de formatura',snd:'resenha'},{t:'wall',snd:'grupo'}]}];
-const LANDS=['t-0049','t-0058','t-3792','t-3825','t-9769','t-9876','p-13'];const LAND={has:n=>LANDS.includes(n)};
+    {t:'ph',n:'t-3792',w:'modo sério (5 seg)',snd:'dexter'},{t:'ph',n:'t-3779',w:'capa de álbum',snd:'querfalar'},{t:'ph',n:'p-13',w:'foto de formatura',snd:'resenha'},{t:'wall',snd:'grupo'}]}];
+const LANDS=['t-0049','t-0058','t-3792','t-3779','t-9769','t-9876','p-13'];const LAND={has:n=>LANDS.includes(n)};
 const TEAM=[['z','Z'],['be','Bê'],['gelado','Gelado'],['kaique','Kaique'],['zaza','Zazá'],['luiz','Luiz'],['yushiro','Yushiro'],['showshow','Showshow'],['zozo','Zozo'],['markin','Markin'],['divo','Divo'],['aly','Aly'],['leo','Leo'],['rafao','Rafão'],['cyborg','Cyborg'],['zoe','Zoe'],['isa','Isa']];
 const BRS=[['neon','dragão neon'],['sangue','sangue e ouro'],['tempestade','tempestade elétrica'],['veneno','veneno tóxico'],['oceano','oceano profundo'],['sunset','sunset cyberpunk'],['lava','lava vulcânica'],['aurora','aurora boreal'],['fogoegelo','fogo e gelo'],['intenso','neon intenso'],['holo','espectro holográfico']];
-const WALL=['t-0039','p-13','t-3888','t-9982','t-0049','p-14','t-9811','t-3825'];
+const WALL=['t-0039','p-13','t-3888','t-3832','t-0049','p-14','t-9811','t-3779'];
 const FRASE='Hoje a noite é de *quem *fez *acontecer.';
 /* ---------- linha do tempo ---------- */
 const T0=7.5,CARD=1.7,PH=2.8,FS=.62;let tt=T0;const SEG=[];
