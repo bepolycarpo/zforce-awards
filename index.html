@@ -282,7 +282,7 @@ const C=[
 ['Multiverso da Zoeira','Personagem Invisível do Ano','Quem faz parte da ZFORCE, mas raramente participa das reuniões, eventos e atividades da equipe?','Todo mundo sabe que existe, mas encontrar essa pessoa é um acontecimento especial.',{Yuuchiro:13,Zoe:1}],
 ['Multiverso da Zoeira','Protagonista do Ano','Quem esteve presente em mais ações, acontecimentos e momentos marcantes da ZFORCE durante 2026?','Você começa a contar uma história e essa pessoa aparece em praticamente todas.',{'Bê':7,'Zazá':3,Leozeira:2,Divo:1,Marquim:1}],
 ['Lendas da Guilda','Suporte Lendário','Quem mais ajudou os colegas, resolveu problemas e deu apoio nos bastidores?','Salva todo mundo e ainda pergunta se alguém precisa de mais alguma coisa.',{Gelado:10,Leozeira:2,Z:1,Aly:1}],
-['Lendas da Guilda','Collab do Ano','Qual colaboração externa mais contribuiu para a ZFORCE em conteúdo, experiências, repercussão e resultados?','O encontro de universos que deu certo!',{'Haizza — Projeto em parceria':11,'Mayara — Condado Bar':2,'Troco — Podcast':1}],
+['Lendas da Guilda','Collab do Ano','Qual colaboração externa mais contribuiu para a ZFORCE em conteúdo, experiências, repercussão e resultados?','O encontro de universos que deu certo!',{'Haizza — Projeto em parceria':11,'Mayara — Comdado Bar':2,'Troco — Podcast':1}],
 ['Lendas da Guilda','Dupla Dinâmica do Ano','Qual dupla mais se destacou pela sintonia, amizade, parceria e momentos memoráveis?','Separados já são interessantes. Juntos, rendem uma temporada inteira.',{'Marquinho e Léo':13,'Shoshow e Zazá':0,'Z e Aly':0,'Zazá e Kaká':1},['Marquinho e Léo','Shoshow e Zazá','Z e Aly']]
 ];
 const TBD='A definir';
@@ -486,7 +486,7 @@ const DESAFIOS=[
 ];
 const ROLPOOL=()=>Object.keys(PEOPLE).concat(['convidado']);
 const rname=k=>k==='convidado'?(R&&R.gn||RGUEST):PEOPLE[k];
-let R={step:0},rolUsed=[],rolTimer=null,cartaUsed=[];
+let dUsed=[];let R={step:0},rolUsed=[],rolTimer=null,cartaUsed=[];
 const CARTA_I=DESAFIOS.findIndex(d=>d.carta);
 function novaCarta(){let pool=CARTAS.map((_,k)=>k).filter(k=>!cartaUsed.includes(k));if(!pool.length){cartaUsed=[];pool=CARTAS.map((_,k)=>k)}const k=pool[Math.floor(Math.random()*pool.length)];cartaUsed.push(k);return k}
 function cartaHTML(k,on){const c=CARTAS[k];if(!c)return'';const cat=MICOCAT[c[0]];return`<div class="carta${on?' on':''}"><div class="mc-in"><div class="mc-f mc-b"><span>🃏</span><b>ZFORCE</b><small>carta de mico · faz ou passa</small></div><div class="mc-f mc-fr"><p class="mc-c">${cat[0]} ${esc(cat[1])}</p><p class="mc-t">${esc(c[1])}</p>${/dupla/i.test(cat[1])?'<p class="mc-d">👯 Chame alguém que topou entrar na brincadeira.</p>':''}<p class="mc-n">#${String(k+1).padStart(3,'0')}</p></div></div></div>`}
@@ -517,7 +517,7 @@ function rolStep(){const go=$('#rgo');if(go.disabled)return;
       if(R.p==='convidado'&&GUESTS.length){const g=pickGuest(),bx=r1.querySelector('.box');$('#rmsg').innerHTML='<em>Convidado!</em> Girando a roleta dos convidados…';bx.classList.remove('done');bx.classList.add('spin');
         setTimeout(()=>spinText(GUESTS,g,x=>{bx.innerHTML=`<p class="gn">${esc(x)}</p>`;r1.querySelector('.nm2').textContent='convidado'},()=>{bx.classList.remove('spin');bx.classList.add('done');R.gn=g;r1.querySelector('.nm2').textContent=g;ok()}),900)}
       else ok()})}
-  else if(R.step===1){go.disabled=true;const r2=$('#r2');r2.hidden=false;R.d=Math.random()<.35?CARTA_I:Math.floor(Math.random()*DESAFIOS.length);
+  else if(R.step===1){go.disabled=true;const r2=$('#r2');r2.hidden=false;R.d=(()=>{if(Math.random()<.35)return CARTA_I;let pool=DESAFIOS.map((_,k)=>k).filter(k=>k!==CARTA_I&&!dUsed.includes(k));if(!pool.length){dUsed=[];pool=DESAFIOS.map((_,k)=>k).filter(k=>k!==CARTA_I)}const k=pool[Math.floor(Math.random()*pool.length)];dUsed.push(k);return k})();
     spinReel(r2.querySelector('.box'),DESAFIOS.map((_,k)=>k),R.d,k=>{r2.querySelector('.dt').textContent=DESAFIOS[k].t},()=>{
       const d=DESAFIOS[R.d];if(d.carta){R.a=String(novaCarta())}else if(d.lista){R.a=String(Math.floor(Math.random()*FILMES.length))}else if(d.alvo){const opts=Object.keys(PEOPLE).filter(k=>k!==R.p);R.a=opts[Math.floor(Math.random()*opts.length)]}else R.a=null;
       rolFinish()})}
@@ -575,6 +575,7 @@ function load(){
   S={cfg:defaults(),rev:C.map(()=>false),i:-1,votes:false,pres:null,seen:{},stage:false};
   try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.cfg)&&d.cfg.length===C.length){S.cfg=d.cfg;S.rev=d.rev||S.rev;S.votes=!!d.votes;if(d.dv!==DV)applyFix(S.cfg);if((d.dv||0)>=6&&Array.isArray(d.pres)&&d.pres.length===C.length)S.pres=d.pres}}catch(e){}
   // sorteio novo a cada abertura; só mantém o salvo se a cerimônia já começou (para não trocar a dupla no meio da festa)
+  S.cfg.forEach(c=>{c.n=c.n.map(x=>x==='Mayara — Condado Bar'?'Mayara — Comdado Bar':x)});
   if(!S.pres||!S.rev.some(Boolean))S.pres=goodDraw(S.cfg)||PRES.map(x=>x.slice());
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify({cfg:S.cfg,rev:S.rev,votes:S.votes,dv:DV,pres:S.pres}))}catch(e){}}
@@ -691,7 +692,7 @@ function show(i){
   $('#prev').onclick=()=>i>0?show(i-1):intro();
   $('#skip').onclick=next;
 }
-const BREAKS=[11,17,22],rolDone={}; // roletas depois das categorias 12, 18 e 23
+const BREAKS=[4,9,14,19,24],rolDone={}; // roleta a cada 5 categorias
 function next(){closeSpot();SFX.whoosh();if(BREAKS.includes(S.i)&&!rolDone[S.i]){rolDone[S.i]=1;roleta(S.i+1);return}S.i<C.length-1?show(S.i+1):finale()}
 let busy=false;
 function reveal(){
