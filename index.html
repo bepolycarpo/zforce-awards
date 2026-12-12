@@ -52,6 +52,10 @@ a.btn{text-decoration:none}
 .rzc{background:var(--surface);border:1px solid var(--line3);border-radius:12px;padding:20px 22px;max-width:520px;display:flex;flex-direction:column;gap:16px}
 .rzc p{margin:0;color:var(--text2)}
 .rzc .btn{min-height:50px;font-size:15px;padding:0 24px}
+.convbox{background:var(--surface);border:1px solid var(--line3);border-radius:12px;padding:20px 22px;width:min(520px,90vw);display:flex;flex-direction:column;gap:12px;margin-top:10px}.convbox p{margin:0;color:var(--text2)}.convbox textarea{min-height:220px;width:100%;box-sizing:border-box;background:var(--bg,#0d0b14);color:inherit;border:1px solid var(--line3);border-radius:10px;padding:12px;font:inherit;font-size:17px;line-height:1.5;resize:vertical}.convbox .act{display:flex;gap:10px;flex-wrap:wrap}
+.pcol .gsort{align-self:center;font-size:16px;min-height:48px;padding:0 22px}
+.vf.guest.gspin{box-shadow:0 0 0 3px var(--accent),0 0 40px rgba(233,30,140,.5)}.vf.guest.gdone{box-shadow:0 0 0 3px #ffd54a,0 0 50px rgba(255,213,74,.45)}
+.reel .box .gn{font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:clamp(22px,2.4vw,34px);color:#ffd54a;text-align:center;padding:12px;line-height:1.15;margin:0;word-break:normal;overflow-wrap:normal;hyphens:none}
 .marq{overflow:hidden;background:var(--accent);padding:14px 0;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .marq div{display:flex;width:max-content;animation:mq 60s linear infinite}
 .marq span{white-space:nowrap;padding-right:28px;font-weight:800;font-stretch:125%;font-size:20px;text-transform:uppercase;color:#fff}
@@ -338,6 +342,13 @@ const ALIAS={zoe:'zoe',maju:'zoe',cyborg:'cyborg',ciborg:'cyborg',ciborgue:'cybo
 const THINGS={'vemdarumavoltapeloostara':['vid-ostara','t'],'portrasdevozesinesqueciveis':['vid-vozes','t'],'contagemogeekfestival':['vid-geek','t'],'ostarasetembro':['ev-ostara','l'],'ostaraabril':['ev-ostara','l'],'geekfestival':['ev-geek','l'],'contagemgeek':['ev-contagem','l']};
 const norm=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const GUEST='Convidado surpresa',POOL=Object.keys(PEOPLE),pname=k=>k==='convidado'?GUEST:PEOPLE[k];
+/* convidados presentes na festa (cadastrados na página inicial, ficam salvos neste navegador) */
+const GKEY='zforce-awards-convidados';let GUESTS=[];try{GUESTS=JSON.parse(localStorage.getItem(GKEY)||'[]').filter(x=>typeof x==='string'&&x.trim())}catch(e){GUESTS=[]}
+function saveGuests(){try{localStorage.setItem(GKEY,JSON.stringify(GUESTS))}catch(e){}}
+let gUsed=[];const GSEL={};
+function pickGuest(){let pool=GUESTS.filter(g=>!gUsed.includes(g));if(!pool.length){gUsed=[];pool=GUESTS.slice()}const g=pool[Math.floor(Math.random()*pool.length)];gUsed.push(g);return g}
+function spinText(items,final,render,done){let n=0;const total=24+Math.floor(Math.random()*6);
+  (function step(){if(n<total){render(items[(n*7+3)%items.length],false);rtick();n++;rolTimer=setTimeout(step,40+Math.pow(n/total,3)*340)}else{render(final,true);if(!play('tada',.8))SFX.fanfare();done&&done()}})()}
 const NOFIG=new Set(['isa','cyborg','zoe']); // foto já é a figurinha
 function pic(x){
   const n=norm(x);if(!n||n===norm(TBD))return null;
@@ -474,7 +485,7 @@ const DESAFIOS=[
   {t:'Hora do shot! Convide alguém para tomar um shot com você. Não bebe? Sem problema: escreva os números de 1 a 10 no ar com o bumbum.'}
 ];
 const ROLPOOL=()=>Object.keys(PEOPLE).concat(['convidado']);
-const rname=k=>k==='convidado'?RGUEST:PEOPLE[k];
+const rname=k=>k==='convidado'?(R&&R.gn||RGUEST):PEOPLE[k];
 let R={step:0},rolUsed=[],rolTimer=null,cartaUsed=[];
 const CARTA_I=DESAFIOS.findIndex(d=>d.carta);
 function novaCarta(){let pool=CARTAS.map((_,k)=>k).filter(k=>!cartaUsed.includes(k));if(!pool.length){cartaUsed=[];pool=CARTAS.map((_,k)=>k)}const k=pool[Math.floor(Math.random()*pool.length)];cartaUsed.push(k);return k}
@@ -502,7 +513,10 @@ function rolStep(){const go=$('#rgo');if(go.disabled)return;
   if(R.step===0){go.disabled=true;let pool=ROLPOOL().filter(k=>!rolUsed.includes(k));if(!pool.length){rolUsed=[];pool=ROLPOOL()}
     R.p=pool[Math.floor(Math.random()*pool.length)];rolUsed.push(R.p);const r1=$('#r1');
     spinReel(r1.querySelector('.box'),ROLPOOL(),R.p,k=>{r1.querySelector('.box').innerHTML=rpic(k);r1.querySelector('.nm2').textContent=rname(k)},()=>{
-      R.step=1;go.disabled=false;go.textContent='Sortear desafio';$('#rmsg').innerHTML=R.p==='convidado'?'<em>Convidado!</em> Todo mundo aponta para alguém da plateia.':`Vai ser <em>${esc(rname(R.p))}</em>! Agora, o desafio.`})}
+      const ok=()=>{R.step=1;go.disabled=false;go.textContent='Sortear desafio';$('#rmsg').innerHTML=R.p==='convidado'&&!R.gn?'<em>Convidado!</em> Todo mundo aponta para alguém da plateia.':R.gn?`Convidado surpresa: <em>${esc(R.gn)}</em>! Agora, o desafio.`:`Vai ser <em>${esc(rname(R.p))}</em>! Agora, o desafio.`};
+      if(R.p==='convidado'&&GUESTS.length){const g=pickGuest(),bx=r1.querySelector('.box');$('#rmsg').innerHTML='<em>Convidado!</em> Girando a roleta dos convidados…';bx.classList.remove('done');bx.classList.add('spin');
+        setTimeout(()=>spinText(GUESTS,g,x=>{bx.innerHTML=`<p class="gn">${esc(x)}</p>`;r1.querySelector('.nm2').textContent='convidado'},()=>{bx.classList.remove('spin');bx.classList.add('done');R.gn=g;r1.querySelector('.nm2').textContent=g;ok()}),900)}
+      else ok()})}
   else if(R.step===1){go.disabled=true;const r2=$('#r2');r2.hidden=false;R.d=Math.random()<.35?CARTA_I:Math.floor(Math.random()*DESAFIOS.length);
     spinReel(r2.querySelector('.box'),DESAFIOS.map((_,k)=>k),R.d,k=>{r2.querySelector('.dt').textContent=DESAFIOS[k].t},()=>{
       const d=DESAFIOS[R.d];if(d.carta){R.a=String(novaCarta())}else if(d.lista){R.a=String(Math.floor(Math.random()*FILMES.length))}else if(d.alvo){const opts=Object.keys(PEOPLE).filter(k=>k!==R.p);R.a=opts[Math.floor(Math.random()*opts.length)]}else R.a=null;
@@ -531,7 +545,7 @@ function missaoView(di,pk,ak){document.body.classList.add('phone');prog.hidden=t
     (function st(){const k=n<tot?ids[(n*5+1)%ids.length]:ak;box.innerHTML=`<img src="fotos/${k}.jpg" alt="">`;nm.textContent=n<tot?'…':PEOPLE[ak];if(n++<tot)setTimeout(st,40+Math.pow(n/tot,3)*300)})()}
 }
 function route(){const rm=/^#roleta-(\d+)-([a-z]+)(?:-([a-z]+|\d+))?$/.exec(location.hash);if(rm){missaoView(+rm[1],rm[2],rm[3]);return true}if(location.hash==='#mesa'){mesaView();return true}const g=/^#fala-(\d{2})-x((?:-[a-z]+)*)$/.exec(location.hash);if(g){guestView(+g[1]-1,g[2].split('-').filter(Boolean));return true}const m=/^#fala-(\d{2})-([12])(?:-([a-z]+))?$/.exec(location.hash);if(m){falaView(+m[1]-1,+m[2],m[3]);return true}return false}
-function presHTML(i){const p=S.pres&&S.pres[i];if(!p)return'';return`<p class="pres"><span class="pk">// apresentam</span>${p.map(x=>`<span class="pp">${avatar(x)}${esc(x)}</span>`).join('<span class="pe">&amp;</span>')}</p>`}
+function presHTML(i){const p=S.pres&&S.pres[i];if(!p)return'';return`<p class="pres"><span class="pk">// apresentam</span>${p.map(x=>`<span class="pp">${avatar(x)}${esc(x===GUEST&&GSEL[i]?GSEL[i]:x)}</span>`).join('<span class="pe">&amp;</span>')}</p>`}
 
 // Vencedores definidos pela coordenação (sobrepõem a votação). Índice = categoria-1.
 const FIX={7:{w:'Aly'},9:{n:['Bê','Leozeira','Marquim'],w:'Bê'},10:{n:['Divo','Leozeira','Kaká'],w:'Divo'},11:{n:['Bê','Luiz','Kaká'],w:'Bê'},12:{w:'Zazá'},15:{w:'Leozeira'},17:{n:['Bê','Zoel (Zozô)','Kaká'],w:'Zoel (Zozô)'},21:{n:['Yuuchiro','Zoe','Cyborg'],w:'Yuuchiro'},23:{n:['Gelado','Cyborg','Z'],w:'Gelado'}};const DV=13;
@@ -578,7 +592,10 @@ function intro(){S.stage=false;
     <p class="k">// cerimônia de premiação · ${C.length} categorias · 3 indicados em cada</p>
     <h1 class="h1">Awards <b>2026</b><span class="cur"></span></h1>
     <p class="lead">A equipe votou, a apuração fechou e os envelopes estão lacrados. Abra cada categoria, apresente os indicados e revele quem leva o troféu.</p>
-    <div class="act">${done?'':'<a class="btn gh" href="abertura.html">▶ Ver abertura</a>'}<button class="btn" id="go">${done?'Continuar cerimônia':'Iniciar cerimônia'}</button>${done?'<button class="btn gh" id="fin">Ver vencedores</button>':''}</div>
+    <div class="act">${done?'':'<a class="btn gh" href="abertura.html">▶ Ver abertura</a>'}<button class="btn" id="go">${done?'Continuar cerimônia':'Iniciar cerimônia'}</button>${done?'<button class="btn gh" id="fin">Ver vencedores</button>':''}<button class="btn gh" id="conv">👥 Convidados presentes${GUESTS.length?' ('+GUESTS.length+')':''}</button></div>
+    <div class="convbox" id="convbox" hidden><p><b>Quem são os convidados da festa?</b> Um nome por linha. Quando o sorteio cair em <em>Convidado surpresa</em>, a roleta gira com esses nomes.</p>
+      <textarea id="convta" placeholder="Ex.:&#10;Maria&#10;João&#10;Tia do Gelado"></textarea>
+      <div class="act"><button class="btn" id="convy">Salvar convidados</button><button class="btn gh" id="convn">Cancelar</button></div></div>
     ${done?`<p class="k" style="color:var(--muted)">${done} de ${C.length} categorias já reveladas</p>`:''}
     <div class="reset" id="rz">
       <button class="ib" id="rzb">Resetar cerimônia</button>
@@ -590,6 +607,9 @@ function intro(){S.stage=false;
   $('#rzn').onclick=()=>{$('#rzc').hidden=true;$('#rzb').hidden=false};
   $('#rzy').onclick=()=>{S.rev=C.map(()=>false);S.seen={};S.pres=goodDraw(S.cfg);save();SFX.whoosh();intro();toast('Cerimônia resetada: tudo pronto para revelar de novo')};
   $('#go').onclick=()=>{const n=S.rev.findIndex(r=>!r);show(n<0?0:n)};
+  $('#conv').onclick=()=>{const b=$('#convbox');b.hidden=!b.hidden;if(!b.hidden){$('#convta').value=GUESTS.join('\n');$('#convta').focus()}};
+  $('#convn').onclick=()=>{$('#convbox').hidden=true};
+  $('#convy').onclick=()=>{const seen=new Set();GUESTS=$('#convta').value.split(/\n|,|;/).map(x=>x.trim().replace(/\s+/g,' ')).filter(x=>x&&!seen.has(x.toLowerCase())&&seen.add(x.toLowerCase()));gUsed=gUsed.filter(g=>GUESTS.includes(g));saveGuests();intro();toast(GUESTS.length?GUESTS.length+' convidado(s) salvo(s)':'Lista de convidados vazia')};
   $('#fin')&&($('#fin').onclick=finale);
 }
 function bars(){prog.hidden=false;prog.innerHTML=C.map((_,k)=>`<i class="${k===S.i?'c':S.rev[k]?'d':''}"></i>`).join('')}
@@ -621,9 +641,9 @@ function presStage(i){
       <div class="vf${pic(x)?' hp':''}${x===GUEST?' guest':''}" style="animation-delay:${.15+k*.25}s">
         ${phHTML(x)}${figHTML(x)}<span class="cn"></span>
         <span class="hud l"><span class="dot"></span>REC</span><span class="hud r">PALCO ${k+1}</span>
-        <span class="ini">${x===GUEST?'?':esc((x||'?').charAt(0))}</span>
-        <p class="nm">${esc(x)}</p><p class="nk">${x===GUEST?'Alguém da plateia apresenta':'Apresenta'}</p>
-      </div><button class="ib troca" data-k="${k}" title="Não pode subir? Sorteia outra pessoa só para este lugar">🎲 Trocar ${esc(x)}</button>${qrHTML(i,k+1,x)}</div>`).join('')}
+        <span class="ini">${x===GUEST?(GSEL[i]?esc(GSEL[i].charAt(0).toUpperCase()):'?'):esc((x||'?').charAt(0))}</span>
+        <p class="nm">${esc(x===GUEST&&GSEL[i]?GSEL[i]:x)}</p><p class="nk">${x===GUEST?(GSEL[i]?'Convidado surpresa apresenta':'Alguém da plateia apresenta'):'Apresenta'}</p>
+      </div>${x===GUEST&&GUESTS.length?`<button class="btn gsort" data-k="${k}">🎰 ${GSEL[i]?'Sortear outro convidado':'Sortear convidado'}</button>`:''}<button class="ib troca" data-k="${k}" title="Não pode subir? Sorteia outra pessoa só para este lugar">🎲 Trocar ${esc(x)}</button>${qrHTML(i,k+1,x)}</div>`).join('')}
     </div>
     </div>
     <div class="act"><button class="btn" id="pgo">Chamar os indicados →</button></div>
@@ -633,6 +653,9 @@ function presStage(i){
   vozConvite(i,()=>tryPalco(15));
   $('#voz').onclick=()=>{delete vozDe[i];vozConvite(i,()=>{})};
   main.querySelectorAll('.troca').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,old=p[k],n=reDraw(i,k);toast(old+' sai, '+n+' sobe');presStage(i)});
+  main.querySelectorAll('.gsort').forEach(b=>b.onclick=()=>{if(b.disabled)return;b.disabled=true;stopVoz();const card=b.parentNode.querySelector('.vf'),nm=card.querySelector('.nm'),nk=card.querySelector('.nk'),ini=card.querySelector('.ini'),g=pickGuest();
+    card.classList.remove('gdone');card.classList.add('gspin');nk.textContent='sorteando…';
+    spinText(GUESTS,g,(x,fim)=>{nm.textContent=x;ini.textContent=(x||'?').charAt(0).toUpperCase()},()=>{card.classList.remove('gspin');card.classList.add('gdone');GSEL[i]=g;nk.textContent='Convidado surpresa apresenta';b.textContent='🎰 Sortear outro convidado';b.disabled=false;setTimeout(()=>{if(!play('aplausos',.9))SFX.applause(3)},700)})});
   $('#pgo').onclick=()=>goNoms(i);
   $('#prev').onclick=()=>i>0?show(i-1):intro();
   $('#skip').onclick=next;
