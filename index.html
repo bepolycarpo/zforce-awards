@@ -552,7 +552,8 @@ let S;
 function load(){
   S={cfg:defaults(),rev:C.map(()=>false),i:-1,votes:false,pres:null,seen:{},stage:false};
   try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.cfg)&&d.cfg.length===C.length){S.cfg=d.cfg;S.rev=d.rev||S.rev;S.votes=!!d.votes;if(d.dv!==DV)applyFix(S.cfg);if((d.dv||0)>=6&&Array.isArray(d.pres)&&d.pres.length===C.length)S.pres=d.pres}}catch(e){}
-  if(!S.pres)S.pres=PRES.map(x=>x.slice());
+  // sorteio novo a cada abertura; só mantém o salvo se a cerimônia já começou (para não trocar a dupla no meio da festa)
+  if(!S.pres||!S.rev.some(Boolean))S.pres=goodDraw(S.cfg)||PRES.map(x=>x.slice());
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify({cfg:S.cfg,rev:S.rev,votes:S.votes,dv:DV,pres:S.pres}))}catch(e){}}
 load();save();
@@ -579,7 +580,7 @@ function intro(){S.stage=false;
   </section>`;
   $('#rzb').onclick=()=>{$('#rzb').hidden=true;$('#rzc').hidden=false;$('#rzn').focus()};
   $('#rzn').onclick=()=>{$('#rzc').hidden=true;$('#rzb').hidden=false};
-  $('#rzy').onclick=()=>{S.rev=C.map(()=>false);S.seen={};save();SFX.whoosh();intro();toast('Cerimônia resetada: tudo pronto para revelar de novo')};
+  $('#rzy').onclick=()=>{S.rev=C.map(()=>false);S.seen={};S.pres=goodDraw(S.cfg);save();SFX.whoosh();intro();toast('Cerimônia resetada: tudo pronto para revelar de novo')};
   $('#go').onclick=()=>{const n=S.rev.findIndex(r=>!r);show(n<0?0:n)};
   $('#fin')&&($('#fin').onclick=finale);
 }
