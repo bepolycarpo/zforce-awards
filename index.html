@@ -46,6 +46,7 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:cl
 .lead{margin:0;font-size:clamp(17px,1.6vw,20px);color:var(--text2);max-width:36em}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:0 34px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:800;font-stretch:112%;font-size:18px;text-transform:uppercase;letter-spacing:.02em;transition:transform .25s,box-shadow .25s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px -10px rgba(225,1,120,.8)}
+a.btn{text-decoration:none}
 .btn.gh{background:transparent;border:1px solid var(--pink);color:var(--pink)}
 .reset{margin-top:8px;display:flex;flex-direction:column;align-items:center}
 .rzc{background:var(--surface);border:1px solid var(--line3);border-radius:12px;padding:20px 22px;max-width:520px;display:flex;flex-direction:column;gap:16px}
@@ -577,7 +578,7 @@ function intro(){S.stage=false;
     <p class="k">// cerimônia de premiação · ${C.length} categorias · 3 indicados em cada</p>
     <h1 class="h1">Awards <b>2026</b><span class="cur"></span></h1>
     <p class="lead">A equipe votou, a apuração fechou e os envelopes estão lacrados. Abra cada categoria, apresente os indicados e revele quem leva o troféu.</p>
-    <div class="act"><button class="btn" id="go">${done?'Continuar cerimônia':'Iniciar cerimônia'}</button>${done?'<button class="btn gh" id="fin">Ver vencedores</button>':''}</div>
+    <div class="act">${done?'':'<a class="btn gh" href="abertura.html">▶ Ver abertura</a>'}<button class="btn" id="go">${done?'Continuar cerimônia':'Iniciar cerimônia'}</button>${done?'<button class="btn gh" id="fin">Ver vencedores</button>':''}</div>
     ${done?`<p class="k" style="color:var(--muted)">${done} de ${C.length} categorias já reveladas</p>`:''}
     <div class="reset" id="rz">
       <button class="ib" id="rzb">Resetar cerimônia</button>
