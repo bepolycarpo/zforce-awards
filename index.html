@@ -631,7 +631,7 @@ function intro(){S.stage=false;
     <p class="k">// cerimônia de premiação · ${C.length} categorias · 3 indicados em cada</p>
     <h1 class="h1">Awards <b>2026</b><span class="cur"></span></h1>
     <p class="lead">A equipe votou, a apuração fechou e os envelopes estão lacrados. Abra cada categoria, apresente os indicados e revele quem leva o troféu.</p>
-    <div class="act">${done?'':'<a class="btn gh" href="abertura.html">▶ Ver abertura</a>'}<button class="btn" id="go">${done?'Continuar cerimônia':'Iniciar cerimônia'}</button>${done?'<button class="btn gh" id="fin">Ver vencedores</button>':''}<button class="btn gh" id="ctlI">🎮 Controle mestre</button><button class="btn gh" id="rtI">📈 Retrospectiva</button><button class="btn gh" id="conv">👥 Convidados presentes${GUESTS.length?' ('+GUESTS.length+')':''}</button></div>
+    <div class="act">${done?'':'<a class="btn gh" href="abertura.html">▶ Ver abertura</a>'}<button class="btn" id="go">${done?'Continuar cerimônia':'Iniciar cerimônia'}</button>${done?'<button class="btn gh" id="fin">Ver vencedores</button>':''}<button class="btn gh" id="ctlI">🎮 Controle mestre</button><button class="btn gh" id="conv">👥 Convidados presentes${GUESTS.length?' ('+GUESTS.length+')':''}</button></div>
     <div class="convbox" id="convbox" hidden><p><b>Quem são os convidados da festa?</b> Um nome por linha. Quando o sorteio cair em <em>Convidado surpresa</em>, a roleta gira com esses nomes.</p>
       <textarea id="convta" placeholder="Ex.:&#10;Maria&#10;João&#10;Tia do Gelado"></textarea>
       <div class="act"><button class="btn" id="convy">Salvar convidados</button><button class="btn gh" id="convn">Cancelar</button></div></div>
@@ -646,7 +646,7 @@ function intro(){S.stage=false;
   $('#rzn').onclick=()=>{$('#rzc').hidden=true;$('#rzb').hidden=false};
   $('#rzy').onclick=()=>{BOL={v:{},nm:{}};bolSave();S.rev=C.map(()=>false);S.seen={};S.pres=goodDraw(S.cfg);save();SFX.whoosh();intro();toast('Cerimônia resetada: tudo pronto para revelar de novo')};
   $('#go').onclick=()=>{const n=S.rev.findIndex(r=>!r);show(n<0?0:n)};
-  $('#rtI').onclick=retro;$('#ctlI').onclick=ctlSetup;
+  $('#ctlI').onclick=ctlSetup;
   $('#conv').onclick=()=>{const b=$('#convbox');b.hidden=!b.hidden;if(!b.hidden){$('#convta').value=GUESTS.join('\n');$('#convta').focus()}};
   $('#convn').onclick=()=>{$('#convbox').hidden=true};
   $('#convy').onclick=()=>{const seen=new Set();GUESTS=$('#convta').value.split(/\n|,|;/).map(x=>x.trim().replace(/\s+/g,' ')).filter(x=>x&&!seen.has(x.toLowerCase())&&seen.add(x.toLowerCase()));gUsed=gUsed.filter(g=>GUESTS.includes(g));saveGuests();intro();toast(GUESTS.length?GUESTS.length+' convidado(s) salvo(s)':'Lista de convidados vazia')};
@@ -780,13 +780,13 @@ function finale(){S.stage=false;
     <h2 class="ct" style="margin:10px 0 6px">Os vencedores de 2026</h2>
     <p class="cq">De nerds, para nerds. Obrigado a toda a ZTEAM por mais um ano.</p>
     ${ganhadorAno()?`<div class="ga"><p class="k">// o prêmio máximo da noite</p><h3 class="ga-t">Ganhador do Ano</h3><p class="cq" style="margin:0">Quem levou mais troféus em 2026.</p><div id="gaBox"></div><button class="btn" id="gaBtn">Revelar o Ganhador do Ano</button></div>`:''}
-    <div class="act" style="margin:18px 0 6px"><button class="btn gh" id="rtBtn">📈 Retrospectiva 2026</button><button class="btn gh" id="ppBtn">🏅 Prêmio do Público</button><button class="btn" id="fimBtn">🎉 Encerrar: agora é festa!</button></div>
+    <div class="act" style="margin:18px 0 6px"><button class="btn gh" id="ppBtn">🏅 Prêmio do Público</button><button class="btn" id="fimBtn">🎉 Encerrar: agora é festa!</button></div>
     ${(()=>{const r=bolRank().slice(0,3);return r.length?`<div class="ga rb"><p class="k">// bolão da plateia</p><h3 class="ga-t">Rei do Bolão</h3>${r.map((x,j)=>`<p class="rb-l">${['🥇','🥈','🥉'][j]} <b>${esc(x.nm)}</b> · ${x.n} acerto${x.n===1?'':'s'}</p>`).join('')}</div>`:''})()}
     ${['Hall da Fama','Multiverso da Zoeira','Lendas da Guilda'].map(n=>`<p class="sec-h">// ${n}</p><div class="grid">${g(n)}</div>`).join('')}
     <div class="act" style="margin-top:28px"><button class="btn gh" id="home">Voltar ao início</button></div>
   </section>`;
   main.querySelectorAll('.cell').forEach(b=>b.onclick=()=>show(+b.dataset.k));
-  $('#home').onclick=intro;$('#ppBtn').onclick=premioPublico;$('#rtBtn').onclick=retro;$('#fimBtn').onclick=encerramento;const gb=$('#gaBtn');if(gb)gb.onclick=gaReveal;
+  $('#home').onclick=intro;$('#ppBtn').onclick=premioPublico;$('#fimBtn').onclick=encerramento;const gb=$('#gaBtn');if(gb)gb.onclick=gaReveal;
 }
 /* ===== extras da noite: música lendária, discurso, foto oficial, bolão, prêmio do público, encerramento ===== */
 const MUS={};let musCur=null,musFade=null;
@@ -975,7 +975,7 @@ function controleView(){document.body.classList.add('phone','ctlph');prog.hidden
       <button class="btn cmain" data-c="main" id="cmain">…</button>
       <div class="crow"><button class="cb" data-c="prev">◀ Voltar</button><button class="cb" data-c="next">Avançar ▶</button></div>
       <p class="ck">vencedor no palco</p><div class="cgrid"><button class="cb" data-c="reveal">🥁 Revelar</button><button class="cb" data-c="disc">🎤 Discurso 30s</button><button class="cb" data-c="disc15">+15s</button><button class="cb" data-c="discstop">⏹ Parar discurso</button><button class="cb" data-c="foto">📸 Foto oficial</button><button class="cb" data-c="musstop">🔇 Parar música</button></div>
-      <p class="ck">vídeos · retrospectiva</p><div class="cgrid"><button class="cb" data-c="retro">📈 Abrir retrospectiva</button><button class="cb" data-c="vidskip">⏭ Pular vídeo</button><button class="cb" data-c="vidpause" id="cvp">⏯ Pausar / tocar</button><button class="cb" data-c="close">✖ Fechar tela</button></div>
+      <div class="cgrid"><button class="cb" data-c="close">✖ Fechar tela sobreposta</button></div>
       <p class="ck">roleta e convidados</p><div class="cgrid"><button class="cb" data-c="rol">🎰 Abrir roleta</button><button class="cb" data-c="rolgo">🎰 Girar</button><button class="cb" data-c="rolx">↩ Sair da roleta</button><button class="cb" data-c="gsort">🎲 Sortear convidado</button></div>
       <p class="ck">ir para</p><select id="cgo2"><option value="">Escolher categoria…</option></select>
       <div class="cgrid"><button class="cb" data-c="home">🏠 Início</button><button class="cb" data-c="fin">🏆 Tela final</button><button class="cb" data-c="pp">🏅 Prêmio do Público</button><button class="cb" data-c="fim">🎉 Encerramento</button></div></section>`;
@@ -985,7 +985,6 @@ function controleView(){document.body.classList.add('phone','ctlph');prog.hidden
     $('#cgo2').onchange=e=>{if(e.target.value!==''){send('goto',{k:+e.target.value});e.target.value=''}};
     $('#cout').onclick=()=>{localStorage.removeItem('zfa-ctl-k');location.reload()};
     ch.on('broadcast',{event:'st'},m=>{const p=m&&m.payload;if(!p)return;seen=Date.now();$('#cst').textContent='● conectado ao telão';$('#cl').textContent=p.l||'—';const mb=$('#cmain');mb.textContent=p.m||'—';mb.disabled=!p.m;
-      $('#cvp').textContent=p.vid?(p.vp?'▶ Tocar vídeo':'⏸ Pausar vídeo'):'⏯ Pausar / tocar';
       if(Array.isArray(p.cats)&&p.cats.length!==cats){cats=p.cats.length;$('#cgo2').innerHTML='<option value="">Escolher categoria…</option>'+p.cats.map((t,j)=>`<option value="${j}">${esc(t)}</option>`).join('')}else if(Array.isArray(p.cats)){[...$('#cgo2').options].slice(1).forEach((o,j)=>{if(p.cats[j]&&o.textContent!==p.cats[j])o.textContent=p.cats[j]})}});
     ch.subscribe(st=>{if(st==='SUBSCRIBED'){$('#cst').textContent='conectado, procurando o telão…';ch.send({type:'broadcast',event:'oi',payload:{}}).catch(()=>{})}});
     setInterval(()=>{if(Date.now()-seen>6000)$('#cst').textContent=seen?'○ sem sinal do telão: no notebook, abra o site e aperte 🎮 Controle mestre':'○ procurando o telão… no notebook, aperte 🎮 Controle mestre na tela inicial';if(Date.now()-seen>6000)ch.send({type:'broadcast',event:'oi',payload:{}}).catch(()=>{})},3000)};
