@@ -227,6 +227,14 @@ body.phone .bolbox{display:none}
 .ctl .ck{margin:6px 0 -6px;font-family:var(--mono);font-size:12px;color:var(--pink);text-transform:uppercase}
 body.ctlph .rolfab{display:none}
 .ctlqr{background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(225,1,120,.3),transparent 70%),#08070e}.cq-qr{width:min(300px,60vw);background:#fff;border-radius:16px;padding:10px;line-height:0}.cq-qr svg{width:100%;height:auto}
+.hm{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}.hm p{margin:0}.hm-h{margin:0;font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(44px,7vw,110px);line-height:.95;text-wrap:balance}.hm .lead{font-size:clamp(18px,2vw,26px);color:var(--text2);max-width:900px}
+.hm-row{display:flex;gap:clamp(16px,3vw,40px);justify-content:center;flex-wrap:wrap;margin:10px 0}.hm-mini{display:flex;flex-direction:column;align-items:center;gap:10px}.hm-mini img,.hm-mini span{width:clamp(120px,14vw,200px);aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 20%;border:4px solid var(--warn);box-shadow:0 0 40px rgba(255,210,63,.3)}.hm-mini span{display:flex;align-items:center;justify-content:center;background:rgba(255,210,63,.12);color:var(--warn);font-weight:900;font-size:70px}.hm-mini p{font-weight:900;text-transform:uppercase;font-stretch:115%;font-size:clamp(18px,1.8vw,26px)}
+.hm-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;width:min(1240px,94vw);text-align:left;animation:in .7s cubic-bezier(.2,.8,.2,1) both}
+.hm-ph{position:relative;height:min(70vh,640px);aspect-ratio:4/5;border-radius:20px;overflow:hidden;border:3px solid var(--warn);box-shadow:0 0 80px rgba(255,210,63,.3);background:var(--surface)}.hm-im{position:absolute;inset:0;background-size:cover;background-position:50% 25%;opacity:0;transition:opacity 1.5s}.hm-im.on{opacity:1;animation:kb 7s linear both}.hm-ini{display:flex;align-items:center;justify-content:center;height:100%;font-size:220px;font-weight:900;color:var(--warn)}
+.hm-tx{display:flex;flex-direction:column;gap:12px}.hm-tx .badge{align-self:flex-start;font-family:var(--mono);font-weight:700;letter-spacing:.12em;background:var(--warn);color:var(--bg);padding:8px 14px;border-radius:4px;transform:rotate(-2deg)}.hm-n{font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(56px,8vw,130px);line-height:.92}
+.hm-por{display:flex;align-items:center;gap:14px;font-size:clamp(22px,2.4vw,34px);text-transform:uppercase;font-stretch:112%}.hm-por img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:3px solid var(--accent)}.hm-tx .act{justify-content:flex-start;margin-top:8px}
+.hm-tm{font-weight:900;font-size:clamp(34px,4vw,60px);font-variant-numeric:tabular-nums}.hm-tm.hurry{color:var(--warn)}.hm-tm.over{color:var(--accent)}
+@media (max-width:860px){.hm-card{grid-template-columns:1fr;justify-items:center;text-align:center}.hm-ph{height:46vh}}
 canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
 
 /* lista e final */
@@ -534,7 +542,7 @@ function rpic(k,cls=''){return k&&PEOPLE[k]?`<div class="ph"><img src="fotos/${k
 function rtick(){const c=ac();if(!c||!A.on)return;try{tone(c.currentTime,1400,.035,'square',.035,.003)}catch(e){}}
 function spinReel(box,items,final,render,done){let n=0;const total=22+Math.floor(Math.random()*6);box.classList.add('spin');box.classList.remove('done');
   (function step(){if(n<total){render(items[(n*7+3)%items.length]);rtick();n++;rolTimer=setTimeout(step,35+Math.pow(n/total,3)*330)}else{render(final);box.classList.remove('spin');box.classList.add('done');if(!play('tada',.8))SFX.fanfare();done&&done()}})()}
-function roleta(after){closeSpot();try{document.activeElement&&document.activeElement.blur()}catch(e){}document.body.classList.add('inrol');S.stage=false;const back=S.i;S.i=-3;prog.hidden=true;$('#marq').hidden=true;R={step:0,after,back,p:null,d:null,a:null};
+function roleta(after){if(S.i===-5){homStop();musStop(800)}closeSpot();try{document.activeElement&&document.activeElement.blur()}catch(e){}document.body.classList.add('inrol');S.stage=false;const back=S.i;S.i=-3;prog.hidden=true;$('#marq').hidden=true;R={step:0,after,back,p:null,d:null,a:null};
   main.innerHTML=`<section class="rol"><p class="k">// intervalo · roleta de desafios</p><h2 class="ct">Roleta de desafios</h2>
     <p class="cq" id="rmsg">Quem vai pagar o desafio? Aperte <em>Girar</em>.</p>
     <div class="steps"><div class="reel" id="r1"><p class="rk">// quem</p><div class="box">${rpic(null)}</div><p class="nm2"></p></div>
@@ -622,7 +630,7 @@ load();save();
 const main=$('#main'),prog=$('#prog');
 $('#marq div').innerHTML=(()=>{const t=C.map(c=>`<span>${esc(c[1])} //</span>`).join('');return t+t})();
 
-function intro(){S.stage=false;
+function intro(){S.stage=false;if(S.i===-5){homStop();musStop(800)}
   closeSpot();
   S.i=-1;prog.hidden=true;$('#marq').hidden=false;
   const done=S.rev.filter(Boolean).length;
@@ -702,7 +710,7 @@ function presStage(i){
 }
 function goNoms(i){stopVoz();S.seen[i]=true;SFX.whoosh();show(i)}
 function show(i){
-  stopVoz();
+  stopVoz();if(S.i===-5){homStop();musStop(800)}
   if(!S.rev[i]&&!S.seen[i]&&S.pres&&S.pres[i])return presStage(i);
   S.i=i;S.stage=false;$('#marq').hidden=true;bars();
   const c=C[i],s=S.cfg[i],r=S.rev[i];
@@ -772,7 +780,7 @@ function ganhadorAno(){const t={};C.forEach((c,k)=>{if(!S.rev[k])return;const w=
   const L=Object.values(t).sort((a,b)=>b.cats.length-a.cats.length);if(!L.length)return null;const top=L.filter(x=>x.cats.length===L[0].cats.length);return{top,rank:L}}
 function gaReveal(){const g=ganhadorAno(),box=$('#gaBox');if(!g||!box)return;$('#gaBtn').hidden=true;box.innerHTML='<p class="ga-drum">🥁</p>';if(!play('rufar',.9))SFX.whoosh();
   setTimeout(()=>{box.innerHTML=g.top.map(x=>`<div class="ga-w">${PEOPLE[x.id]?`<img src="fotos/${x.id}.jpg" alt="">`:''}<div><p class="ga-n">${esc(x.nome)}</p><p class="ga-c">🏆 ${x.cats.length} troféus</p><p class="ga-l">${x.cats.map(k=>esc(C[k][1])).join(' · ')}</p></div></div>`).join('')+(g.top.length>1?'<p class="ga-c">Empate no topo!</p>':'');if(!play('aplausos',.95))SFX.applause(4);try{confetti&&confetti()}catch(e){}},2200)}
-function finale(){S.stage=false;
+function finale(){S.stage=false;if(S.i===-5){homStop();musStop(800)}
   S.i=C.length;bars();$('#marq').hidden=false;
   const g=(name)=>C.map((c,k)=>c[0]!==name?'':`<button class="cell" data-k="${k}"><span>${String(k+1).padStart(2,'0')} · ${esc(c[1])}</span><span class="who">${S.rev[k]&&avatar(S.cfg[k].n[S.cfg[k].w])}<b class="w">${S.rev[k]?esc(S.cfg[k].n[S.cfg[k].w]):'— ainda não revelado'}</b></span></button>`).join('');
   main.innerHTML=`<section>
@@ -780,20 +788,20 @@ function finale(){S.stage=false;
     <h2 class="ct" style="margin:10px 0 6px">Os vencedores de 2026</h2>
     <p class="cq">De nerds, para nerds. Obrigado a toda a ZTEAM por mais um ano.</p>
     ${ganhadorAno()?`<div class="ga"><p class="k">// o prêmio máximo da noite</p><h3 class="ga-t">Ganhador do Ano</h3><p class="cq" style="margin:0">Quem levou mais troféus em 2026.</p><div id="gaBox"></div><button class="btn" id="gaBtn">Revelar o Ganhador do Ano</button></div>`:''}
-    <div class="act" style="margin:18px 0 6px"><button class="btn gh" id="ppBtn">🏅 Prêmio do Público</button><button class="btn" id="fimBtn">🎉 Encerrar: agora é festa!</button></div>
+    <div class="act" style="margin:18px 0 6px"><button class="btn" id="hmBtn">💛 Homenagens</button><button class="btn gh" id="ppBtn">🏅 Prêmio do Público</button><button class="btn" id="fimBtn">🎉 Encerrar: agora é festa!</button></div>
     ${(()=>{const r=bolRank().slice(0,3);return r.length?`<div class="ga rb"><p class="k">// bolão da plateia</p><h3 class="ga-t">Rei do Bolão</h3>${r.map((x,j)=>`<p class="rb-l">${['🥇','🥈','🥉'][j]} <b>${esc(x.nm)}</b> · ${x.n} acerto${x.n===1?'':'s'}</p>`).join('')}</div>`:''})()}
     ${['Hall da Fama','Multiverso da Zoeira','Lendas da Guilda'].map(n=>`<p class="sec-h">// ${n}</p><div class="grid">${g(n)}</div>`).join('')}
     <div class="act" style="margin-top:28px"><button class="btn gh" id="home">Voltar ao início</button></div>
   </section>`;
   main.querySelectorAll('.cell').forEach(b=>b.onclick=()=>show(+b.dataset.k));
-  $('#home').onclick=intro;$('#ppBtn').onclick=premioPublico;$('#fimBtn').onclick=encerramento;const gb=$('#gaBtn');if(gb)gb.onclick=gaReveal;
+  $('#home').onclick=intro;$('#ppBtn').onclick=premioPublico;$('#hmBtn').onclick=homenagem;$('#fimBtn').onclick=encerramento;const gb=$('#gaBtn');if(gb)gb.onclick=gaReveal;
 }
 /* ===== extras da noite: música lendária, discurso, foto oficial, bolão, prêmio do público, encerramento ===== */
 const MUS={};let musCur=null,musFade=null;
 function musPlay(k,{loop=false,vol=.9,fade=0}={}){if(!A.on)return;musStop(0);try{const a=MUS[k]||(MUS[k]=new Audio('sons/'+k+'.mp3'));a.loop=loop;a.currentTime=0;a.volume=fade?0:vol;a.play().catch(()=>{});musCur=a;
   if(fade){const t0=Date.now();musFade=setInterval(()=>{const p=Math.min(1,(Date.now()-t0)/fade);a.volume=vol*p;if(p>=1){clearInterval(musFade);musFade=null}},80)}}catch(e){}}
 function musStop(fade=900){clearInterval(musFade);musFade=null;const a=musCur;musCur=null;if(!a)return;if(!fade){a.pause();return}const v0=a.volume,t0=Date.now();const id=setInterval(()=>{const p=Math.min(1,(Date.now()-t0)/fade);a.volume=Math.max(0,v0*(1-p));if(p>=1){clearInterval(id);a.pause()}},60)}
-['lendaria','saida','festa'].forEach(k=>{try{const a=new Audio();a.preload='auto';a.src='sons/'+k+'.mp3';MUS[k]=a}catch(e){}});
+['lendaria','saida','festa','homenagem'].forEach(k=>{try{const a=new Audio();a.preload='auto';a.src='sons/'+k+'.mp3';MUS[k]=a}catch(e){}});
 /* discurso: 30s; acabou, entra a música de saída */
 let discT=null,discLeft=0;
 function discStop(){clearInterval(discT);discT=null}
@@ -923,6 +931,7 @@ function ctlState(){const x=$('#xov'),sp=$('#spot');let l='',m='',i=S.i;
   else if(x){l='Tela sobreposta';m='Fechar'}
   else if(sp&&i>=0&&i<C.length){const s=S.cfg[i];l='Vencedor: '+(s.n[s.w]||'')+' · '+C[i][1];m=i<C.length-1?'Próxima categoria':'Ver todos os vencedores'}
   else if(S.i===-3){const g=$('#rgo');l='Roleta de desafios';m=g&&!g.hidden?g.textContent:'Continuar'}
+  else if(S.i===-5){l=hj===0?'Homenagem: abertura':hj>HOM.length?'Homenagem: agradecimento':'Homenagem '+hj+'/'+HOM.length+' · '+HOM[hj-1].n;m=hj===0?'Começar homenagem':hj>HOM.length?'Ir para o Ganhador do Ano':hj<HOM.length?'Próximo homenageado':'Encerrar homenagem'}
   else if(S.i===-4){l='Prêmio do Público';m=''}
   else if(S.stage&&i>=0&&i<C.length){l='Convite ao palco · '+String(i+1).padStart(2,'0')+' '+C[i][1];m='Chamar os indicados'}
   else if(i>=0&&i<C.length){l=String(i+1).padStart(2,'0')+'/'+C.length+' · '+C[i][1];m=S.rev[i]?'Próxima categoria':'Revelar vencedor'}
@@ -931,16 +940,16 @@ function ctlState(){const x=$('#xov'),sp=$('#spot');let l='',m='',i=S.i;
   else if(i===-2){l='Lista de categorias';m=''}
   const v=document.querySelector('.rt-cv video.ok');
   return{l,m,i,cats:C.map((c,k)=>(S.rev[k]?'✓ ':'')+String(k+1).padStart(2,'0')+' '+c[1]),disc:!!discT,mus:!!musCur,vid:!!v,vp:v?v.paused:false,g:!!$('.gsort')}}
-function ctlMain(){const x=$('#xov');if(x){if(x.classList.contains('retro'))retroNext();else closeX();return}
+function ctlMain(){if(S.i===-5&&!$('#xov')){hj>HOM.length?homEnd():homNext();return}const x=$('#xov');if(x){if(x.classList.contains('retro'))retroNext();else closeX();return}
   if($('#spot')){$('#snext').click();return}
   if(S.i===-3){const g=$('#rgo');if(g&&!g.hidden){if(!g.disabled)rolStep()}else $('#rback').click();return}
   if(S.stage&&S.i>=0&&S.i<C.length){goNoms(S.i);return}
   if(S.i>=0&&S.i<C.length){if(!S.rev[S.i])reveal();else next();return}
   if(S.i===-1)$('#go').click()}
-function ctlNext(){const x=$('#xov');if(x){if(x.classList.contains('retro'))retroNext();else closeX();return}
+function ctlNext(){if(S.i===-5&&!$('#xov')){hj>HOM.length?homEnd():homNext();return}const x=$('#xov');if(x){if(x.classList.contains('retro'))retroNext();else closeX();return}
   if($('#spot')){closeSpot();next();return}if(S.i===-3){rolExit();return}
   if(S.stage&&S.i>=0&&S.i<C.length){goNoms(S.i);return}if(S.i>=0&&S.i<C.length){next();return}if(S.i===-1)$('#go').click()}
-function ctlPrev(){const x=$('#xov');if(x){if(x.classList.contains('retro')&&rj<RETRO.length){rj+=2;retroNext()}else closeX();return}
+function ctlPrev(){if(S.i===-5&&!$('#xov')){homPrev();return}const x=$('#xov');if(x){if(x.classList.contains('retro')&&rj<RETRO.length){rj+=2;retroNext()}else closeX();return}
   if($('#spot')){closeSpot();return}if(S.i===-3){rolExit();return}
   if(S.i>0&&S.i<C.length)show(S.i-1);else if(S.i===0)intro();else if(S.i===C.length)show(C.length-1);else if(S.i===-4||S.i===-2)intro()}
 function ctlCmd(p){if(!p||typeof p.c!=='string')return;const c=p.c;try{
@@ -948,7 +957,7 @@ function ctlCmd(p){if(!p||typeof p.c!=='string')return;const c=p.c;try{
     home:()=>{closeX();closeSpot();intro()},
     reveal:()=>{if(S.i>=0&&S.i<C.length&&!S.rev[S.i]&&!$('#spot')){if(S.stage)goNoms(S.i);setTimeout(reveal,S.stage?400:0)}},
     goto:()=>{const k=+p.k;if(k>=0&&k<C.length){closeX();closeSpot();show(k)}},
-    disc:()=>{if($('#spot'))discStart()},disc15:()=>{if($('#disc')&&!$('#disc').hidden)discMore()},discstop:()=>{const d=$('#dstop');d&&d.click()},
+    disc:()=>{if($('#spot'))discStart();else if(S.i===-5)homFala()},hom:()=>{closeX();closeSpot();homenagem()},disc15:()=>{if($('#disc')&&!$('#disc').hidden)discMore()},discstop:()=>{const d=$('#dstop');d&&d.click()},
     foto:()=>{if($('#spot')&&S.i>=0)fotoOficial(S.i)},close:closeX,musstop:()=>musStop(500),
     rol:()=>{closeX();if(!document.body.classList.contains('inrol'))roleta(null)},rolgo:()=>{const g=$('#rgo');if(S.i===-3&&g&&!g.hidden&&!g.disabled)rolStep()},rolx:()=>{if(S.i===-3)rolExit()},
     retro:()=>{closeSpot();retro()},vidskip:()=>{if($('#xov.retro'))retroNext()},vidpause:()=>{const v=document.querySelector('.rt-cv video.ok');if(v){v.paused?v.play().catch(()=>{}):v.pause()}},
@@ -974,11 +983,11 @@ function controleView(){document.body.classList.add('phone','ctlph');prog.hidden
       <p class="cst" id="cst">○ conectando ao telão…</p><div class="cnow"><p class="k">no telão agora</p><p class="cl" id="cl">—</p></div>
       <button class="btn cmain" data-c="main" id="cmain">…</button>
       <div class="crow"><button class="cb" data-c="prev">◀ Voltar</button><button class="cb" data-c="next">Avançar ▶</button></div>
-      <p class="ck">vencedor no palco</p><div class="cgrid"><button class="cb" data-c="reveal">🥁 Revelar</button><button class="cb" data-c="disc">🎤 Discurso 30s</button><button class="cb" data-c="disc15">+15s</button><button class="cb" data-c="discstop">⏹ Parar discurso</button><button class="cb" data-c="foto">📸 Foto oficial</button><button class="cb" data-c="musstop">🔇 Parar música</button></div>
+      <p class="ck">vencedor no palco</p><div class="cgrid"><button class="cb" data-c="reveal">🥁 Revelar</button><button class="cb" data-c="disc">🎤 Discurso / fala</button><button class="cb" data-c="disc15">+15s</button><button class="cb" data-c="discstop">⏹ Parar discurso</button><button class="cb" data-c="foto">📸 Foto oficial</button><button class="cb" data-c="musstop">🔇 Parar música</button></div>
       <div class="cgrid"><button class="cb" data-c="close">✖ Fechar tela sobreposta</button></div>
       <p class="ck">roleta e convidados</p><div class="cgrid"><button class="cb" data-c="rol">🎰 Abrir roleta</button><button class="cb" data-c="rolgo">🎰 Girar</button><button class="cb" data-c="rolx">↩ Sair da roleta</button><button class="cb" data-c="gsort">🎲 Sortear convidado</button></div>
       <p class="ck">ir para</p><select id="cgo2"><option value="">Escolher categoria…</option></select>
-      <div class="cgrid"><button class="cb" data-c="home">🏠 Início</button><button class="cb" data-c="fin">🏆 Tela final</button><button class="cb" data-c="pp">🏅 Prêmio do Público</button><button class="cb" data-c="fim">🎉 Encerramento</button></div></section>`;
+      <div class="cgrid"><button class="cb" data-c="home">🏠 Início</button><button class="cb" data-c="fin">🏆 Tela final</button><button class="cb" data-c="hom">💛 Homenagens</button><button class="cb" data-c="pp">🏅 Prêmio do Público</button><button class="cb" data-c="fim">🎉 Encerramento</button></div></section>`;
     const ch=cl.channel(ctlChan(k),{config:{broadcast:{self:false}}});let seen=0,cats=0;
     const send=(c,x)=>{ch.send({type:'broadcast',event:'cmd',payload:Object.assign({c},x||{})}).catch(()=>{});if(navigator.vibrate)navigator.vibrate(25)};
     main.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),200);send(b.dataset.c)});
@@ -989,6 +998,37 @@ function controleView(){document.body.classList.add('phone','ctlph');prog.hidden
     ch.subscribe(st=>{if(st==='SUBSCRIBED'){$('#cst').textContent='conectado, procurando o telão…';ch.send({type:'broadcast',event:'oi',payload:{}}).catch(()=>{})}});
     setInterval(()=>{if(Date.now()-seen>6000)$('#cst').textContent=seen?'○ sem sinal do telão: no notebook, abra o site e aperte 🎮 Controle mestre':'○ procurando o telão… no notebook, aperte 🎮 Controle mestre na tela inicial';if(Date.now()-seen>6000)ch.send({type:'broadcast',event:'oi',payload:{}}).catch(()=>{})},3000)};
   k?pad():login()}
+/* ---- homenagens: parceiros que ajudaram a construir a ZFORCE; alguém da equipe sobe para falar de cada um ---- */
+const HOM=[
+  {n:'Kong',fotos:[],por:'markin',t:''},
+  {n:'DG',fotos:[],por:null,t:''},
+  {n:'Rafa Mel',fotos:['hom-rafamel'],por:null,t:''}
+];
+let hj=0,homT=null,homFT=null,homLeft=0;
+function homStop(){clearInterval(homT);homT=null;clearInterval(homFT);homFT=null}
+function homPhotos(h){return h.fotos.length?`<div class="hm-ph">${h.fotos.map((f,k)=>`<div class="hm-im${k===0?' on':''}" style="background-image:url(fotos/${f}.jpg)"></div>`).join('')}</div>`:`<div class="hm-ph"><div class="hm-ini">${esc(h.n.charAt(0))}</div></div>`}
+function homenagem(){closeX();closeSpot();S.stage=false;S.i=-5;prog.hidden=true;$('#marq').hidden=true;hj=0;homStop();
+  main.innerHTML=`<section class="hm" id="hm"></section>`;musPlay('homenagem',{loop:true,vol:.5,fade:2500});homDraw()}
+function homDraw(){const box=$('#hm');if(!box)return;homStop();
+  if(hj===0){box.innerHTML=`<p class="k">// um momento especial</p><h2 class="hm-h">Homenagem</h2><p class="lead">A quem ajudou a construir a ZFORCE. Temos muito orgulho de ter vocês na nossa história.</p>
+      <div class="hm-row">${HOM.map(h=>`<div class="hm-mini">${h.fotos.length?`<img src="fotos/${h.fotos[0]}.jpg" alt="">`:`<span>${esc(h.n.charAt(0))}</span>`}<p>${esc(h.n)}</p></div>`).join('')}</div>
+      <div class="act"><button class="btn" id="hmgo">Começar →</button><button class="ib" id="hmx">← Voltar</button></div>`;$('#hmgo').onclick=homNext;$('#hmx').onclick=finale;return}
+  if(hj>HOM.length){box.innerHTML=`<p class="k">// homenagem</p><h2 class="hm-h">Obrigado, ${esc(HOM.map(h=>h.n).join(', ').replace(/, ([^,]*)$/,' e $1'))} 💛</h2><p class="lead">Essa história também é de vocês.</p>
+      <div class="act"><button class="btn" id="hmgo">Continuar: Ganhador do Ano →</button></div>`;$('#hmgo').onclick=homEnd;boom();play('aplausos',.9);return}
+  const h=HOM[hj-1],p=h.por&&PEOPLE[h.por]?h.por:null;
+  box.innerHTML=`<div class="hm-card">${homPhotos(h)}<div class="hm-tx"><span class="badge">💛 HOMENAGEM ${hj}/${HOM.length}</span><p class="hm-n">${esc(h.n)}</p>${h.t?`<p class="cq">${esc(h.t)}</p>`:''}
+      <p class="k" style="margin-top:8px">${p?`para falar sobre ${esc(h.n)}, convidamos`:'quem vai falar'}</p>
+      <div class="hm-por">${p?`<img src="fotos/${p}.jpg" alt=""><b>${esc(PEOPLE[p])}</b>`:'<b>Quem tem uma história com '+esc(h.n)+' sobe aqui!</b>'}</div>
+      <div class="act"><button class="btn" id="hmgo">${hj<HOM.length?'Próximo homenageado →':'Encerrar homenagem →'}</button><button class="btn gh" id="hmfala">⏱ Fala 60s</button><button class="ib" id="hmprev">← Voltar</button></div>
+      <p class="hm-tm" id="hmtm" hidden></p></div></div>`;
+  $('#hmgo').onclick=homNext;$('#hmprev').onclick=homPrev;$('#hmfala').onclick=homFala;if(!play('aplausos',.6))SFX.applause(2.5);
+  const ims=box.querySelectorAll('.hm-im');if(ims.length>1){let k=0;homFT=setInterval(()=>{ims[k].classList.remove('on');k=(k+1)%ims.length;ims[k].classList.add('on')},5000)}}
+function homNext(){hj++;homDraw()}
+function homPrev(){if(hj>0){hj--;homDraw()}else finale()}
+function homFala(){const tm=$('#hmtm');if(!tm)return;clearInterval(homT);homLeft=60;tm.hidden=false;tm.classList.remove('over');if(musCur===MUS.homenagem)musCur.volume=.18;
+  const draw=()=>{tm.textContent=homLeft>0?'⏱ '+homLeft+'s':'⏱ tempo!';tm.classList.toggle('hurry',homLeft>0&&homLeft<=10)};draw();
+  homT=setInterval(()=>{homLeft--;draw();if(homLeft<=0){clearInterval(homT);homT=null;tm.classList.add('over');if(musCur===MUS.homenagem)musCur.volume=.5}},1000)}
+function homEnd(){homStop();musStop(1500);finale();setTimeout(()=>{const g=$('.ga:not(.rb)');if(g)g.scrollIntoView({behavior:'smooth',block:'center'})},300)}
 function list(){S.stage=false;
   S.i=-2;prog.hidden=true;$('#marq').hidden=true;
   main.innerHTML=`<section><p class="k">// roteiro da noite</p><h2 class="ct" style="margin:10px 0 18px">Categorias</h2>
