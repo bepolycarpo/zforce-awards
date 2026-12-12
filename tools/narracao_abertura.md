@@ -1,22 +1,33 @@
-# Narração do final da abertura — ZFORCE AWARDS 2026
+# Narração do final da abertura — ZFORCE AWARDS 2026 (voz do Pedrinho)
 
-Estilo: narrador de trailer de cinema. Voz grave e solene, com respeito, com pausas longas e crescendo até o final.
-Modelo: ElevenLabs **Eleven v3**, em português. As marcações entre colchetes são tags de entonação do v3.
-Configuração sugerida: Stability **Creative** (ou 0.35), Similarity 0.8.
+Estilo: narrador de trailer épico. Começa baixo e misterioso, vai crescendo e termina num grito de estádio.
+ElevenLabs → Text to Speech → Voice: **Pedrinho** (My Voices) → Model: **Eleven v3**.
+Stability: **Creative** (é o modo que mais obedece às tags). Gere 3 ou 4 vezes e fique com a mais épica.
 
 ## Texto (copiar e colar)
 
-[solemn, deep voice] Em um ano... de pautas impossíveis... [short pause] prazos apertados... [short pause] e muita... muita zoeira...
+[deep voice] [slowly] [whispers] Em um mundo... onde as pautas eram impossíveis...
 
-[long pause] [dramatic] Um grupo de nerds ousou fazer o que ninguém mais faria.
+[dramatic pause] [ominous] ...os prazos, cruéis...
 
-[short pause] Eles gravaram. [short pause] Editaram. [short pause] Viralizaram.
+[dramatic pause] [serious] ...e a zoeira... [sighs] ...não tinha fim.
 
-[long pause] [whispers] E, de algum jeito... sobreviveram.
+[long pause] [deep voice] [building intensity] Um grupo de nerds... ousou fazer o que NINGUÉM mais faria.
 
-[long pause] [building intensity] Esta noite... [short pause] o dragão desperta.
+[short pause] [intense] Eles gravaram. [short pause] Editaram. [short pause] VIRALIZARAM.
 
-[long pause] [powerful, proud] Senhoras e senhores... [short pause] sejam bem-vindos... [short pause] ao Zê Force Awards... [short pause] dois mil e vinte e seis!
+[long pause] [whispers] E, contra todas as probabilidades...
 
-## Duração esperada
-Cerca de 25 a 30 segundos. O final da abertura se ajusta ao tamanho do áudio, e o logo "ZFORCE AWARDS 2026" aparece junto com a última frase.
+[dramatic pause] [proud] ...sobreviveram.
+
+[long pause] [epic] [slowly] Esta noite... [dramatic pause] o DRAGÃO... DESPERTA.
+
+[long pause] [excited] [rising] Senhoras... e senhores...
+
+[short pause] [shouts] SEJAM BEM-VINDOS... AO ZÊ FORCE AWARDS... DOIS MIL E VINTE E SEIS!!!
+
+## Dicas
+- Se alguma tag sair lida em voz alta (ele falar "deep voice"), apague só aquela tag e gere de novo.
+- As palavras em MAIÚSCULAS e as reticências também mudam a entonação no v3: é de propósito.
+- Duração esperada: 30 a 40 segundos. O final da abertura se ajusta ao áudio, e o logo entra no "SEJAM BEM-VINDOS".
+- No vídeo, vou colocar por baixo um trovão grave, as batidas do dragão e o boom na última frase.
