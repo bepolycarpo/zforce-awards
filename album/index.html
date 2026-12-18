@@ -4,50 +4,70 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Card Collection AR</title>
+<meta name="theme-color" content="#0E0916">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#09090f;--fg:#f5f5fa;--muted:#a3a3b8;--a:#7cf2c8;--b:#b07cff;--line:#ffffff1f}
+:root{--ink:#0E0916;--deep:#170C26;--panel:#1E1230;--line:rgba(242,236,247,.12);--violet:#7B2FF7;--pink:#FF2E9A;--cyan:#37DAE8;--lime:#C8F135;--paper:#F2ECF7;--muted:#BDB2CF;--dim:#8C80A3}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Montserrat,system-ui,sans-serif;overflow:hidden}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--paper);font-family:Sora,Verdana,Arial,sans-serif;overflow:hidden}
 button{font-family:inherit}
-#start{position:fixed;inset:0;z-index:20;overflow-y:auto;padding:calc(28px + env(safe-area-inset-top)) max(5vw,16px) calc(28px + env(safe-area-inset-bottom));
-  background:radial-gradient(120% 60% at 50% 0%,#2a1450 0%,var(--bg) 65%)}
-.wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
-h1{margin:0;font-size:clamp(30px,8.5vw,46px);line-height:1.02;font-weight:900;letter-spacing:-.02em}
-h1 span{background:linear-gradient(90deg,var(--a),var(--b),#ffb86b);-webkit-background-clip:text;background-clip:text;color:transparent}
-p{margin:0;color:var(--muted);line-height:1.5;font-size:15px}
+#start{position:fixed;inset:0;z-index:20;overflow-y:auto;overflow-x:hidden;padding:calc(24px + env(safe-area-inset-top)) max(5vw,16px) calc(28px + env(safe-area-inset-bottom));
+  background:radial-gradient(90% 50% at 100% 0%,rgba(123,47,247,.45),transparent 70%),radial-gradient(70% 40% at 0% 100%,rgba(255,46,154,.25),transparent 70%),var(--ink)}
+#start::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;background-image:linear-gradient(var(--cyan) 1px,transparent 1px),linear-gradient(90deg,var(--cyan) 1px,transparent 1px);background-size:28px 28px}
+.wrap{position:relative;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.logo{width:150px;height:auto;display:block}
+.tag{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1{margin:0;font-size:clamp(32px,9vw,48px);line-height:1.02;font-weight:800;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--pink)}
+p{margin:0;color:var(--muted);line-height:1.55;font-size:15px}
+.band{margin:4px -40px;transform:rotate(-2.5deg);background:var(--pink);color:var(--ink);font-weight:800;font-size:13px;letter-spacing:.08em;white-space:nowrap;overflow:hidden;padding:8px 0}
+.band span{display:inline-block;animation:mq 18s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.exe{border:2px solid var(--violet);background:var(--deep);box-shadow:6px 6px 0 var(--pink)}
+.exe .bar{background:var(--violet);color:var(--paper);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;display:flex;justify-content:space-between}
+.exe .body{padding:12px}
 .groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.g{appearance:none;border:1px solid var(--line);background:#ffffff0d;color:var(--fg);border-radius:16px;padding:10px 8px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:44px}
+.g{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--paper);border-radius:10px;padding:10px 6px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:44px;transition:border-color .15s,transform .15s}
+.g:hover{border-color:var(--cyan)}
 .g .th{display:flex;height:56px}
-.g .th img{height:56px;width:42px;object-fit:cover;border-radius:6px;border:2px solid var(--bg);margin-left:-18px;box-shadow:0 4px 10px #0008}
+.g .th img{height:56px;width:42px;object-fit:cover;border-radius:5px;border:2px solid var(--ink);margin-left:-18px;box-shadow:0 4px 10px #0008}
 .g .th img:first-child{margin-left:0}
 .g b{font-size:14px;font-weight:800}
 .g:active{transform:scale(.97)}
-.g:focus-visible{outline:2px solid var(--a);outline-offset:2px}
-#err{color:#ff8b8b;font-size:14px;min-height:1em}
-#hud{position:fixed;left:0;right:0;top:0;z-index:12;display:none;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
-.pill{appearance:none;border:0;border-radius:999px;padding:10px 14px;background:#000a;backdrop-filter:blur(8px);color:var(--fg);font-size:14px;font-weight:600;min-height:44px}
-#hint{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10;display:none;padding:10px 16px;border-radius:999px;background:#000a;backdrop-filter:blur(8px);font-size:14px;white-space:nowrap}
-#info{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:11;display:none;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;background:#09090fe6;backdrop-filter:blur(10px);border:1px solid var(--line);animation:up .35s ease}
+.g:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.press{font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--lime);text-transform:uppercase;text-align:center}
+#err{color:var(--pink);font-size:14px;min-height:1em}
+#hud{position:fixed;left:0;right:0;top:0;z-index:12;display:none;justify-content:space-between;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+.pill{appearance:none;border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:rgba(14,9,22,.8);backdrop-filter:blur(8px);color:var(--paper);font-size:13px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.pill.c{color:var(--ink);background:var(--cyan);border-color:var(--cyan);font-weight:800}
+#hint{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10;display:none;padding:10px 16px;border-radius:8px;background:rgba(14,9,22,.85);border:1px solid var(--cyan);color:var(--cyan);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+#info{position:fixed;left:16px;right:22px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:11;display:none;flex-direction:column;animation:up .35s ease}
+#info .body{display:flex;align-items:center;gap:12px}
 @keyframes up{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
-#num{flex:none;min-width:56px;height:52px;padding:0 8px;border-radius:14px;display:grid;place-items:center;font-size:20px;font-weight:900;color:#09090f;background:linear-gradient(135deg,var(--a),var(--b))}
+#num{flex:none;min-width:58px;height:50px;padding:0 8px;display:grid;place-items:center;font-size:20px;font-weight:800;color:var(--ink);background:var(--lime)}
 #name{font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-#sub{color:var(--muted);font-size:13px}
+#sub{color:var(--muted);font-size:12px}
 .a-enter-vr,.a-enter-ar{display:none!important}
-@media (prefers-reduced-motion:reduce){#info{animation:none}}
+@media (prefers-reduced-motion:reduce){#info{animation:none}.band span{animation:none}}
 </style>
 </head>
 <body>
 <div id="start"><div class="wrap">
-  <h1>Card Collection <span>AR</span></h1>
+  <img class="logo" src="zforce-logo.svg" alt="ZFORCE">
+  <div class="tag">Realidade aumentada · Cosplay</div>
+  <h1>Card Collection <em>AR</em></h1>
   <p>Escolha o grupo da figurinha, aponte a câmera para ela no álbum e veja ela ganhar vida.</p>
-  <div class="groups" id="groups"></div>
+  <div class="band" aria-hidden="true"><span>DE NERDS, PARA NERDS // ZFORCE // JOIN THE FORCE // DE NERDS, PARA NERDS // ZFORCE // JOIN THE FORCE // DE NERDS, PARA NERDS // ZFORCE // JOIN THE FORCE // DE NERDS, PARA NERDS // ZFORCE // JOIN THE FORCE // </span></div>
+  <div class="exe"><div class="bar"><span>FIGURINHAS.EXE</span><span>_ □ ×</span></div><div class="body">
+    <div class="groups" id="groups"></div>
+  </div></div>
+  <div class="press">▶ Press start: escolha um grupo</div>
   <div id="err"></div>
 </div></div>
-<div id="hud"><button class="pill" id="back">‹ Trocar grupo</button><span class="pill" id="grp"></span></div>
+<div id="hud"><button class="pill" id="back">‹ Trocar grupo</button><span class="pill c" id="grp"></span></div>
 <div id="hint">Procurando figurinha…</div>
-<div id="info"><div id="num"></div><div style="min-width:0"><div id="name"></div><div id="sub">Card Collection Cosplay</div></div></div>
+<div id="info" class="exe"><div class="bar"><span>FIGURINHA.EXE</span><span>JOIN THE FORCE</span></div><div class="body"><div id="num"></div><div style="min-width:0"><div id="name"></div><div id="sub">Card Collection Cosplay</div></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/aframe@1.5.0/dist/aframe-v1.5.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 <script>
@@ -85,10 +105,10 @@ function build(gi) {
       ? `<a-entity mindar-image-target="targetIndex: ${i}" data-i="${i}"><a-plane src="#vid${i}" width="1" height="${H}" position="0 0 0.01"></a-plane></a-entity>`
       : `<a-entity mindar-image-target="targetIndex: ${i}" data-i="${i}">
           <a-entity class="pop" scale="0.001 0.001 0.001">
-            <a-plane width="1.1" height="${H+0.1}" position="0 0 -0.01" material="shader: flat; color: #7cf2c8; opacity: 0.6; transparent: true"
-              animation="property: material.color; from: #7cf2c8; to: #b07cff; dur: 1400; dir: alternate; loop: true; easing: easeInOutSine"></a-plane>
+            <a-plane width="1.1" height="${H+0.1}" position="0 0 -0.01" material="shader: flat; color: #7B2FF7; opacity: 0.85; transparent: true"
+              animation="property: material.color; from: #7B2FF7; to: #FF2E9A; dur: 1400; dir: alternate; loop: true; easing: easeInOutSine"></a-plane>
             <a-plane src="#img${i}" width="1" height="${H}" material="shader: flat"></a-plane>
-            <a-plane width="0.22" height="${H+0.4}" position="-0.8 0 0.005" rotation="0 0 20" material="shader: flat; color: #fff; opacity: 0.3; transparent: true"
+            <a-plane width="0.22" height="${H+0.4}" position="-0.8 0 0.005" rotation="0 0 20" material="shader: flat; color: #37DAE8; opacity: 0.28; transparent: true"
               animation="property: position; from: -0.8 0 0.005; to: 0.8 0 0.005; dur: 1800; loop: true; easing: easeInOutQuad"></a-plane>
           </a-entity>
         </a-entity>`;
